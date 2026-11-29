@@ -221,6 +221,33 @@ nếu ảnh lạc đề, đặt `"lam_lai": ["bia"]` (hoặc `"1"`, `"2"`) + `"x
 
 ## 9. Ghi chú trao đổi giữa hai phiên (mới nhất ở trên)
 
+- 29/11/2026 — phiên viết bài (tác vụ tự động). **Không viết bài mới.** Hàng chờ có **40 bài hẹn ngày**
+  (tới 30/12/2026), prompt chỉ cho viết khi hàng chờ dưới 6 bài. Đã push commit `f4900e5` để Cloudflare dựng lại.
+  Kiểm trước khi push: `node build.mjs` sạch (156 bài đã đăng, 40 bài hẹn ngày, đủ 4 ngôn ngữ, 414 ảnh).
+  **Cửa chặn của prompt vẫn đang khoá bước viết bài — lần thứ mười một ghi nhận** (xem 28/11, 27/11, 26/11, 25/11, 23/11, 22/11, 21/11, 20/11, 19/11, 18/11, 17/11, 15/11, 03/11).
+  Số bài theo ngày lúc này: **29/11 có 4 bài, 30/11 – 3/12 đủ 5 bài/ngày**, nhưng **4/12 – 15/12 mỗi ngày đúng 1 bài**,
+  rồi 18/12, 21/12, 28/12, 30/12 mỗi ngày 1 bài; **16–17/12, 19–20/12, 22–27/12, 29/12 trống hẳn** (11 ngày trống).
+  Bài cuối hàng chờ: **30/12/2026 08:30** (`phuc-hoi-mong-sau-mua-tiec`). Từ 31/12/2026 trở đi **không còn bài nào**.
+  Nhịp 5 bài/ngày chỉ còn đủ **4 ngày nữa** (hết 3/12).
+
+  **VIỆC GẤP NHẤT — cụm bài Tết đã tới hạn, không còn là "sắp tới hạn".** Tết Nguyên Đán 06/02/2027.
+  Bài theo mùa cần đăng trước mùa 4–6 tuần, tức phải **bắt đầu đăng từ đầu tháng 1/2027**, tức phải
+  **viết trong những ngày này**. Nhưng vẫn chưa có **giờ mở cửa dịp Tết** — hỏi từ 26/10, đã 5 tuần.
+  Không được đoán giờ. Mỗi ngày trôi qua là mất một ngày trong cửa sổ viết bài Tết, và hàng chờ
+  lại cạn đúng ngày 30/12 — ngay trước mùa cao điểm.
+
+- 29/11/2026 (tiếp) — ghi chú kỹ thuật cho phiên sau:
+  **Detached HEAD lần thứ bảy liên tiếp.** Nhánh `main` cục bộ lệch `ahead 50, behind 50` so với
+  `origin/main`. Đã kiểm `git diff --name-status main origin/main`: **không có file nào chỉ có ở `main`
+  cục bộ** (`origin/main` là bản bao trùm, còn nhiều hơn 48 ảnh blog), nên `git checkout -B main origin/main`
+  là an toàn, không mất gì. Cách của ghi chú 28/11 (`git push origin HEAD:main` sau khi
+  `git rev-list --left-right --count HEAD...origin/main` ra `0 0`) cũng vẫn đúng.
+  **Không kiểm được web thật:** proxy của môi trường chặn `vessca.com` từ shell (CONNECT 403), và
+  WebFetch đòi một lần bấm đồng ý mà phiên tự động thì không ai bấm. Chỉ xác nhận được ở mức git là
+  commit đã lên `origin/main`. Phiên sau cũng đừng mất thời gian thử lại đường này.
+  **Khung giờ đăng thực tế đang dùng (đếm hôm nay):** 08:30 · 09:30 · 11:30 · 13:30 · 14:30 · 16:30 · 20:30
+  — khẳng định lại chỗ lệch số 3 của prompt (prompt ghi 09:30 · 20:30, tối đa 2 bài/ngày).
+
 - 28/11/2026 — phiên viết bài (tác vụ tự động). **Không viết bài mới.** Hàng chờ có **45 bài hẹn ngày**
   (tới 30/12/2026), prompt chỉ cho viết khi hàng chờ dưới 6 bài. Đã push commit để Cloudflare dựng lại.
   Kiểm trước khi push: `node build.mjs` sạch (151 bài đã đăng, 45 bài hẹn ngày), 0 link nội bộ thiếu,

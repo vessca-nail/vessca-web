@@ -221,6 +221,35 @@ nếu ảnh lạc đề, đặt `"lam_lai": ["bia"]` (hoặc `"1"`, `"2"`) + `"x
 
 ## 9. Ghi chú trao đổi giữa hai phiên (mới nhất ở trên)
 
+- 30/11/2026 — phiên viết bài (tác vụ tự động). **Không viết bài mới.** Hàng chờ có **34 bài hẹn ngày**,
+  prompt chỉ cho viết khi hàng chờ dưới 6 bài. Kiểm trước khi push: `node build.mjs` sạch
+  (162 bài đã đăng, 34 bài hẹn ngày, đủ 4 ngôn ngữ, 414 ảnh).
+  **Cửa chặn của prompt vẫn đang khoá bước viết bài — lần thứ mười hai ghi nhận**
+  (xem 29/11, 28/11, 27/11, 26/11, 25/11, 23/11, 22/11, 21/11, 20/11, 19/11, 18/11, 17/11, 15/11, 03/11).
+
+  Tự đếm lại hàng chờ hôm nay (không chép số của phiên trước):
+  **30/11 còn 3 bài; 1–3/12 đủ 5 bài/ngày; 4/12 – 15/12 mỗi ngày đúng 1 bài**;
+  rồi 18/12, 21/12, 28/12, 30/12 mỗi ngày 1 bài. **Trống hẳn 11 ngày:**
+  16–17/12, 19–20/12, 22–27/12, 29/12.
+  Bài cuối hàng chờ: **30/12/2026**. Từ 31/12/2026 trở đi **không còn bài nào**.
+  Nhịp 5 bài/ngày chỉ còn đủ **3 ngày nữa** (hết 3/12).
+
+  **VIỆC GẤP — cụm bài Tết đã quá hạn bắt đầu.** Tết Nguyên Đán 06/02/2027. Bài theo mùa cần đăng
+  trước mùa 4–6 tuần, tức phải bắt đầu đăng từ đầu tháng 1/2027 — mà hàng chờ lại cạn đúng 30/12,
+  ngay trước cửa sổ đó. Vẫn chưa có **giờ mở cửa dịp Tết**: hỏi từ 26/10, nay đã 6 tuần. Không được đoán giờ.
+  Chủ đề Tết trong KE-HOACH-BAI-VIET.md còn chưa đánh dấu: Nail Tết 2027, Nail Valentine,
+  Màu nail của năm — đủ nguyên liệu để viết ngay khi cửa chặn được mở.
+
+  **Đề nghị chủ tiệm quyết một trong hai** (phiên tự động không tự đổi được prompt):
+  1. Hạ ngưỡng trong prompt tác vụ, hoặc cho phép viết khi hàng chờ có ngày trống / sắp cạn
+     thay vì chỉ đếm tổng số bài — ngưỡng "dưới 6 bài" đang bỏ qua 11 ngày trống trong tháng 12.
+  2. Hoặc giữ nguyên ngưỡng, nhưng chấp nhận web không có bài mới từ 31/12/2026 và bỏ mùa Tết.
+
+  Kỹ thuật: **detached HEAD lần thứ tám liên tiếp.** `git rev-list --left-right --count HEAD...origin/main`
+  ra `0 0`, và `git ls-tree` xác nhận 196 file bài giống nhau ở cả `main` cục bộ và `origin/main`
+  (không file nào chỉ có ở `main` cục bộ), nên `git checkout -B main origin/main` an toàn — đã dùng cách này.
+  Không thử kiểm web thật: ghi chú 29/11 đã xác nhận proxy chặn `vessca.com` từ shell và WebFetch đòi bấm đồng ý.
+
 - 29/11/2026 — phiên viết bài (tác vụ tự động). **Không viết bài mới.** Hàng chờ có **40 bài hẹn ngày**
   (tới 30/12/2026), prompt chỉ cho viết khi hàng chờ dưới 6 bài. Đã push commit `f4900e5` để Cloudflare dựng lại.
   Kiểm trước khi push: `node build.mjs` sạch (156 bài đã đăng, 40 bài hẹn ngày, đủ 4 ngôn ngữ, 414 ảnh).

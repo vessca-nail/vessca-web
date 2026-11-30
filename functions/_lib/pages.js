@@ -1002,6 +1002,12 @@ ${bang(im, false)}` : ''}</div>`;
   ${bang('Ngôn ngữ đang xem', tk.ngonNgu, (k) => NN[k] || k)}
   ${bang('Trình duyệt / ứng dụng', tk.trinhDuyet)}
 </div>
+<div class="card" style="margin-top:14px"><h2>Đọc bảng "Khách đến từ đâu" cho đúng</h2>
+  <p>Từ 30/11/2026 bảng này tách <b>Google Tìm kiếm</b> và <b>Google Maps</b> ra làm hai dòng (trước đó gộp chung một chữ "Google", nên không biết bản đồ đưa sang bao nhiêu người). Số của những ngày trước 30/11 vẫn nằm ở dòng "Google" cũ.</p>
+  <p><b>Dòng "Vào thẳng" rất có thể phần lớn là khách từ Google Maps.</b> Ứng dụng bản đồ trên điện thoại mở link mà không nói cho web biết khách đến từ đâu, nên những lượt đó rơi vào "Vào thẳng" chứ không vào dòng Google Maps.</p>
+  <p>Muốn biết chắc bản đồ đưa sang bao nhiêu khách thì <b>sửa link website trong hồ sơ Google Business</b> thành <code>https://vessca.com/?nguon=ban-do</code>. Từ lúc đó mọi khách bấm từ bản đồ sẽ hiện thành dòng <b>"Google Maps (hồ sơ tiệm)"</b>. Đây là việc trên tài khoản Google nên phải chủ tiệm tự làm.</p>
+  <p class="muted">Vì sao đáng làm: Search Console cho thấy web đứng hạng 1-3 cho "tiệm nail gần đây" mà không ai bấm — khối bản đồ trả lời thay. Nếu web có ra khách thì đường đó là bản đồ, mà hiện chưa đo được đường đó.</p>
+</div>
 <div class="card" style="margin-top:14px"><h2>Giờ khách vào web (giờ Việt Nam)</h2><div class="tk-chart">${gio}</div></div>
 ${khachHtml}
 ${gscHtml}

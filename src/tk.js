@@ -29,7 +29,19 @@
     };
     window.vsTk = function (nhan) { try { gui({ t: 'bam', n: String(nhan).slice(0, 60) }); } catch (e) {} };
 
-    gui({ t: 'xem', r: document.referrer || '', nw: moi });
+    /* Thẻ nguồn gắn sẵn trong địa chỉ — ví dụ vessca.com/?nguon=ban-do.
+       Cần có vì Google Maps trên điện thoại phần lớn KHÔNG gửi referrer:
+       khách từ bản đồ hiện đang bị đếm lẫn vào "Vào thẳng". Chỉ đọc thẻ ở
+       đúng trang khách vào đầu tiên, các trang sau vẫn tính là "Trong web"
+       — để so sánh được với các nguồn khác. */
+    var the = '';
+    try {
+      var sp = new URLSearchParams(location.search);
+      the = (sp.get('nguon') || sp.get('utm_source') || '')
+        .toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 24);
+    } catch (e) {}
+
+    gui({ t: 'xem', r: document.referrer || '', g: the, nw: moi });
 
     var nhanCua = function (a) {
       if (a.dataset && a.dataset.tk) return a.dataset.tk;

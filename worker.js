@@ -10,7 +10,7 @@
 import { onRequest as admin } from './functions/admin/[[path]].js';
 import { onRequest as booking } from './functions/_lib/booking.js';
 import { chayDinhKy } from './functions/_lib/anh-blog.js';
-import { ghiLuot, donDep } from './functions/_lib/thong-ke.js';
+import { ghiLuot, donDep, xuatLuot } from './functions/_lib/thong-ke.js';
 
 export default {
   async fetch(request, env, ctx) {
@@ -82,6 +82,24 @@ export default {
         .catch((e) => console.error('Chạy định kỳ lỗi:', e?.stack || e))
     );
     ctx.waitUntil(donDep(env).catch((e) => console.error('Dọn thống kê lỗi:', e?.message || e)));
+
+    // Mỗi sáng 7 giờ (giờ VN): ghi bản tóm số lượt truy cập thật vào repo,
+    // cạnh data/gsc/. Để phiên xem SEO hằng tuần đọc được kênh bản đồ →
+    // website, chứ không chỉ đọc Search Console. Chi tiết vì sao: xem đầu
+    // phần "TỔNG HỢP GỌN" trong functions/_lib/thong-ke.js.
+    // Tách riêng khỏi chayDinhKy để nếu phần này lỗi thì việc đăng bài
+    // hẹn giờ vẫn chạy bình thường.
+    const gioHienTai = Number(
+      new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', hour12: false })
+        .format(new Date())
+    );
+    if (gioHienTai === 7) {
+      ctx.waitUntil(
+        xuatLuot(env)
+          .then((kq) => console.log('Ghi số lượt truy cập:', JSON.stringify(kq)))
+          .catch((e) => console.error('Ghi số lượt truy cập lỗi:', e?.message || e))
+      );
+    }
   },
 };
 

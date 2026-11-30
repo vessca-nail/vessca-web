@@ -9,6 +9,8 @@
  *  • Lưu vào D1 (cùng kho với đơn đặt lịch), bảng tk_luot, giữ 400 ngày.
  */
 
+import * as gh from './github.js';
+
 const BOT = /bot|crawl|spider|slurp|facebookexternalhit|preview|monitor|headless|lighthouse|pingdom|curl|wget|python|axios|httpclient|java\//i;
 
 let daTaoBang = false;
@@ -68,15 +70,48 @@ function trinhDuyet(ua) {
   if (/Safari/i.test(ua)) return 'Safari';
   return 'Khác';
 }
-function nguon(ref, ua) {
+// Thẻ nguồn cho phép cả dấu gạch ngang (ban-do), nên rửa riêng với hàm `sach`
+const sachThe = (x) => (String(x || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 24) || '');
+
+/* Nguồn khách.
+   Đợt 30/11/2026: tách "Google" thành "Google Tìm kiếm" và "Google Maps".
+   Lý do: số liệu Search Console cho thấy web đứng hạng 1-3 cho "tiệm nail
+   gần đây" mà 0 nhấp — khối bản đồ trả lời thay. Nghĩa là kênh ra khách
+   thật (nếu có) là bản đồ, chứ không phải tìm kiếm. Nhưng cột nguon cũ gộp
+   cả hai vào một chữ "Google", nên suốt 5 tuần không ai biết được bản đồ
+   đưa sang bao nhiêu người. Tách ra mới đo được.
+   LƯU Ý quan trọng: Google Maps trên điện thoại phần lớn KHÔNG gửi referrer,
+   nên những lượt đó vẫn rơi vào "Vào thẳng". Chỉ có thẻ ?nguon=ban-do do chủ
+   tiệm gắn vào link website ở hồ sơ Google Business mới đếm chắc chắn được. */
+function nguon(ref, ua, the) {
+  // Thẻ trong địa chỉ thắng mọi suy đoán từ referrer. Rửa lại ngay ở đây để
+  // chắc chắn không có chữ lạ nào của khách lọt vào bảng thống kê.
+  const t = sachThe(the);
+  if (t) {
+    if (/^(ban-do|bando|gbp|gmb|maps)$/.test(t)) return 'Google Maps (hồ sơ tiệm)';
+    return `Thẻ: ${t}`;
+  }
   if (/Zalo/i.test(ua)) return 'Zalo';
   if (/FBAN|FBAV|FB_IAB/i.test(ua)) return 'Facebook';
   if (/Instagram/i.test(ua)) return 'Instagram';
   if (!ref) return 'Vào thẳng';
-  let h = '';
-  try { h = new URL(ref).hostname.replace(/^www\./, ''); } catch { return 'Khác'; }
+  // Ứng dụng điện thoại mở link sang trình duyệt: android-app://<tên gói>
+  const app = /^android-app:\/\/([a-z0-9._]+)/i.exec(ref);
+  if (app) {
+    const g = app[1].toLowerCase();
+    if (g.includes('apps.maps')) return 'Google Maps';
+    if (g.includes('googlequicksearchbox') || g.includes('android.google')) return 'Google Tìm kiếm';
+    if (g.includes('facebook')) return 'Facebook';
+    if (g.includes('instagram')) return 'Instagram';
+    if (g.includes('zalo')) return 'Zalo';
+    return `Ứng dụng: ${g.slice(0, 40)}`;
+  }
+  let h = '', duong = '';
+  try { const u = new URL(ref); h = u.hostname.replace(/^www\./, ''); duong = u.pathname || ''; }
+  catch { return 'Khác'; }
   if (h.endsWith('vessca.com')) return 'Trong web';
-  if (/google\./.test(h)) return 'Google';
+  if (/^maps\.google\./.test(h) || (/google\./.test(h) && /^\/maps/.test(duong))) return 'Google Maps';
+  if (/google\./.test(h)) return 'Google Tìm kiếm';
   if (/bing\.|duckduckgo|yahoo|coccoc|naver|baidu/.test(h)) return 'Công cụ tìm kiếm khác';
   if (/facebook|fb\.|messenger/.test(h)) return 'Facebook';
   if (/instagram/.test(h)) return 'Instagram';
@@ -118,7 +153,7 @@ export async function ghiLuot(request, env) {
      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`
   ).bind(
     new Date().toISOString(), ngay, gio, loai, trang,
-    loai === 'xem' ? nguon(String(d.r || ''), ua) : null,
+    loai === 'xem' ? nguon(String(d.r || ''), ua, sachThe(d.g)) : null,
     loai === 'bam' ? String(d.n || '').slice(0, 60) : null,
     thietBi(ua, Number(d.m) || 0), hdh(ua), trinhDuyet(ua),
     String(cf.country || '').slice(0, 4), String(cf.city || '').slice(0, 60),
@@ -203,4 +238,93 @@ export async function layThongKe(env, soNgay) {
 
   return { soNgay, tu, tong: tong[0] || {}, theoNgay, thietBi, nguon, trang, nut, quocGia, thanhPho, ngonNgu, trinhDuyet, theoGio, donDatLich: don?.n,
     khachMoi: mq?.moi || 0, khachQuayLai: mq?.quay_lai || 0, khachGan };
+}
+
+// ============================================================
+//  TỔNG HỢP GỌN ĐẨY VÀO REPO — data/luot/latest.json
+// ============================================================
+//  Vì sao có phần này (30/11/2026):
+//  Phiên xem SEO hằng tuần chỉ đọc được data/gsc/ (Search Console), tức là
+//  chỉ thấy phía Google Tìm kiếm. Mà chính số liệu Search Console 5 tuần qua
+//  đã cho thấy tìm kiếm KHÔNG ra khách: web đứng hạng 1-3 cho "tiệm nail gần
+//  đây" mà 0 nhấp, vì khối bản đồ trả lời thay. Kênh có thể ra khách là bản
+//  đồ → website, và số đó nằm trong D1 ở đây, sau mật khẩu admin, nên mỗi
+//  tuần không ai đọc tới. Kết quả: 5 tuần phân tích đúng cái kênh đã biết là
+//  không ăn thua, và không đọc cái kênh đáng đọc.
+//  Cách chữa: mỗi sáng tự ghi một bản tóm gọn vào repo, cạnh data/gsc/.
+//  Dùng GITHUB_TOKEN đã có sẵn (trang admin vẫn dùng để lưu bài) — KHÔNG tạo
+//  khoá mới, KHÔNG cần chủ tiệm làm gì.
+//  File này chỉ có số đã cộng dồn: không có IP, không có mã khách, không có
+//  tên hay số điện thoại người đặt lịch. Để công khai trên GitHub được.
+
+const SAI_GON = `quoc_gia = 'VN' AND (thanh_pho LIKE '%Ho Chi Minh%' OR thanh_pho LIKE '%Thu Duc%' OR thanh_pho LIKE '%Binh Thanh%')`;
+
+export async function tongHopLuot(env, soNgay = 28) {
+  const db = env.BOOKINGS;
+  await taoBang(db);
+  const tu = gioVN(new Date(Date.now() - (soNgay - 1) * 86400000)).ngay;
+  const tu90 = gioVN(new Date(Date.now() - 89 * 86400000)).ngay;
+  const q = (sql, ...b) => db.prepare(sql).bind(...b).all().then((r) => r.results || []);
+
+  const dem = (dieuKien) => `SELECT SUM(loai='xem') AS xem,
+      COUNT(DISTINCT CASE WHEN loai='xem' THEN COALESCE(vid, khach) END) AS khach,
+      SUM(loai='bam') AS bam FROM tk_luot WHERE ngay >= ?${dieuKien ? ` AND ${dieuKien}` : ''}`;
+  const nhom = (cot, loai, lim, dieuKien) => q(
+    `SELECT ${cot} AS k, COUNT(*) AS n,
+            COUNT(DISTINCT COALESCE(vid, khach)) AS kh
+       FROM tk_luot
+      WHERE ngay >= ? AND loai = ? AND ${cot} IS NOT NULL AND ${cot} != ''
+            ${cot === 'nguon' ? `AND nguon != 'Trong web'` : ''}${dieuKien ? ` AND ${dieuKien}` : ''}
+      GROUP BY ${cot} ORDER BY n DESC LIMIT ${lim}`, tu, loai);
+
+  const [tong, tongSG, theoNgay, nguonCot, trang, nut, nutSG, thanhPho, quocGia, thietBi] =
+    await Promise.all([
+      q(dem(''), tu),
+      q(dem(SAI_GON), tu),
+      q(`SELECT ngay, SUM(loai='xem') AS xem,
+                COUNT(DISTINCT CASE WHEN loai='xem' THEN COALESCE(vid, khach) END) AS khach,
+                SUM(loai='bam') AS bam
+           FROM tk_luot WHERE ngay >= ? GROUP BY ngay ORDER BY ngay`, tu90),
+      nhom('nguon', 'xem', 20),
+      nhom('trang', 'xem', 25),
+      nhom('nhan', 'bam', 20),
+      nhom('nhan', 'bam', 20, SAI_GON),
+      nhom('thanh_pho', 'xem', 15),
+      nhom('quoc_gia', 'xem', 15),
+      nhom('thiet_bi', 'xem', 5),
+    ]);
+
+  // Đơn đặt lịch: chỉ đếm, không lấy tên hay số điện thoại
+  let don = { trongKy: null, tatCa: null };
+  try {
+    const a = await db.prepare(`SELECT COUNT(*) AS n FROM bookings WHERE created_at >= ?`).bind(tu).first();
+    const b = await db.prepare(`SELECT COUNT(*) AS n FROM bookings`).first();
+    don = { trongKy: a?.n ?? null, tatCa: b?.n ?? null };
+  } catch {}
+
+  return {
+    dungLuc: new Date().toISOString(),
+    cuaSo: { soNgay, tu, den: gioVN().ngay },
+    tong: tong[0] || {},
+    saiGon: tongSG[0] || {},   // khách Cloudflare thấy là ở TP.HCM
+    don,
+    nguon: nguonCot, trang, nut, nutSaiGon: nutSG,
+    thanhPho, quocGia, thietBi,
+    theoNgay,                  // 90 ngày, để tuần sau so được
+  };
+}
+
+/** Ghi bản tóm gọn vào repo. Gọi mỗi sáng từ lượt chạy định kỳ. */
+export async function xuatLuot(env) {
+  if (!env.BOOKINGS || !env.GITHUB_TOKEN || !env.GITHUB_REPO) return { ghi: false, vi: 'chưa đủ cấu hình' };
+  const so = await tongHopLuot(env, 28);
+  const noi = JSON.stringify(so, null, 1);
+  const cu = await gh.getFile(env, 'data/luot/latest.json').catch(() => null);
+  // Chỉ commit khi số thật sự đổi — bỏ qua mốc thời gian, để khỏi tạo
+  // commit rỗng mỗi ngày (mỗi commit là một lần Cloudflare dựng lại web).
+  const boThoiGian = (t) => String(t || '').replace(/"dungLuc":[^,]+,/, '');
+  if (cu && boThoiGian(cu.text) === boThoiGian(noi)) return { ghi: false, vi: 'số không đổi' };
+  await gh.putFile(env, 'data/luot/latest.json', gh.toBase64(noi),
+    `chore(so-lieu): lượt truy cập thật ${so.cuaSo.den}`);
+  return { ghi: true, xem: so.tong?.xem ?? 0, bam: so.tong?.bam ?? 0 };
 }

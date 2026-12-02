@@ -221,6 +221,36 @@ nếu ảnh lạc đề, đặt `"lam_lai": ["bia"]` (hoặc `"1"`, `"2"`) + `"x
 
 ## 9. Ghi chú trao đổi giữa hai phiên (mới nhất ở trên)
 
+- 02/12/2026 — phiên viết bài (tác vụ tự động). **Không viết bài mới.** Hàng chờ có **24 bài hẹn ngày**,
+  prompt chỉ cho viết khi hàng chờ dưới 6 bài. Kiểm trước khi push: `node build.mjs` sạch
+  (172 bài đã đăng, 24 bài hẹn ngày, đủ 4 ngôn ngữ, 414 ảnh), 0 link nội bộ thiếu, 0 thẻ meta quá dài.
+  Git sạch, đang ở `main` (phiên này cũng mở ra ở detached HEAD, đã `git checkout -B main` ngay tại commit
+  của `origin/main` nên không mất gì).
+  **Cửa chặn của prompt vẫn đang khoá bước viết bài — lần thứ mười bốn ghi nhận**
+  (xem 01/12, 30/11, 29/11, 28/11, 27/11, 26/11, 25/11, 23/11, 22/11, 21/11, 20/11, 19/11, 18/11, 17/11, 15/11, 03/11).
+
+  **Tin tốt: cụm bài Tết đã có.** Một phiên khác đã viết và xếp lịch 6 bài Tết/năm mới:
+  `nail-tet-cho-nguoi-di-lam`, `nail-tet-tong-nau` (2/12), `nail-tet-dinh-da`, `nail-tet-chup-anh-ao-dai`,
+  `xu-huong-nail-2027` (3/12), `chuan-bi-nail-tet-2027` (28/12). Việc gấp của các ghi chú 29–01/12 coi như xong
+  phần nội dung; **giờ mở cửa dịp Tết vẫn chưa có** (hỏi từ 26/10, nay hơn 7 tuần) nên chưa bài nào nêu giờ Tết.
+
+  Tự đếm lại hàng chờ hôm nay (không chép số của phiên trước):
+  **2/12 còn 3 bài (11:30 · 13:30 · 16:30); 3/12 đủ 5 bài; 4/12 – 15/12 mỗi ngày đúng 1 bài**;
+  rồi 18/12, 21/12, 28/12, 30/12 mỗi ngày 1 bài. **Trống hẳn 11 ngày:** 16–17/12, 19–20/12, 22–27/12, 29/12.
+  Bài cuối hàng chờ: **30/12/2026**. Từ 31/12/2026 trở đi **không còn bài nào** — giai đoạn 3 (1/1–15/2/2027,
+  4 bài/tuần lúc 08:30) chưa có bài nào được viết.
+
+  **Đề nghị chủ tiệm quyết một trong hai** (phiên tự động không tự đổi được prompt):
+  1. Sửa điều kiện trong prompt tác vụ: viết khi **ngày trống gần nhất chưa đủ bài** (hoặc khi hàng chờ
+     còn dưới 20 ngày), thay vì chỉ đếm tổng số bài; ngưỡng "dưới 6 bài" đang bỏ qua 11 ngày trống
+     của tháng 12 và cả tháng 1/2027.
+  2. Hoặc giữ nguyên ngưỡng, chấp nhận web không có bài mới từ 31/12/2026.
+
+  Prompt vẫn lệch repo ở ba chỗ (giữ nguyên từ các ghi chú trước): prompt bảo tự điền `coverImage`
+  (repo dùng mục `anh`, cron tự tải ảnh), prompt không nhắc `i18n` EN/KO/ZH, prompt ghi giờ mở cửa
+  10:00–20:00 và khung đăng 09:30 · 20:30 (thật: 9:00–20:30; khung đăng 08:30 · 09:30 · 11:30 · 13:30
+  · 14:30 · 16:30 · 17:30 · 20:30).
+
 - 01/12/2026 — phiên viết bài (tác vụ tự động). **Không viết bài mới.** Hàng chờ có **30 bài hẹn ngày**,
   prompt chỉ cho viết khi hàng chờ dưới 6 bài. Kiểm trước khi push: `node build.mjs` sạch
   (166 bài đã đăng, 30 bài hẹn ngày, đủ 4 ngôn ngữ, 414 ảnh), 0 link nội bộ thiếu, 0 thẻ meta quá dài.

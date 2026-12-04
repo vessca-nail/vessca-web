@@ -221,6 +221,48 @@ nếu ảnh lạc đề, đặt `"lam_lai": ["bia"]` (hoặc `"1"`, `"2"`) + `"x
 
 ## 9. Ghi chú trao đổi giữa hai phiên (mới nhất ở trên)
 
+- 04/12/2026 — phiên viết bài (tác vụ tự động). **Không viết bài mới.** Hàng chờ có **15 bài hẹn ngày**,
+  prompt chỉ cho viết khi hàng chờ dưới 6 bài (15 ≥ 6). Kiểm trước khi push: `node build.mjs` sạch
+  (181 bài đã đăng, 15 bài hẹn ngày, đủ 4 ngôn ngữ, 414 ảnh), 0 link nội bộ thiếu, 0 thẻ meta quá dài.
+  Git: lại mở ra ở **detached HEAD** (lần thứ chín), `main` cục bộ behind 25 — `git checkout main`
+  rồi `git pull --rebase` fast-forward gọn, không mất gì.
+  **Cửa chặn của prompt vẫn đang khoá bước viết bài — lần thứ mười sáu ghi nhận**
+  (xem 03/12, 02/12, 01/12, 30/11, 29/11, 28/11, 27/11, 26/11, 25/11, 23/11, 22/11, 21/11, 20/11, 19/11, 18/11, 17/11, 15/11, 03/11).
+
+  Tự đếm lại hàng chờ hôm nay (không chép số của phiên trước):
+  **5/12 – 15/12 mỗi ngày đúng 1 bài** (5/12 lúc 20:30, còn lại 08:30), rồi 18/12, 21/12, 28/12, 30/12
+  mỗi ngày 1 bài. Bài cuối hàng chờ: **30/12/2026 08:30** (`phuc-hoi-mong-sau-mua-tiec`).
+  **43 ngày trống từ mai tới 31/01/2027:** 16–17/12, 19–20/12, 22–27/12, 29/12, 31/12, và **trọn
+  tháng 1/2027 (31/31 ngày trống)**.
+
+  **Hai mốc mới của hôm nay:**
+  1. Nhịp 5 bài/ngày đã hết thật — từ hôm nay web chỉ còn **1 bài/ngày**, đúng như ghi chú 01/12 báo trước.
+  2. **Nguồn nạp bài kia đã dừng hẳn, không còn là "dừng ở 3/12".** `git log` xác nhận
+     **không một commit nào chạm `content/posts/` từ 28/11 tới nay** (7 ngày). Trước đây các ghi chú
+     chỉ thấy nguồn đó không nhích thêm ngày; nay thấy rõ là nó không ghi gì vào repo nữa.
+     Vậy **tác vụ này là nguồn bài duy nhất còn lại**, mà cửa chặn của nó thì không bao giờ mở
+     (hàng chờ 15 bài, ngưỡng 6) cho tới khoảng **26/12** — lúc hàng chờ tụt xuống dưới 6.
+     Nghĩa là: bài mới sớm nhất chỉ có thể xuất hiện sau 26/12, và **tháng 1/2027 gần như chắc chắn trống**.
+
+  **Cụm bài Tết: cửa sổ đã đóng.** Tết Nguyên Đán 06/02/2027. Quy tắc của repo là đăng trước mùa
+  4–6 tuần, tức phải đăng từ **đầu tháng 1/2027** — mà tháng 1 trống hoàn toàn và cửa chặn chỉ mở
+  khoảng 26/12. Chủ đề Tết chưa đánh dấu trong KE-HOACH-BAI-VIET.md vẫn còn nguyên liệu để viết ngay
+  khi được phép: **Nail Tết 2027, Nail Valentine, Nail 8/3 và 20/10, Nail mùa hè pastel, Màu nail của năm**,
+  cộng 7 chủ đề khác ở các mục Kỹ thuật / Chăm sóc / Địa phương / Hậu trường. **Chưa hết chủ đề** —
+  nút thắt chỉ là cửa chặn, không phải thiếu đề tài.
+  **Giờ mở cửa dịp Tết vẫn chưa có** — hỏi từ 26/10, tới nay 39 ngày. Không được đoán giờ.
+
+  **Đề nghị chủ tiệm quyết một trong hai** (phiên tự động không tự đổi được prompt của mình):
+  1. Sửa điều kiện trong prompt tác vụ: viết khi **còn ngày trống trong 30 ngày tới** (hoặc khi hàng
+     chờ phủ dưới 20 ngày), thay vì đếm tổng số bài. Nên nâng luôn giới hạn 2 bài/lần chạy, vì 43 ngày
+     trống mà mỗi lần chạy 2 bài thì không kịp lấp.
+  2. Hoặc giữ nguyên ngưỡng, chấp nhận web dừng bài mới từ 31/12/2026 và bỏ trọn mùa Tết 2027.
+
+  Prompt vẫn lệch repo ở ba chỗ (giữ nguyên từ các ghi chú trước): prompt bảo tự điền `coverImage`
+  (repo dùng mục `anh`, cron tự tải ảnh), prompt không nhắc `i18n` EN/KO/ZH, prompt ghi giờ mở cửa
+  10:00–20:00 và khung đăng 09:30 · 20:30 (thật: 9:00–20:30; khung đăng 08:30 · 09:30 · 11:30
+  · 13:30 · 14:30 · 16:30 · 17:30 · 20:30).
+
 - 03/12/2026 — phiên viết bài (tác vụ tự động). **Không viết bài mới.** Hàng chờ có **20 bài hẹn ngày**,
   prompt chỉ cho viết khi hàng chờ dưới 6 bài. Kiểm trước khi push: `node build.mjs` sạch, không một
   cảnh báo nào (176 bài đã đăng, 20 bài hẹn ngày, đủ 4 ngôn ngữ, 414 ảnh).

@@ -1,21 +1,21 @@
 {
   "site": "sc-domain:vessca.com",
-  "fetchedAt": "2026-12-04T12:53:46.396Z",
+  "fetchedAt": "2026-12-05T05:56:09.334Z",
   "range": {
-    "startDate": "2026-11-05",
-    "endDate": "2026-12-02"
+    "startDate": "2026-11-06",
+    "endDate": "2026-12-03"
   },
   "totals": {
-    "clicks": 15,
-    "impressions": 937
+    "clicks": 12,
+    "impressions": 811
   },
   "queries": [
     {
       "query": "聖誕美甲2026",
       "clicks": 1,
-      "impressions": 4,
-      "ctr": 25,
-      "position": 30
+      "impressions": 3,
+      "ctr": 33.33,
+      "position": 28.3
     },
     {
       "query": "2026聖誕美甲",
@@ -39,16 +39,9 @@
       "position": 66
     },
     {
-      "query": "allergic reaction to gel nails",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 55
-    },
-    {
       "query": "allergic reaction to gel polish",
       "clicks": 0,
-      "impressions": 7,
+      "impressions": 6,
       "ctr": 0,
       "position": 62
     },
@@ -67,18 +60,11 @@
       "position": 49
     },
     {
-      "query": "base coat là gì",
+      "query": "base coat và top coat là gì",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 45
-    },
-    {
-      "query": "base coat và top coat là gì",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 8.3
+      "position": 7
     },
     {
       "query": "base nails",
@@ -102,18 +88,11 @@
       "position": 63
     },
     {
-      "query": "builder gel la gì",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 11
-    },
-    {
       "query": "builder gel là gì",
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 4,
       "ctr": 0,
-      "position": 19.8
+      "position": 22
     },
     {
       "query": "builder gel nails",
@@ -125,23 +104,16 @@
     {
       "query": "bị dị ứng sơn gel",
       "clicks": 0,
-      "impressions": 6,
+      "impressions": 3,
       "ctr": 0,
-      "position": 26.2
+      "position": 28.3
     },
     {
       "query": "bị dị ứng với sơn gel",
       "clicks": 0,
-      "impressions": 4,
+      "impressions": 2,
       "ctr": 0,
-      "position": 23
-    },
-    {
-      "query": "causes hangnails",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 27
+      "position": 26.5
     },
     {
       "query": "chà gót chân gần đây",
@@ -158,13 +130,6 @@
       "position": 90
     },
     {
-      "query": "curticle oil",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 9
-    },
-    {
       "query": "cut nail",
       "clicks": 0,
       "impressions": 1,
@@ -174,9 +139,9 @@
     {
       "query": "cuticle oil",
       "clicks": 0,
-      "impressions": 9,
+      "impressions": 7,
       "ctr": 0,
-      "position": 18.4
+      "position": 20.9
     },
     {
       "query": "cuticle oil là gì",
@@ -188,9 +153,9 @@
     {
       "query": "cách chữa dị ứng sơn gel",
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 1,
       "ctr": 0,
-      "position": 18.6
+      "position": 19
     },
     {
       "query": "cách chữa dị ứng sơn móng tay",
@@ -256,32 +221,11 @@
       "position": 49
     },
     {
-      "query": "dị ứng son",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 38
-    },
-    {
-      "query": "dị ứng sơn gel",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 28
-    },
-    {
       "query": "dị ứng với sơn gel",
       "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 20.7
-    },
-    {
-      "query": "first signs of contact dermatitis nails",
-      "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 80
+      "position": 19
     },
     {
       "query": "floor lamp vs nail polish",
@@ -314,30 +258,23 @@
     {
       "query": "gel allergy",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 99
+      "position": 101
     },
     {
       "query": "gel allergy nails",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 99.5
+      "position": 97
     },
     {
       "query": "gel allergy symptoms",
       "clicks": 0,
-      "impressions": 8,
+      "impressions": 6,
       "ctr": 0,
-      "position": 63.4
-    },
-    {
-      "query": "gel builder là gì",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 10
+      "position": 67
     },
     {
       "query": "gel nail allergic reaction",
@@ -356,37 +293,37 @@
     {
       "query": "gel nail polish allergy",
       "clicks": 0,
-      "impressions": 4,
+      "impressions": 3,
       "ctr": 0,
       "position": 58.3
     },
     {
       "query": "gel polish allergic reaction",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 2,
       "ctr": 0,
-      "position": 64.3
+      "position": 65
     },
     {
       "query": "gel polish allergy",
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 4,
       "ctr": 0,
-      "position": 69.8
+      "position": 69.5
     },
     {
       "query": "gel x allergic reaction",
       "clicks": 0,
-      "impressions": 6,
+      "impressions": 5,
       "ctr": 0,
-      "position": 62.8
+      "position": 62.4
     },
     {
       "query": "gel x allergy",
       "clicks": 0,
-      "impressions": 6,
+      "impressions": 5,
       "ctr": 0,
-      "position": 62.5
+      "position": 63.8
     },
     {
       "query": "hang nails",
@@ -405,16 +342,9 @@
     {
       "query": "hema allergy",
       "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 55.5
-    },
-    {
-      "query": "how long to wait to shower after pedicure",
-      "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 80
+      "position": 55
     },
     {
       "query": "is uv led lamp harmful",
@@ -592,13 +522,6 @@
       "position": 3.5
     },
     {
-      "query": "ombre nails lounge",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 11
-    },
-    {
       "query": "rag nails",
       "clicks": 0,
       "impressions": 1,
@@ -622,9 +545,9 @@
     {
       "query": "symptoms of allergic reaction to gel nails",
       "clicks": 0,
-      "impressions": 6,
+      "impressions": 5,
       "ctr": 0,
-      "position": 58.5
+      "position": 56.6
     },
     {
       "query": "table lamp vs nail polish",
@@ -632,13 +555,6 @@
       "impressions": 7,
       "ctr": 0,
       "position": 9
-    },
-    {
-      "query": "thuốc trị dị ứng sơn gel",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 23
     },
     {
       "query": "tiệm nail",
@@ -734,23 +650,16 @@
     {
       "query": "úp móng hay đắp gel bền hơn",
       "clicks": 0,
-      "impressions": 4,
+      "impressions": 1,
       "ctr": 0,
-      "position": 9.8
+      "position": 10
     },
     {
       "query": "đang mang thai có nên học nail không",
       "clicks": 0,
-      "impressions": 22,
+      "impressions": 18,
       "ctr": 0,
-      "position": 32.9
-    },
-    {
-      "query": "đắp móng gel có hại không",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 96
+      "position": 30.1
     },
     {
       "query": "倒 刺",
@@ -804,9 +713,9 @@
     {
       "query": "오벌 쉐입",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 2,
       "ctr": 0,
-      "position": 8.7
+      "position": 8.5
     },
     {
       "query": "오벌쉐입",
@@ -825,9 +734,9 @@
     {
       "query": "젤 연장 팁 연장 차이",
       "clicks": 0,
-      "impressions": 6,
+      "impressions": 5,
       "ctr": 0,
-      "position": 7.3
+      "position": 7.6
     },
     {
       "query": "젤네일 손톱 얇아짐",
@@ -846,9 +755,9 @@
     {
       "query": "젤연장 팁연장 차이",
       "clicks": 0,
-      "impressions": 6,
+      "impressions": 4,
       "ctr": 0,
-      "position": 9.8
+      "position": 10
     },
     {
       "query": "짧은 네일 쉐입",
@@ -883,23 +792,9 @@
     {
       "page": "https://vessca.com/",
       "clicks": 5,
-      "impressions": 123,
-      "ctr": 4.07,
-      "position": 3.9
-    },
-    {
-      "page": "https://vessca.com/blog/form-mong-oval-vuong-almond/",
-      "clicks": 1,
-      "impressions": 9,
-      "ctr": 11.11,
-      "position": 25.9
-    },
-    {
-      "page": "https://vessca.com/blog/nail-di-tiec-cuoi-nam/",
-      "clicks": 1,
-      "impressions": 1,
-      "ctr": 100,
-      "position": 1
+      "impressions": 120,
+      "ctr": 4.17,
+      "position": 4
     },
     {
       "page": "https://vessca.com/blog/nail-han-quoc-khac-gi-nail-thuong/",
@@ -911,9 +806,9 @@
     {
       "page": "https://vessca.com/blog/nail-noel-2026/",
       "clicks": 1,
-      "impressions": 9,
-      "ctr": 11.11,
-      "position": 7.2
+      "impressions": 7,
+      "ctr": 14.29,
+      "position": 7.7
     },
     {
       "page": "https://vessca.com/en/blog/nail-thach-han-quoc/",
@@ -925,23 +820,16 @@
     {
       "page": "https://vessca.com/ko/blog/di-ung-son-gel/",
       "clicks": 1,
-      "impressions": 11,
-      "ctr": 9.09,
-      "position": 23.3
-    },
-    {
-      "page": "https://vessca.com/ko/blog/lam-nail-xong-bao-lau-rua-tay/",
-      "clicks": 1,
-      "impressions": 4,
-      "ctr": 25,
-      "position": 9.3
+      "impressions": 10,
+      "ctr": 10,
+      "position": 24.7
     },
     {
       "page": "https://vessca.com/ko/blog/up-mong-va-dap-gel-khac-nhau/",
       "clicks": 1,
-      "impressions": 32,
-      "ctr": 3.13,
-      "position": 9.8
+      "impressions": 26,
+      "ctr": 3.85,
+      "position": 10.4
     },
     {
       "page": "https://vessca.com/zh/blog/lam-nail-cho-khach-du-lich-sai-gon/",
@@ -953,9 +841,9 @@
     {
       "page": "https://vessca.com/zh/blog/nail-noel-2026/",
       "clicks": 1,
-      "impressions": 25,
-      "ctr": 4,
-      "position": 17.5
+      "impressions": 21,
+      "ctr": 4.76,
+      "position": 18
     },
     {
       "page": "https://vessca.com/#booking",
@@ -1044,23 +932,23 @@
     {
       "page": "https://vessca.com/blog/ba-bau-lam-nail-duoc-khong/",
       "clicks": 0,
-      "impressions": 25,
+      "impressions": 21,
       "ctr": 0,
-      "position": 29.5
+      "position": 26.5
     },
     {
       "page": "https://vessca.com/blog/bao-lau-nen-lam-nail-mot-lan/",
       "clicks": 0,
-      "impressions": 28,
+      "impressions": 24,
       "ctr": 0,
       "position": 7
     },
     {
       "page": "https://vessca.com/blog/base-coat-top-coat-la-gi/",
       "clicks": 0,
-      "impressions": 8,
+      "impressions": 3,
       "ctr": 0,
-      "position": 11.9
+      "position": 6.3
     },
     {
       "page": "https://vessca.com/blog/bo-suu-tap-son-han-quoc-tai-vessca/",
@@ -1093,9 +981,9 @@
     {
       "page": "https://vessca.com/blog/dau-duong-vien-mong-cuticle-oil/",
       "clicks": 0,
-      "impressions": 23,
+      "impressions": 18,
       "ctr": 0,
-      "position": 11.8
+      "position": 12.9
     },
     {
       "page": "https://vessca.com/blog/den-vessca-gui-xe-dat-lich/",
@@ -1107,23 +995,30 @@
     {
       "page": "https://vessca.com/blog/di-ung-son-gel/",
       "clicks": 0,
-      "impressions": 29,
+      "impressions": 13,
       "ctr": 0,
-      "position": 22.7
+      "position": 22.6
+    },
+    {
+      "page": "https://vessca.com/blog/form-mong-oval-vuong-almond/",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 28.8
     },
     {
       "page": "https://vessca.com/blog/gel-builder-lam-cung-mong/",
       "clicks": 0,
-      "impressions": 19,
+      "impressions": 13,
       "ctr": 0,
-      "position": 18.3
+      "position": 21.5
     },
     {
       "page": "https://vessca.com/blog/gel-x-dual-form-dap-bot/",
       "clicks": 0,
-      "impressions": 12,
+      "impressions": 6,
       "ctr": 0,
-      "position": 5.5
+      "position": 4.5
     },
     {
       "page": "https://vessca.com/blog/gia-lam-nail-binh-thanh/",
@@ -1163,16 +1058,9 @@
     {
       "page": "https://vessca.com/blog/lan-dau-lam-nail-can-biet-gi/",
       "clicks": 0,
-      "impressions": 9,
+      "impressions": 8,
       "ctr": 0,
-      "position": 14.2
-    },
-    {
-      "page": "https://vessca.com/blog/lich-duong-mong-giua-hai-lan-lam-nail/",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 10
+      "position": 15.3
     },
     {
       "page": "https://vessca.com/blog/mong-soc-doc-dom-trang/",
@@ -1198,9 +1086,9 @@
     {
       "page": "https://vessca.com/blog/nail-co-dau/",
       "clicks": 0,
-      "impressions": 14,
+      "impressions": 11,
       "ctr": 0,
-      "position": 6.5
+      "position": 6.1
     },
     {
       "page": "https://vessca.com/blog/nail-dinh-da-kieu-han/",
@@ -1212,7 +1100,7 @@
     {
       "page": "https://vessca.com/blog/nail-mat-meo-han-quoc/",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
       "position": 6
     },
@@ -1254,9 +1142,9 @@
     {
       "page": "https://vessca.com/blog/nail-trang-guong/",
       "clicks": 0,
-      "impressions": 16,
+      "impressions": 14,
       "ctr": 0,
-      "position": 10.9
+      "position": 11.6
     },
     {
       "page": "https://vessca.com/blog/nail-van-phong-kieu-han/",
@@ -1282,9 +1170,9 @@
     {
       "page": "https://vessca.com/blog/son-gel-co-hai-cho-mong-khong/",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 2,
       "ctr": 0,
-      "position": 36.3
+      "position": 6.5
     },
     {
       "page": "https://vessca.com/blog/son-gel-han-quoc-chinh-hang/",
@@ -1324,9 +1212,9 @@
     {
       "page": "https://vessca.com/blog/up-mong-va-dap-gel-khac-nhau/",
       "clicks": 0,
-      "impressions": 86,
+      "impressions": 74,
       "ctr": 0,
-      "position": 6.9
+      "position": 6.7
     },
     {
       "page": "https://vessca.com/blog/ve-nail-tay-hay-sticker/",
@@ -1380,9 +1268,9 @@
     {
       "page": "https://vessca.com/en/blog/di-ung-son-gel/",
       "clicks": 0,
-      "impressions": 73,
+      "impressions": 59,
       "ctr": 0,
-      "position": 66.2
+      "position": 66
     },
     {
       "page": "https://vessca.com/en/blog/gel-x-dual-form-dap-bot/",
@@ -1413,25 +1301,11 @@
       "position": 10
     },
     {
-      "page": "https://vessca.com/en/blog/lam-nail-xong-bao-lau-rua-tay/",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 80
-    },
-    {
       "page": "https://vessca.com/en/blog/may-tiet-trung-dung-cu-nail/",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
       "position": 2
-    },
-    {
-      "page": "https://vessca.com/en/blog/mong-soc-doc-dom-trang/",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 25.5
     },
     {
       "page": "https://vessca.com/en/blog/nail-co-dau/",
@@ -1443,9 +1317,9 @@
     {
       "page": "https://vessca.com/en/blog/nail-han-quoc-khac-gi-nail-thuong/",
       "clicks": 0,
-      "impressions": 17,
+      "impressions": 15,
       "ctr": 0,
-      "position": 5.8
+      "position": 5.5
     },
     {
       "page": "https://vessca.com/en/blog/nail-mau-do-kieu-han/",
@@ -1464,9 +1338,9 @@
     {
       "page": "https://vessca.com/en/blog/nail-ombre-kieu-han/",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 6
+      "position": 1
     },
     {
       "page": "https://vessca.com/en/blog/nail-trang-guong/",
@@ -1478,9 +1352,9 @@
     {
       "page": "https://vessca.com/en/blog/nam-gioi-cham-soc-mong/",
       "clicks": 0,
-      "impressions": 11,
+      "impressions": 9,
       "ctr": 0,
-      "position": 13.3
+      "position": 14.9
     },
     {
       "page": "https://vessca.com/en/blog/tiem-nail-gan-phu-nhuan-go-vap/",
@@ -1488,13 +1362,6 @@
       "impressions": 3,
       "ctr": 0,
       "position": 5.3
-    },
-    {
-      "page": "https://vessca.com/en/blog/tiem-nail-kieu-han-o-sai-gon/",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 4
     },
     {
       "page": "https://vessca.com/en/blog/up-mong-va-dap-gel-khac-nhau/",
@@ -1506,9 +1373,9 @@
     {
       "page": "https://vessca.com/en/blog/xuoc-mang-ro-quanh-mong/",
       "clicks": 0,
-      "impressions": 8,
+      "impressions": 7,
       "ctr": 0,
-      "position": 39.5
+      "position": 41.3
     },
     {
       "page": "https://vessca.com/ko/blog/bao-lau-nen-lam-nail-mot-lan/",
@@ -1527,9 +1394,9 @@
     {
       "page": "https://vessca.com/ko/blog/cach-giu-nail-lau-bong/",
       "clicks": 0,
-      "impressions": 4,
+      "impressions": 2,
       "ctr": 0,
-      "position": 11.3
+      "position": 10
     },
     {
       "page": "https://vessca.com/ko/blog/cat-da-kieu-han/",
@@ -1562,9 +1429,9 @@
     {
       "page": "https://vessca.com/ko/blog/form-mong-oval-vuong-almond/",
       "clicks": 0,
-      "impressions": 14,
+      "impressions": 12,
       "ctr": 0,
-      "position": 15.3
+      "position": 16.3
     },
     {
       "page": "https://vessca.com/ko/blog/gia-lam-nail-binh-thanh/",
@@ -1581,11 +1448,18 @@
       "position": 8
     },
     {
-      "page": "https://vessca.com/ko/blog/lan-dau-lam-nail-can-biet-gi/",
+      "page": "https://vessca.com/ko/blog/lam-nail-xong-bao-lau-rua-tay/",
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 30
+      "position": 5.5
+    },
+    {
+      "page": "https://vessca.com/ko/blog/lan-dau-lam-nail-can-biet-gi/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 59
     },
     {
       "page": "https://vessca.com/ko/blog/may-tiet-trung-dung-cu-nail/",
@@ -1604,9 +1478,9 @@
     {
       "page": "https://vessca.com/ko/blog/mong-yeu-co-lam-gel-duoc-khong/",
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 4,
       "ctr": 0,
-      "position": 32.4
+      "position": 38.3
     },
     {
       "page": "https://vessca.com/ko/blog/nail-mau-gi-hop-tong-da/",
@@ -1632,9 +1506,9 @@
     {
       "page": "https://vessca.com/ko/blog/tu-thao-gel-o-nha-co-duoc-khong/",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 30
+      "position": 18
     },
     {
       "page": "https://vessca.com/zh/bang-gia/",
@@ -1653,9 +1527,9 @@
     {
       "page": "https://vessca.com/zh/blog/bao-lau-nen-lam-nail-mot-lan/",
       "clicks": 0,
-      "impressions": 9,
+      "impressions": 5,
       "ctr": 0,
-      "position": 8.3
+      "position": 8.4
     },
     {
       "page": "https://vessca.com/zh/blog/base-coat-top-coat-la-gi/",
@@ -1674,9 +1548,9 @@
     {
       "page": "https://vessca.com/zh/blog/cat-mong-tay-dung-cach/",
       "clicks": 0,
-      "impressions": 10,
+      "impressions": 9,
       "ctr": 0,
-      "position": 13.8
+      "position": 15.1
     },
     {
       "page": "https://vessca.com/zh/blog/dau-duong-vien-mong-cuticle-oil/",
@@ -1688,9 +1562,9 @@
     {
       "page": "https://vessca.com/zh/blog/den-uv-led-lam-nail-co-hai-khong/",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 7
+      "position": 6
     },
     {
       "page": "https://vessca.com/zh/blog/den-vessca-gui-xe-dat-lich/",
@@ -1737,9 +1611,9 @@
     {
       "page": "https://vessca.com/zh/blog/lam-nail-xong-bao-lau-rua-tay/",
       "clicks": 0,
-      "impressions": 13,
+      "impressions": 12,
       "ctr": 0,
-      "position": 6.6
+      "position": 6.3
     },
     {
       "page": "https://vessca.com/zh/blog/may-tiet-trung-dung-cu-nail/",
@@ -1761,13 +1635,6 @@
       "impressions": 3,
       "ctr": 0,
       "position": 4.3
-    },
-    {
-      "page": "https://vessca.com/zh/blog/nail-mong-ngan-kieu-han/",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 10
     },
     {
       "page": "https://vessca.com/zh/blog/nail-van-da-marble/",
@@ -1803,9 +1670,9 @@
       "page": "https://vessca.com/zh/blog/nail-noel-2026/",
       "query": "聖誕美甲2026",
       "clicks": 1,
-      "impressions": 4,
-      "ctr": 25,
-      "position": 30
+      "impressions": 3,
+      "ctr": 33.33,
+      "position": 28.3
     },
     {
       "page": "https://vessca.com/",
@@ -2035,25 +1902,17 @@
       "page": "https://vessca.com/blog/ba-bau-lam-nail-duoc-khong/",
       "query": "đang mang thai có nên học nail không",
       "clicks": 0,
-      "impressions": 22,
+      "impressions": 18,
       "ctr": 0,
-      "position": 32.9
-    },
-    {
-      "page": "https://vessca.com/blog/base-coat-top-coat-la-gi/",
-      "query": "base coat là gì",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 45
+      "position": 30.1
     },
     {
       "page": "https://vessca.com/blog/base-coat-top-coat-la-gi/",
       "query": "base coat và top coat là gì",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 1,
       "ctr": 0,
-      "position": 8.3
+      "position": 7
     },
     {
       "page": "https://vessca.com/blog/bo-suu-tap-son-han-quoc-tai-vessca/",
@@ -2089,19 +1948,11 @@
     },
     {
       "page": "https://vessca.com/blog/dau-duong-vien-mong-cuticle-oil/",
-      "query": "curticle oil",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 9
-    },
-    {
-      "page": "https://vessca.com/blog/dau-duong-vien-mong-cuticle-oil/",
       "query": "cuticle oil",
       "clicks": 0,
-      "impressions": 9,
+      "impressions": 7,
       "ctr": 0,
-      "position": 18.4
+      "position": 20.9
     },
     {
       "page": "https://vessca.com/blog/dau-duong-vien-mong-cuticle-oil/",
@@ -2115,25 +1966,25 @@
       "page": "https://vessca.com/blog/di-ung-son-gel/",
       "query": "bị dị ứng sơn gel",
       "clicks": 0,
-      "impressions": 6,
+      "impressions": 3,
       "ctr": 0,
-      "position": 26.2
+      "position": 28.3
     },
     {
       "page": "https://vessca.com/blog/di-ung-son-gel/",
       "query": "bị dị ứng với sơn gel",
       "clicks": 0,
-      "impressions": 4,
+      "impressions": 2,
       "ctr": 0,
-      "position": 23
+      "position": 26.5
     },
     {
       "page": "https://vessca.com/blog/di-ung-son-gel/",
       "query": "cách chữa dị ứng sơn gel",
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 1,
       "ctr": 0,
-      "position": 18.6
+      "position": 19
     },
     {
       "page": "https://vessca.com/blog/di-ung-son-gel/",
@@ -2153,35 +2004,11 @@
     },
     {
       "page": "https://vessca.com/blog/di-ung-son-gel/",
-      "query": "dị ứng son",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 38
-    },
-    {
-      "page": "https://vessca.com/blog/di-ung-son-gel/",
-      "query": "dị ứng sơn gel",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 28
-    },
-    {
-      "page": "https://vessca.com/blog/di-ung-son-gel/",
       "query": "dị ứng với sơn gel",
       "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 20.7
-    },
-    {
-      "page": "https://vessca.com/blog/di-ung-son-gel/",
-      "query": "thuốc trị dị ứng sơn gel",
-      "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 23
+      "position": 19
     },
     {
       "page": "https://vessca.com/blog/form-mong-oval-vuong-almond/",
@@ -2225,19 +2052,11 @@
     },
     {
       "page": "https://vessca.com/blog/gel-builder-lam-cung-mong/",
-      "query": "builder gel la gì",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 11
-    },
-    {
-      "page": "https://vessca.com/blog/gel-builder-lam-cung-mong/",
       "query": "builder gel là gì",
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 4,
       "ctr": 0,
-      "position": 19.8
+      "position": 22
     },
     {
       "page": "https://vessca.com/blog/gel-builder-lam-cung-mong/",
@@ -2246,14 +2065,6 @@
       "impressions": 1,
       "ctr": 0,
       "position": 17
-    },
-    {
-      "page": "https://vessca.com/blog/gel-builder-lam-cung-mong/",
-      "query": "gel builder là gì",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 10
     },
     {
       "page": "https://vessca.com/blog/gel-x-dual-form-dap-bot/",
@@ -2320,14 +2131,6 @@
       "position": 9
     },
     {
-      "page": "https://vessca.com/blog/son-gel-co-hai-cho-mong-khong/",
-      "query": "đắp móng gel có hại không",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 96
-    },
-    {
       "page": "https://vessca.com/blog/up-mong-va-dap-gel-khac-nhau/",
       "query": "dual form khác gì úp móng",
       "clicks": 0,
@@ -2371,9 +2174,9 @@
       "page": "https://vessca.com/blog/up-mong-va-dap-gel-khac-nhau/",
       "query": "úp móng hay đắp gel bền hơn",
       "clicks": 0,
-      "impressions": 4,
+      "impressions": 1,
       "ctr": 0,
-      "position": 9.8
+      "position": 10
     },
     {
       "page": "https://vessca.com/blog/xuoc-mang-ro-quanh-mong/",
@@ -2473,17 +2276,9 @@
     },
     {
       "page": "https://vessca.com/en/blog/di-ung-son-gel/",
-      "query": "allergic reaction to gel nails",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 55
-    },
-    {
-      "page": "https://vessca.com/en/blog/di-ung-son-gel/",
       "query": "allergic reaction to gel polish",
       "clicks": 0,
-      "impressions": 7,
+      "impressions": 6,
       "ctr": 0,
       "position": 62
     },
@@ -2521,35 +2316,27 @@
     },
     {
       "page": "https://vessca.com/en/blog/di-ung-son-gel/",
-      "query": "first signs of contact dermatitis nails",
+      "query": "gel allergy",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 80
-    },
-    {
-      "page": "https://vessca.com/en/blog/di-ung-son-gel/",
-      "query": "gel allergy",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 99
+      "position": 101
     },
     {
       "page": "https://vessca.com/en/blog/di-ung-son-gel/",
       "query": "gel allergy nails",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 99.5
+      "position": 97
     },
     {
       "page": "https://vessca.com/en/blog/di-ung-son-gel/",
       "query": "gel allergy symptoms",
       "clicks": 0,
-      "impressions": 8,
+      "impressions": 6,
       "ctr": 0,
-      "position": 63.4
+      "position": 67
     },
     {
       "page": "https://vessca.com/en/blog/di-ung-son-gel/",
@@ -2571,7 +2358,7 @@
       "page": "https://vessca.com/en/blog/di-ung-son-gel/",
       "query": "gel nail polish allergy",
       "clicks": 0,
-      "impressions": 4,
+      "impressions": 3,
       "ctr": 0,
       "position": 58.3
     },
@@ -2579,49 +2366,49 @@
       "page": "https://vessca.com/en/blog/di-ung-son-gel/",
       "query": "gel polish allergic reaction",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 2,
       "ctr": 0,
-      "position": 64.3
+      "position": 65
     },
     {
       "page": "https://vessca.com/en/blog/di-ung-son-gel/",
       "query": "gel polish allergy",
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 4,
       "ctr": 0,
-      "position": 69.8
+      "position": 69.5
     },
     {
       "page": "https://vessca.com/en/blog/di-ung-son-gel/",
       "query": "gel x allergic reaction",
       "clicks": 0,
-      "impressions": 6,
+      "impressions": 5,
       "ctr": 0,
-      "position": 62.8
+      "position": 62.4
     },
     {
       "page": "https://vessca.com/en/blog/di-ung-son-gel/",
       "query": "gel x allergy",
       "clicks": 0,
-      "impressions": 6,
+      "impressions": 5,
       "ctr": 0,
-      "position": 62.5
+      "position": 63.8
     },
     {
       "page": "https://vessca.com/en/blog/di-ung-son-gel/",
       "query": "hema allergy",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 55.5
+      "position": 55
     },
     {
       "page": "https://vessca.com/en/blog/di-ung-son-gel/",
       "query": "symptoms of allergic reaction to gel nails",
       "clicks": 0,
-      "impressions": 6,
+      "impressions": 5,
       "ctr": 0,
-      "position": 58.5
+      "position": 56.6
     },
     {
       "page": "https://vessca.com/en/blog/gel-x-dual-form-dap-bot/",
@@ -2640,22 +2427,6 @@
       "position": 10
     },
     {
-      "page": "https://vessca.com/en/blog/lam-nail-xong-bao-lau-rua-tay/",
-      "query": "how long to wait to shower after pedicure",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 80
-    },
-    {
-      "page": "https://vessca.com/en/blog/nail-ombre-kieu-han/",
-      "query": "ombre nails lounge",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 11
-    },
-    {
       "page": "https://vessca.com/en/blog/nail-trang-guong/",
       "query": "saigon nails price list",
       "clicks": 0,
@@ -2670,14 +2441,6 @@
       "impressions": 1,
       "ctr": 0,
       "position": 5
-    },
-    {
-      "page": "https://vessca.com/en/blog/xuoc-mang-ro-quanh-mong/",
-      "query": "causes hangnails",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 27
     },
     {
       "page": "https://vessca.com/en/blog/xuoc-mang-ro-quanh-mong/",
@@ -2747,9 +2510,9 @@
       "page": "https://vessca.com/ko/blog/form-mong-oval-vuong-almond/",
       "query": "오벌 쉐입",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 2,
       "ctr": 0,
-      "position": 8.7
+      "position": 8.5
     },
     {
       "page": "https://vessca.com/ko/blog/form-mong-oval-vuong-almond/",
@@ -2803,17 +2566,17 @@
       "page": "https://vessca.com/ko/blog/up-mong-va-dap-gel-khac-nhau/",
       "query": "젤 연장 팁 연장 차이",
       "clicks": 0,
-      "impressions": 6,
+      "impressions": 5,
       "ctr": 0,
-      "position": 7.3
+      "position": 7.6
     },
     {
       "page": "https://vessca.com/ko/blog/up-mong-va-dap-gel-khac-nhau/",
       "query": "젤연장 팁연장 차이",
       "clicks": 0,
-      "impressions": 6,
+      "impressions": 4,
       "ctr": 0,
-      "position": 9.8
+      "position": 10
     },
     {
       "page": "https://vessca.com/ko/blog/up-mong-va-dap-gel-khac-nhau/",
@@ -2876,30 +2639,23 @@
     {
       "page": "https://vessca.com/blog/bao-lau-nen-lam-nail-mot-lan/",
       "clicks": 0,
-      "impressions": 28,
+      "impressions": 24,
       "ctr": 0,
       "position": 7
     },
     {
       "page": "https://vessca.com/zh/blog/nail-noel-2026/",
       "clicks": 1,
-      "impressions": 25,
-      "ctr": 4,
-      "position": 17.5
+      "impressions": 21,
+      "ctr": 4.76,
+      "position": 18
     },
     {
       "page": "https://vessca.com/en/blog/nail-han-quoc-khac-gi-nail-thuong/",
       "clicks": 0,
-      "impressions": 17,
+      "impressions": 15,
       "ctr": 0,
-      "position": 5.8
-    },
-    {
-      "page": "https://vessca.com/blog/nail-co-dau/",
-      "clicks": 0,
-      "impressions": 14,
-      "ctr": 0,
-      "position": 6.5
+      "position": 5.5
     },
     {
       "page": "https://vessca.com/zh/blog/form-mong-oval-vuong-almond/",
@@ -2911,31 +2667,16 @@
     {
       "page": "https://vessca.com/zh/blog/lam-nail-xong-bao-lau-rua-tay/",
       "clicks": 0,
-      "impressions": 13,
+      "impressions": 12,
       "ctr": 0,
-      "position": 6.6
+      "position": 6.3
     },
     {
-      "page": "https://vessca.com/en/blog/nam-gioi-cham-soc-mong/",
+      "page": "https://vessca.com/blog/nail-co-dau/",
       "clicks": 0,
       "impressions": 11,
       "ctr": 0,
-      "position": 13.3
-    },
-    {
-      "page": "https://vessca.com/zh/blog/cat-mong-tay-dung-cach/",
-      "clicks": 0,
-      "impressions": 10,
-      "ctr": 0,
-      "position": 13.8
-    },
-    {
-      "page": "https://vessca.com/blog/dau-duong-vien-mong-cuticle-oil/",
-      "query": "cuticle oil",
-      "clicks": 0,
-      "impressions": 9,
-      "ctr": 0,
-      "position": 18.4
+      "position": 6.1
     },
     {
       "page": "https://vessca.com/zh/blog/base-coat-top-coat-la-gi/",
@@ -2946,25 +2687,25 @@
       "position": 8.6
     },
     {
-      "page": "https://vessca.com/blog/nail-noel-2026/",
-      "clicks": 1,
+      "page": "https://vessca.com/en/blog/nam-gioi-cham-soc-mong/",
+      "clicks": 0,
       "impressions": 9,
-      "ctr": 11.11,
-      "position": 7.2
+      "ctr": 0,
+      "position": 14.9
+    },
+    {
+      "page": "https://vessca.com/zh/blog/cat-mong-tay-dung-cach/",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 15.1
     },
     {
       "page": "https://vessca.com/blog/lan-dau-lam-nail-can-biet-gi/",
       "clicks": 0,
-      "impressions": 9,
+      "impressions": 8,
       "ctr": 0,
-      "position": 14.2
-    },
-    {
-      "page": "https://vessca.com/zh/blog/bao-lau-nen-lam-nail-mot-lan/",
-      "clicks": 0,
-      "impressions": 9,
-      "ctr": 0,
-      "position": 8.3
+      "position": 15.3
     },
     {
       "page": "https://vessca.com/en/blog/den-uv-led-lam-nail-co-hai-khong/",
@@ -2975,6 +2716,13 @@
       "position": 9
     },
     {
+      "page": "https://vessca.com/blog/nail-noel-2026/",
+      "clicks": 1,
+      "impressions": 7,
+      "ctr": 14.29,
+      "position": 7.7
+    },
+    {
       "page": "https://vessca.com/blog/up-mong-va-dap-gel-khac-nhau/",
       "query": "dual form khác gì đắp gel",
       "clicks": 0,
@@ -2983,44 +2731,12 @@
       "position": 8.5
     },
     {
-      "page": "https://vessca.com/ko/blog/up-mong-va-dap-gel-khac-nhau/",
-      "query": "젤 연장 팁 연장 차이",
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 7.3
-    },
-    {
-      "page": "https://vessca.com/ko/blog/up-mong-va-dap-gel-khac-nhau/",
-      "query": "젤연장 팁연장 차이",
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 9.8
-    },
-    {
       "page": "https://vessca.com/blog/dau-duong-vien-mong-cuticle-oil/",
       "query": "cuticle oil là gì",
       "clicks": 0,
       "impressions": 5,
       "ctr": 0,
       "position": 9
-    },
-    {
-      "page": "https://vessca.com/blog/di-ung-son-gel/",
-      "query": "cách chữa dị ứng sơn gel",
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 18.6
-    },
-    {
-      "page": "https://vessca.com/blog/gel-builder-lam-cung-mong/",
-      "query": "builder gel là gì",
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 19.8
     },
     {
       "page": "https://vessca.com/blog/up-mong-va-dap-gel-khac-nhau/",
@@ -3047,6 +2763,21 @@
       "position": 8.4
     },
     {
+      "page": "https://vessca.com/ko/blog/up-mong-va-dap-gel-khac-nhau/",
+      "query": "젤 연장 팁 연장 차이",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 7.6
+    },
+    {
+      "page": "https://vessca.com/zh/blog/bao-lau-nen-lam-nail-mot-lan/",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 8.4
+    },
+    {
       "page": "https://vessca.com/blog/up-mong-va-dap-gel-khac-nhau/",
       "query": "nên úp móng hay đắp gel",
       "clicks": 0,
@@ -3055,19 +2786,12 @@
       "position": 8
     },
     {
-      "page": "https://vessca.com/blog/up-mong-va-dap-gel-khac-nhau/",
-      "query": "úp móng hay đắp gel bền hơn",
+      "page": "https://vessca.com/ko/blog/up-mong-va-dap-gel-khac-nhau/",
+      "query": "젤연장 팁연장 차이",
       "clicks": 0,
       "impressions": 4,
       "ctr": 0,
-      "position": 9.8
-    },
-    {
-      "page": "https://vessca.com/ko/blog/lam-nail-xong-bao-lau-rua-tay/",
-      "clicks": 1,
-      "impressions": 4,
-      "ctr": 25,
-      "position": 9.3
+      "position": 10
     },
     {
       "page": "https://vessca.com/blog/hay-can-mong-tay-lam-nail-duoc-khong/",
@@ -3091,13 +2815,6 @@
       "position": 6.5
     },
     {
-      "page": "https://vessca.com/ko/blog/cach-giu-nail-lau-bong/",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 11.3
-    },
-    {
       "page": "https://vessca.com/ko/blog/den-uv-led-lam-nail-co-hai-khong/",
       "clicks": 0,
       "impressions": 4,
@@ -3119,14 +2836,6 @@
       "position": 6.8
     },
     {
-      "page": "https://vessca.com/blog/base-coat-top-coat-la-gi/",
-      "query": "base coat và top coat là gì",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 8.3
-    },
-    {
       "page": "https://vessca.com/blog/gel-x-dual-form-dap-bot/",
       "query": "dual form khác gì đắp gel",
       "clicks": 0,
@@ -3141,14 +2850,6 @@
       "impressions": 3,
       "ctr": 0,
       "position": 7.3
-    },
-    {
-      "page": "https://vessca.com/ko/blog/form-mong-oval-vuong-almond/",
-      "query": "오벌 쉐입",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 8.7
     },
     {
       "page": "https://vessca.com/ko/blog/up-mong-va-dap-gel-khac-nhau/",
@@ -3167,14 +2868,92 @@
       "position": 9.7
     },
     {
+      "page": "https://vessca.com/blog/base-coat-top-coat-la-gi/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 6.3
+    },
+    {
       "page": "https://vessca.com/blog/mong-yeu-co-lam-gel-duoc-khong/",
       "clicks": 0,
       "impressions": 3,
       "ctr": 0,
       "position": 5.3
+    },
+    {
+      "page": "https://vessca.com/blog/nail-velvet-han-quoc/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 6.3
+    },
+    {
+      "page": "https://vessca.com/blog/tu-thao-gel-o-nha-co-duoc-khong/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 11.3
+    },
+    {
+      "page": "https://vessca.com/en/blog/tiem-nail-gan-phu-nhuan-go-vap/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 5.3
+    },
+    {
+      "page": "https://vessca.com/en/blog/up-mong-va-dap-gel-khac-nhau/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 9.3
+    },
+    {
+      "page": "https://vessca.com/ko/blog/base-coat-top-coat-la-gi/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 9.3
+    },
+    {
+      "page": "https://vessca.com/zh/blog/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "page": "https://vessca.com/zh/blog/lam-mong-chan-kieu-han/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 10.3
     }
   ],
   "chuaIndex": [
+    {
+      "url": "https://vessca.com/blog/an-gi-cho-mong-tay-chac-khoe/",
+      "slug": "an-gi-cho-mong-tay-chac-khoe",
+      "title": "Ăn gì cho móng tay chắc khoẻ: dưỡng chất và những điều nên biết",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
+      "url": "https://vessca.com/blog/bao-lau-nen-goi-dau-o-tiem/",
+      "slug": "bao-lau-nen-goi-dau-o-tiem",
+      "title": "Bao lâu nên gội đầu ở tiệm một lần?",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
     {
       "url": "https://vessca.com/blog/bao-ve-nail-khi-lam-viec-nha/",
       "slug": "bao-ve-nail-khi-lam-viec-nha",
@@ -3237,9 +3016,9 @@
       "banDich": {
         "en": 21,
         "ko": 4,
-        "zh": 2
+        "zh": 1
       },
-      "banDichHien": 27
+      "banDichHien": 26
     },
     {
       "url": "https://vessca.com/blog/dich-vu-le-goi-dau-massage-mat-na/",
@@ -3286,9 +3065,31 @@
       "banDichHien": 0
     },
     {
+      "url": "https://vessca.com/blog/goi-dau-cho-toc-dau-nhanh-bet/",
+      "slug": "goi-dau-cho-toc-dau-nhanh-bet",
+      "title": "Tóc nhanh bết: nguyên nhân thường gặp và gói gội đầu phù hợp",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
       "url": "https://vessca.com/blog/goi-dau-duong-sinh-binh-thanh/",
       "slug": "goi-dau-duong-sinh-binh-thanh",
       "title": "Gội đầu dưỡng sinh Bình Thạnh: bảng giá bốn gói, từ 99.000₫",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
+      "url": "https://vessca.com/blog/goi-dau-duong-sinh-cho-nam/",
+      "slug": "goi-dau-duong-sinh-cho-nam",
+      "title": "Gội đầu dưỡng sinh cho nam ở Bình Thạnh: chọn gói nào",
       "banDich": {
         "en": 0,
         "ko": 0,
@@ -3418,6 +3219,17 @@
       "banDichHien": 1
     },
     {
+      "url": "https://vessca.com/blog/lich-duong-mong-giua-hai-lan-lam-nail/",
+      "slug": "lich-duong-mong-giua-hai-lan-lam-nail",
+      "title": "Lịch dưỡng móng giữa hai lần làm nail: làm gì từng tuần",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
       "url": "https://vessca.com/blog/may-tiet-trung-dung-cu-nail/",
       "slug": "may-tiet-trung-dung-cu-nail",
       "title": "Máy tiệt trùng dụng cụ nail: vì sao lau cồn là chưa đủ",
@@ -3427,6 +3239,17 @@
         "zh": 4
       },
       "banDichHien": 6
+    },
+    {
+      "url": "https://vessca.com/blog/nail-cay-thong-noel/",
+      "slug": "nail-cay-thong-noel",
+      "title": "Nail vẽ cây thông: ba cách rút gọn cho vừa móng",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
     },
     {
       "url": "https://vessca.com/blog/nail-cho-me-co-dau/",
@@ -3443,6 +3266,17 @@
       "url": "https://vessca.com/blog/nail-co-dau-kieu-han/",
       "slug": "nail-co-dau-kieu-han",
       "title": "Nail cô dâu kiểu Hàn: bốn hướng tối giản và nên dừng chi tiết ở đâu",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
+      "url": "https://vessca.com/blog/nail-di-tiec-cuoi-nam/",
+      "slug": "nail-di-tiec-cuoi-nam",
+      "title": "Nail đi tiệc cuối năm: chọn theo lịch tiệc, đừng chọn theo ảnh mẫu",
       "banDich": {
         "en": 0,
         "ko": 0,
@@ -3501,9 +3335,9 @@
       "banDich": {
         "en": 1,
         "ko": 4,
-        "zh": 1
+        "zh": 0
       },
-      "banDichHien": 6
+      "banDichHien": 5
     },
     {
       "url": "https://vessca.com/blog/nail-mua-mua-sai-gon/",
@@ -3531,6 +3365,39 @@
       "url": "https://vessca.com/blog/nail-noel-do-xanh/",
       "slug": "nail-noel-do-xanh",
       "title": "Nail Noel đỏ xanh: bốn cách phối không bị rối mắt",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
+      "url": "https://vessca.com/blog/nail-noel-mat-meo/",
+      "slug": "nail-noel-mat-meo",
+      "title": "Nail mắt mèo mùa Noel: bốn tông đẹp và cách chọn hướng dải sáng",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
+      "url": "https://vessca.com/blog/nail-noel-mong-ngan/",
+      "slug": "nail-noel-mong-ngan",
+      "title": "Nail Noel cho móng ngắn: năm mẫu vừa vặn, không rườm rà",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
+      "url": "https://vessca.com/blog/nail-noel-nhu-vang/",
+      "slug": "nail-noel-nhu-vang",
+      "title": "Nail nhũ vàng mùa Noel: ba mức nhũ và cách phối nền",
       "banDich": {
         "en": 0,
         "ko": 0,
@@ -3575,6 +3442,17 @@
       "url": "https://vessca.com/blog/nail-sinh-vien-binh-thanh/",
       "slug": "nail-sinh-vien-binh-thanh",
       "title": "Nail cho sinh viên ở Bình Thạnh: bộ gọn đẹp dưới 250.000₫",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
+      "url": "https://vessca.com/blog/nail-tat-nien-cong-ty/",
+      "slug": "nail-tat-nien-cong-ty",
+      "title": "Nail đi tiệc tất niên công ty: bốn mẫu dùng được cả hôm sau",
       "banDich": {
         "en": 0,
         "ko": 0,
@@ -3631,11 +3509,11 @@
       "slug": "nam-gioi-cham-soc-mong",
       "title": "Nam giới chăm sóc móng: một buổi gồm gì, mất bao lâu, bao nhiêu tiền",
       "banDich": {
-        "en": 11,
+        "en": 9,
         "ko": 0,
         "zh": 0
       },
-      "banDichHien": 11
+      "banDichHien": 9
     },
     {
       "url": "https://vessca.com/blog/nam-mong-dau-hieu/",

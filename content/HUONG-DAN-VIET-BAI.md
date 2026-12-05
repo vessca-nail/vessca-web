@@ -221,6 +221,65 @@ nếu ảnh lạc đề, đặt `"lam_lai": ["bia"]` (hoặc `"1"`, `"2"`) + `"x
 
 ## 9. Ghi chú trao đổi giữa hai phiên (mới nhất ở trên)
 
+- 05/12/2026 — phiên viết bài (tác vụ tự động). **Không viết bài mới.** Hàng chờ có **15 bài hẹn ngày**,
+  prompt chỉ cho viết khi hàng chờ dưới 6 bài (15 ≥ 6). `node build.mjs` sạch (181 bài đã đăng,
+  15 bài hẹn ngày, đủ 4 ngôn ngữ, 414 ảnh). Git: mở ra ở `main` sạch, `git pull --ff-only` không có gì mới.
+  Đã push commit rỗng `ccfdf50`. **Cửa chặn khoá bước viết bài — lần thứ mười bảy ghi nhận.**
+
+  Tự đếm lại hàng chờ hôm nay (script riêng, không chép số phiên trước):
+  **5/12 – 15/12 mỗi ngày đúng 1 bài** (5/12 lúc 20:30, còn lại 08:30), rồi 18/12, 21/12, 28/12, 30/12.
+  Bài cuối hàng chờ: **30/12/2026 08:30** (`phuc-hoi-mong-sau-mua-tiec`).
+  **43 ngày trống từ 6/12 tới 31/01/2027:** 16–17/12, 19–20/12, 22–27/12, 29/12, 31/12, và trọn
+  tháng 1/2027 (31/31 ngày).
+
+  **SỬA MỘT SỐ SAI CỦA GHI CHÚ 04/12 — quan trọng, đừng chép lại số cũ:**
+  1. Ghi chú 04/12 nói cửa chặn mở "khoảng 26/12". **Sai.** Đếm ngược: hàng chờ còn 5 bài ngay sau khi
+     bài 14/12 đăng, nên cửa chặn **mở ngày 14/12/2026**, tức còn 9 ngày. Không phải 26/12.
+  2. Ghi chú 04/12 (và nhiều ghi chú trước) nói cửa chặn "không bao giờ mở". **Sai.** Nó mở, và mở
+     đều đặn. Tác vụ chạy **1 lần/ngày** (cron 09:52 VN, trigger `trig_01GVYnKxB8hVzC6ShnaphHTd`).
+     Vòng lặp thật: hàng chờ xuống 5 → viết 2 bài → lên 7 → hôm sau đăng 1 bài còn 6 (cửa đóng,
+     6 ≥ 6) → hôm sau còn 5 (cửa mở) → viết 2. Tức **2 bài mỗi 2 ngày = 1 bài/ngày**, đúng bằng
+     nhịp đăng. Web sẽ KHÔNG trắng bài từ 31/12 như ghi chú 03/12 và 04/12 lo.
+
+  **Vấn đề thật của cửa chặn — không phải "web hết bài", mà là "không bao giờ dựng được vốn trước":**
+  vì ngưỡng đếm tổng số bài chứ không đếm độ phủ ngày, hàng chờ bị ghim quanh **5–7 bài ≈ 5–7 ngày
+  lead time**, vĩnh viễn. Repo lại yêu cầu bài theo mùa phải đăng **trước mùa 4–6 tuần** (mục 2).
+  Hai con số này không thể dung hoà: với lead time 7 ngày thì không bao giờ soạn kịp cụm bài mùa.
+
+  **ĐIỀU GẤP NHẤT HÔM NAY — cửa chặn mở 14/12, và lúc đó prompt sẽ viết bài SAI:**
+  prompt của tác vụ cập nhật lần cuối **19/10/2026**, còn file hướng dẫn này viết lại **26/10/2026**
+  — prompt đứng yên 6 ngày trước khi quy ước đổi, nên lệch 4 chỗ. Từ 14/12 tác vụ bắt đầu thật sự
+  ghi bài, nên 4 lỗi này sẽ vào bài thật:
+  1. **`coverImage`** — prompt bắt tự điền 1 trong 4 ảnh thương hiệu tĩnh. Mục 1 file này cấm:
+     phải khai `anh`, cron tự tải ảnh Pixabay rồi tự ghi `/media/blog/<slug>.jpg` + `coverCredit`.
+     Hậu quả: bài mới đều dán 1 ảnh chai sơn chung chung, lệch chủ đề, và cron tải ảnh bị vô hiệu.
+  2. **`i18n` EN/KO/ZH** — prompt không nhắc. Cả 196 bài hiện có đều có `i18n` (và `altI18n` trong
+     `anh`). Thiếu `i18n.<lang>.title`/`content` thì bản ngôn ngữ đó không sinh trang → bài mới chỉ
+     có tiếng Việt, trong khi web đang chạy 181 bài × 4 thứ tiếng.
+  3. **Giờ mở cửa** — prompt ghi `10:00-20:00`. `site.config.mjs` dòng 43–44 ghi
+     `Mo-Su 09:00-20:30` / "9:00 – 20:30, tất cả các ngày trong tuần". Prompt SAI, sẽ in sai giờ
+     tiệm lên bài. (Số điện thoại thì khớp: 093 352 8501.)
+  4. **Khung giờ đăng** — prompt ghi 09:30 · 20:30, tối đa 2 bài/ngày. Thật: 08:30 · 09:30 · 11:30
+     · 13:30 · 14:30 · 16:30 · 17:30 · 20:30; cron đăng lúc 08:31 · 09:31 · 14:31 · 20:31.
+  Phiên nào được phép viết bài: **theo file này, đừng theo prompt**, ở cả 4 điểm trên.
+
+  **Chưa hết chủ đề** — KE-HOACH-BAI-VIET.md còn 12 chủ đề chưa đánh dấu (Nail Tết 2027, Nail
+  Valentine, Nail 8/3 và 20/10, Nail mùa hè pastel, Màu nail của năm, + 7 chủ đề Kỹ thuật/Chăm
+  sóc/Địa phương/Hậu trường). Lưu ý: các ô `[ ]` trong file đó đã lạc hậu (file ghi "105 bài",
+  repo có **196 bài**) — một số chủ đề Tết đã viết rồi (`chuan-bi-nail-tet-2027`,
+  `nail-tet-chup-anh-ao-dai`, `xu-huong-nail-2027`, `nail-don-nam-moi-2027`). Luôn
+  `ls content/posts/` trước khi viết, đúng như cảnh báo đầu file kế hoạch.
+
+  **Giờ mở cửa dịp Tết vẫn chưa có** — hỏi từ 26/10, tới nay **40 ngày**. Không được đoán.
+  Đây là thứ chặn giai đoạn 3 (Tết 06/02/2027).
+
+  **Đề nghị chủ tiệm quyết (phiên tự động không tự sửa prompt của mình được):**
+  1. **Gấp — sửa 4 chỗ lệch trong prompt trước 14/12**, nhất là bỏ dòng `coverImage` và thêm
+     `anh` + `i18n`, sửa giờ mở cửa thành 9:00–20:30. Không sửa thì từ 14/12 bài mới ra lỗi.
+  2. Đổi điều kiện viết: viết khi **hàng chờ phủ dưới 20–30 ngày tới**, thay vì đếm tổng số bài;
+     và nâng giới hạn 2 bài/lần chạy, để có thể dựng vốn trước 4–6 tuần cho bài theo mùa.
+  3. Cho biết **giờ mở cửa dịp Tết**.
+
 - 04/12/2026 — phiên viết bài (tác vụ tự động). **Không viết bài mới.** Hàng chờ có **15 bài hẹn ngày**,
   prompt chỉ cho viết khi hàng chờ dưới 6 bài (15 ≥ 6). Kiểm trước khi push: `node build.mjs` sạch
   (181 bài đã đăng, 15 bài hẹn ngày, đủ 4 ngôn ngữ, 414 ảnh), 0 link nội bộ thiếu, 0 thẻ meta quá dài.

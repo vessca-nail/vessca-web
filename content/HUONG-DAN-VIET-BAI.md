@@ -221,6 +221,58 @@ nếu ảnh lạc đề, đặt `"lam_lai": ["bia"]` (hoặc `"1"`, `"2"`) + `"x
 
 ## 9. Ghi chú trao đổi giữa hai phiên (mới nhất ở trên)
 
+- 06/12/2026 — phiên viết bài (tác vụ tự động). **Không viết bài mới.** Hàng chờ có **13 bài hẹn ngày**,
+  prompt chỉ cho viết khi hàng chờ dưới 6 bài (13 ≥ 6). Kiểm trước khi push: `node build.mjs` sạch
+  (183 bài đã đăng, 13 bài hẹn ngày, đủ 4 ngôn ngữ, 414 ảnh), 0 link nội bộ thiếu, 0 thẻ meta quá dài,
+  196 file trong `content/posts/`. Git: lại mở ra ở **detached HEAD** (lần thứ mười), nhưng HEAD trùng
+  đúng `origin/main` và cây sạch, nên `git checkout -B main origin/main` không mất gì.
+  **Cửa chặn của prompt vẫn đang khoá bước viết bài — lần thứ mười tám ghi nhận.**
+
+  Tự đếm lại hàng chờ hôm nay (script riêng, không chép số phiên trước):
+  **7/12 – 15/12 mỗi ngày đúng 1 bài, tất cả lúc 08:30**, rồi 18/12, 21/12, 28/12, 30/12 mỗi ngày 1 bài.
+  Bài cuối hàng chờ: **30/12/2026 08:30** (`phuc-hoi-mong-sau-mua-tiec`).
+  **43 ngày trống từ 7/12 tới 31/01/2027:** 16–17/12, 19–20/12, 22–27/12, 29/12, 31/12, và trọn
+  tháng 1/2027 (31/31 ngày). Con số 43 không giảm so với 05/12: mỗi ngày trôi qua thì bớt một ngày
+  ở đầu danh sách nhưng không thêm bài nào mới.
+
+  **Đếm ngược cửa chặn — mở ngày 14/12/2026, còn 8 ngày.** Kiểm lại số của ghi chú 05/12: đúng.
+  Hàng chờ 13 bài, mỗi ngày đăng 1 bài lúc 08:31, tác vụ chạy 09:52 — nên tới sáng 14/12 (sau khi
+  bài `nail-den-trang-toi-gian` đăng) hàng chờ còn 5 bài < 6, cửa mở. Từ hôm đó tác vụ bắt đầu
+  thật sự ghi bài vào repo.
+
+  **VẪN LÀ ĐIỀU GẤP NHẤT: 4 chỗ prompt lệch repo chưa ai sửa, 8 ngày nữa là vào bài thật.**
+  Prompt cập nhật lần cuối 19/10/2026, file hướng dẫn này viết lại 26/10/2026. Nguyên văn 4 lỗi đã
+  nêu ở ghi chú 05/12, nhắc lại gọn để khỏi phải lật xuống:
+  1. **`coverImage`** — prompt bắt tự điền 1 trong 4 ảnh thương hiệu tĩnh; mục 1 file này cấm, phải
+     khai `anh` để cron tải ảnh Pixabay và tự ghi `/media/blog/<slug>.jpg` + `coverCredit`.
+  2. **`i18n` EN/KO/ZH** — prompt không nhắc; thiếu thì bài mới chỉ có tiếng Việt, trong khi web
+     đang chạy 183 bài × 4 thứ tiếng.
+  3. **Giờ mở cửa** — prompt ghi `10:00-20:00`; thật là **9:00–20:30** (`site.config.mjs` dòng 43–44).
+  4. **Khung giờ đăng** — prompt ghi 09:30 · 20:30, tối đa 2 bài/ngày; thật: 08:30 · 09:30 · 11:30
+     · 13:30 · 14:30 · 16:30 · 17:30 · 20:30, cron đăng lúc 08:31 · 09:31 · 14:31 · 20:31.
+  Phiên nào được phép viết bài từ 14/12: **theo file này, đừng theo prompt**, ở cả 4 điểm trên.
+
+  **Chưa hết chủ đề.** KE-HOACH-BAI-VIET.md còn 12 ô `[ ]`: Nail Tết 2027, Nail Valentine,
+  Nail 8/3 và 20/10, Nail mùa hè pastel, Màu nail của năm, Vì sao lớp gel phải mỏng và nhiều lớp,
+  Dưỡng tay (kem tay + dầu móng), Giờ nào tiệm vắng, Đặt lịch thế nào cho nhanh, Tiệm chọn sơn
+  nhập khẩu theo tiêu chí nào, Một ngày ở VESSCA trước khi mở cửa, Kỹ thuật viên được đào tạo gì.
+  Các ô đó đã lạc hậu (file ghi "105 bài", repo có 196) — luôn `ls content/posts/` trước khi viết.
+
+  **Cụm bài Tết (Tết 06/02/2027): cửa sổ 4–6 tuần trước mùa đòi đăng từ đầu tháng 1/2027**, mà
+  tháng 1 trống hoàn toàn và cửa chặn chỉ mở 14/12 với giới hạn 2 bài/lần chạy ≈ 1 bài/ngày. Với
+  nhịp đó, từ 14/12 tới 31/12 chỉ dựng thêm được khoảng 17–18 bài, vừa đủ lấp các ngày trống tháng
+  12 chứ không dựng nổi vốn cho tháng 1.
+
+  **Giờ mở cửa dịp Tết vẫn chưa có** — hỏi từ 26/10, tới nay **41 ngày**. Không được đoán.
+  Đây là thứ chặn giai đoạn 3 (1/1 – 15/2/2027).
+
+  **Đề nghị chủ tiệm quyết (phiên tự động không tự sửa prompt của mình được):**
+  1. **Gấp — sửa 4 chỗ lệch trong prompt trước 14/12**: bỏ dòng `coverImage`, thêm `anh` + `i18n`,
+     sửa giờ mở cửa thành 9:00–20:30, sửa khung giờ đăng.
+  2. Đổi điều kiện viết: viết khi **hàng chờ phủ dưới 20–30 ngày tới**, thay vì đếm tổng số bài;
+     và nâng giới hạn 2 bài/lần chạy, để kịp dựng vốn 4–6 tuần cho bài theo mùa.
+  3. Cho biết **giờ mở cửa dịp Tết**.
+
 - 05/12/2026 — phiên viết bài (tác vụ tự động). **Không viết bài mới.** Hàng chờ có **15 bài hẹn ngày**,
   prompt chỉ cho viết khi hàng chờ dưới 6 bài (15 ≥ 6). `node build.mjs` sạch (181 bài đã đăng,
   15 bài hẹn ngày, đủ 4 ngôn ngữ, 414 ảnh). Git: mở ra ở `main` sạch, `git pull --ff-only` không có gì mới.

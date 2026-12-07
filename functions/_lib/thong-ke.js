@@ -196,7 +196,7 @@ export async function layThongKe(env, soNgay) {
       nhom('thiet_bi'), nhom('nguon'), nhom('trang', 'xem', 15), nhom('nhan', 'bam', 15),
       nhom('quoc_gia'), nhom('thanh_pho', 'xem', 10), nhom('ngon_ngu'), nhom('trinh_duyet'),
       q(`SELECT gio AS k, COUNT(*) AS n FROM tk_luot WHERE ngay >= ? AND loai='xem' GROUP BY gio ORDER BY gio`),
-      db.prepare(`SELECT COUNT(*) AS n FROM bookings WHERE created_at >= ?`).bind(tu).first().catch(() => ({ n: null })),
+      demDon(db, tu),
     ]);
   // ---- Khách mới / quay lại (theo mã ẩn danh của trình duyệt) ----
   const [mq] = await q(
@@ -236,7 +236,8 @@ export async function layThongKe(env, soNgay) {
     });
   }
 
-  return { soNgay, tu, tong: tong[0] || {}, theoNgay, thietBi, nguon, trang, nut, quocGia, thanhPho, ngonNgu, trinhDuyet, theoGio, donDatLich: don?.n,
+  return { soNgay, tu, tong: tong[0] || {}, theoNgay, thietBi, nguon, trang, nut, quocGia, thanhPho, ngonNgu, trinhDuyet, theoGio,
+    donDatLich: don?.trongKy, don,
     khachMoi: mq?.moi || 0, khachQuayLai: mq?.quay_lai || 0, khachGan };
 }
 
@@ -258,6 +259,55 @@ export async function layThongKe(env, soNgay) {
 //  tên hay số điện thoại người đặt lịch. Để công khai trên GitHub được.
 
 const SAI_GON = `quoc_gia = 'VN' AND (thanh_pho LIKE '%Ho Chi Minh%' OR thanh_pho LIKE '%Thu Duc%' OR thanh_pho LIKE '%Binh Thanh%')`;
+
+/**
+ * Đếm đơn đặt lịch, tách theo việc có dấu vết khách thật hay không.
+ *
+ * Vì sao phải tách. Cột `source` của bảng bookings luôn ghi 'web' — chỗ duy
+ * nhất trong mã nguồn ghi đơn là biểu mẫu trên web (functions/_lib/booking.js).
+ * Nên con số tổng KHÔNG cho biết đơn là của khách tự vào web đặt, hay của
+ * khách gọi điện rồi tiệm tự nhập giúp qua chính biểu mẫu đó. Số liệu 28 ngày
+ * tới 07/12 cho thấy khoảng cách này rất lớn: 10 đơn trong kho, mà chỉ 2 lượt
+ * bấm "Gửi đặt lịch" được đếm. Máy của tiệm đã đặt cờ vsNoTk nên không gửi
+ * lượt nào — đơn tiệm tự nhập vì vậy không có dấu vết.
+ *
+ * Cách tách dựa vào cột `vid`: mã ẩn danh của trình duyệt đã gửi đơn.
+ *  • vid có mặt trong bảng lượt truy cập → chắc chắn một khách thật đã vào web
+ *    rồi đặt. Đây mới là con số trả lời "web có ra khách không".
+ *  • không có vid, hoặc vid chưa từng được đếm lượt → gần như chắc là đơn tiệm
+ *    tự nhập giúp. Không phải công của web.
+ *
+ * Cột vid chỉ được thêm khi có đơn web đầu tiên; chưa có thì trả về null chứ
+ * không làm hỏng cả trang thống kê.
+ */
+async function demDon(db, tu) {
+  const kq = { trongKy: null, tatCa: null, coDauVet: null, saiGon: null, khongDauVet: null };
+  try {
+    const [a, b] = await Promise.all([
+      db.prepare(`SELECT COUNT(*) AS n FROM bookings WHERE created_at >= ?`).bind(tu).first(),
+      db.prepare(`SELECT COUNT(*) AS n FROM bookings`).first(),
+    ]);
+    kq.trongKy = a?.n ?? null;
+    kq.tatCa = b?.n ?? null;
+  } catch { return kq; }
+  try {
+    const coVet = (dieuKien) => db.prepare(
+      `SELECT COUNT(*) AS n FROM bookings b
+        WHERE b.created_at >= ? AND b.vid IS NOT NULL AND b.vid != ''
+              AND EXISTS (SELECT 1 FROM tk_luot t
+                           WHERE t.vid = b.vid${dieuKien ? ` AND ${dieuKien}` : ''})`
+    ).bind(tu).first();
+    const [cv, sg] = await Promise.all([
+      coVet(''),
+      coVet(`t.quoc_gia = 'VN' AND (t.thanh_pho LIKE '%Ho Chi Minh%'
+             OR t.thanh_pho LIKE '%Thu Duc%' OR t.thanh_pho LIKE '%Binh Thanh%')`),
+    ]);
+    kq.coDauVet = cv?.n ?? null;
+    kq.saiGon = sg?.n ?? null;
+    if (kq.trongKy != null && kq.coDauVet != null) kq.khongDauVet = kq.trongKy - kq.coDauVet;
+  } catch {}
+  return kq;
+}
 
 export async function tongHopLuot(env, soNgay = 28) {
   const db = env.BOOKINGS;
@@ -294,13 +344,8 @@ export async function tongHopLuot(env, soNgay = 28) {
       nhom('thiet_bi', 'xem', 5),
     ]);
 
-  // Đơn đặt lịch: chỉ đếm, không lấy tên hay số điện thoại
-  let don = { trongKy: null, tatCa: null };
-  try {
-    const a = await db.prepare(`SELECT COUNT(*) AS n FROM bookings WHERE created_at >= ?`).bind(tu).first();
-    const b = await db.prepare(`SELECT COUNT(*) AS n FROM bookings`).first();
-    don = { trongKy: a?.n ?? null, tatCa: b?.n ?? null };
-  } catch {}
+  // Đơn đặt lịch: chỉ đếm, không lấy tên hay số điện thoại. Xem demDon().
+  const don = await demDon(db, tu);
 
   return {
     dungLuc: new Date().toISOString(),

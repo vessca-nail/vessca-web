@@ -769,6 +769,7 @@ export function thongKePage(tk) {
   };
   const t = tk.tong || {};
   const nut = Object.fromEntries((tk.nut || []).map((r) => [r.k, r.n]));
+  const dn = tk.don || {};   // đơn đặt lịch, đã tách theo dấu vết khách
   const daCo = Object.fromEntries((tk.theoNgay || []).map((d) => [d.ngay, d]));
   const ngay = [];
   if (tk.tu) {
@@ -989,8 +990,17 @@ ${bang(im, false)}` : ''}</div>`;
   ${o('Khách quay lại', so(tk.khachQuayLai), 'vào từ 2 lần trở lên')}
   ${o('Bấm gọi điện', so(nut['Gọi điện']))}
   ${o('Bấm chỉ đường', so(nut['Chỉ đường']))}
-  ${o('Đơn đặt lịch gửi', tk.donDatLich == null ? '—' : so(tk.donDatLich))}
+  ${o('Đơn đặt lịch', tk.donDatLich == null ? '—' : so(tk.donDatLich), 'tất cả đơn trong kho')}
+  ${o('— khách tự vào web đặt', dn.coDauVet == null ? '—' : so(dn.coDauVet),
+      dn.saiGon == null ? 'có dấu vết xem web trước khi đặt'
+        : `trong đó ${so(dn.saiGon)} ở TP.HCM`)}
+  ${o('— tiệm nhập giúp', dn.khongDauVet == null ? '—' : so(dn.khongDauVet),
+      'không có dấu vết xem web — máy tiệm không được đếm lượt')}
 </div>
+<p class="muted" style="margin:-4px 0 14px">Ô <b>khách tự vào web đặt</b> mới trả lời
+  được câu “web có ra khách không”. Biểu mẫu đặt lịch trên web cũng là chỗ tiệm nhập đơn
+  cho khách gọi điện, nên con số <b>Đơn đặt lịch</b> gộp cả hai. Phân biệt bằng mã ẩn danh
+  của trình duyệt đã gửi đơn: có mã đó trong số lượt xem thì chắc chắn là khách tự vào web.</p>
 <div class="card" style="margin-bottom:14px"><h2>Lượt xem theo ngày</h2>${ngay.length ? `<div class="tk-chart">${cot}</div>` : '<p class="muted">Chưa có dữ liệu.</p>'}</div>
 <div class="tk-g2">
   ${bang('Thiết bị', tk.thietBi)}

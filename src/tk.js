@@ -3,6 +3,13 @@
 (function () {
   try {
     if (navigator.webdriver) return;
+    /* Trang "không tìm thấy" thì không đếm. Trang 404 cũng nhúng tệp này, nên
+       mỗi địa chỉ hỏng mà máy dò tìm mò vào đều từng được tính là một lượt xem
+       và một "người truy cập". Số liệu 28 ngày tới 07/12 có những dòng như
+       /tel:+84933528501 và /goi-dau/%23goi-4 — đó là máy dò đọc href="tel:..."
+       và href="#goi-4" thành đường dẫn tương đối rồi xin trang đó, chứ không
+       phải khách bấm. Trang 404 đặt cờ này trước khi tệp này chạy (defer). */
+    if (window.vsKhongDem) return;
     // Máy đã đăng nhập trang quản trị (máy của tiệm) thì không đếm
     try { if (localStorage.getItem('vsNoTk') === '1') return; } catch (e) {}
     var ma = function () {

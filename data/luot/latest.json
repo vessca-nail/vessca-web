@@ -1,34 +1,37 @@
 {
- "dungLuc": "2026-12-07T00:31:14.279Z",
+ "dungLuc": "2026-12-08T00:31:13.537Z",
  "cuaSo": {
   "soNgay": 28,
-  "tu": "2026-11-10",
-  "den": "2026-12-07"
+  "tu": "2026-11-11",
+  "den": "2026-12-08"
  },
  "tong": {
-  "xem": 225,
-  "khach": 120,
+  "xem": 228,
+  "khach": 121,
   "bam": 41
  },
  "saiGon": {
-  "xem": 126,
-  "khach": 62,
+  "xem": 128,
+  "khach": 64,
   "bam": 35
  },
  "don": {
   "trongKy": 10,
-  "tatCa": 13
+  "tatCa": 13,
+  "coDauVet": 1,
+  "saiGon": 1,
+  "khongDauVet": 9
  },
  "nguon": [
   {
    "k": "Vào thẳng",
-   "n": 114,
-   "kh": 69
+   "n": 113,
+   "kh": 68
   },
   {
    "k": "Instagram",
-   "n": 29,
-   "kh": 17
+   "n": 30,
+   "kh": 18
   },
   {
    "k": "Facebook",
@@ -36,14 +39,14 @@
    "kh": 14
   },
   {
-   "k": "Google",
-   "n": 12,
-   "kh": 9
+   "k": "Thẻ: ig",
+   "n": 11,
+   "kh": 8
   },
   {
-   "k": "Thẻ: ig",
-   "n": 10,
-   "kh": 7
+   "k": "Google",
+   "n": 11,
+   "kh": 8
   },
   {
    "k": "Google Tìm kiếm",
@@ -54,23 +57,28 @@
    "k": "Công cụ tìm kiếm khác",
    "n": 2,
    "kh": 2
+  },
+  {
+   "k": "Zalo",
+   "n": 1,
+   "kh": 1
   }
  ],
  "trang": [
   {
    "k": "/",
-   "n": 111,
-   "kh": 89
+   "n": 112,
+   "kh": 90
   },
   {
    "k": "/bang-gia/",
-   "n": 48,
-   "kh": 33
+   "n": 50,
+   "kh": 35
   },
   {
    "k": "/goi-dau/",
-   "n": 16,
-   "kh": 12
+   "n": 17,
+   "kh": 13
   },
   {
    "k": "/en/goi-dau/",
@@ -173,12 +181,12 @@
    "kh": 1
   },
   {
-   "k": "/en/blog/nail-mat-meo-han-quoc/",
+   "k": "/en/blog/nail-han-quoc-khac-gi-nail-thuong/",
    "n": 1,
    "kh": 1
   },
   {
-   "k": "/en/blog/nail-han-quoc-khac-gi-nail-thuong/",
+   "k": "/en/blog/goi-dau-duong-sinh-cho-nam/",
    "n": 1,
    "kh": 1
   }
@@ -330,8 +338,8 @@
  "thanhPho": [
   {
    "k": "Ho Chi Minh City",
-   "n": 126,
-   "kh": 62
+   "n": 128,
+   "kh": 64
   },
   {
    "k": "Zürich",
@@ -339,19 +347,19 @@
    "kh": 1
   },
   {
-   "k": "Dallas",
-   "n": 12,
-   "kh": 12
-  },
-  {
    "k": "Quận Bốn",
    "n": 11,
    "kh": 5
   },
   {
-   "k": "Council Bluffs",
+   "k": "Dallas",
    "n": 10,
    "kh": 10
+  },
+  {
+   "k": "Council Bluffs",
+   "n": 9,
+   "kh": 9
   },
   {
    "k": "Củ Chi",
@@ -370,6 +378,11 @@
   },
   {
    "k": "Quận Ba",
+   "n": 3,
+   "kh": 1
+  },
+  {
+   "k": "Biên Hòa",
    "n": 3,
    "kh": 1
   },
@@ -397,23 +410,18 @@
    "k": "Đại Lộc",
    "n": 1,
    "kh": 1
-  },
-  {
-   "k": "Vancouver",
-   "n": 1,
-   "kh": 1
   }
  ],
  "quocGia": [
   {
    "k": "VN",
-   "n": 157,
-   "kh": 75
+   "n": 163,
+   "kh": 79
   },
   {
    "k": "US",
-   "n": 35,
-   "kh": 35
+   "n": 33,
+   "kh": 33
   },
   {
    "k": "CH",
@@ -441,11 +449,6 @@
    "kh": 1
   },
   {
-   "k": "LK",
-   "n": 1,
-   "kh": 1
-  },
-  {
    "k": "GB",
    "n": 1,
    "kh": 1
@@ -464,18 +467,18 @@
  "thietBi": [
   {
    "k": "Điện thoại",
-   "n": 121,
-   "kh": 71
+   "n": 125,
+   "kh": 73
   },
   {
    "k": "Máy tính",
-   "n": 92,
-   "kh": 46
+   "n": 90,
+   "kh": 44
   },
   {
    "k": "Máy tính bảng",
-   "n": 12,
-   "kh": 3
+   "n": 13,
+   "kh": 4
   }
  ],
  "theoNgay": [
@@ -724,6 +727,12 @@
    "xem": 10,
    "khach": 5,
    "bam": 3
+  },
+  {
+   "ngay": "2026-12-07",
+   "xem": 7,
+   "khach": 5,
+   "bam": 0
   }
  ]
 }

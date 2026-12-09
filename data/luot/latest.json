@@ -1,32 +1,32 @@
 {
- "dungLuc": "2026-12-08T00:31:13.537Z",
+ "dungLuc": "2026-12-09T00:31:14.363Z",
  "cuaSo": {
   "soNgay": 28,
-  "tu": "2026-11-11",
-  "den": "2026-12-08"
+  "tu": "2026-11-12",
+  "den": "2026-12-09"
  },
  "tong": {
-  "xem": 228,
-  "khach": 121,
-  "bam": 41
+  "xem": 221,
+  "khach": 120,
+  "bam": 36
  },
  "saiGon": {
-  "xem": 128,
-  "khach": 64,
-  "bam": 35
+  "xem": 121,
+  "khach": 62,
+  "bam": 31
  },
  "don": {
-  "trongKy": 10,
-  "tatCa": 13,
+  "trongKy": 11,
+  "tatCa": 14,
   "coDauVet": 1,
   "saiGon": 1,
-  "khongDauVet": 9
+  "khongDauVet": 10
  },
  "nguon": [
   {
    "k": "Vào thẳng",
-   "n": 113,
-   "kh": 68
+   "n": 115,
+   "kh": 71
   },
   {
    "k": "Instagram",
@@ -35,8 +35,8 @@
   },
   {
    "k": "Facebook",
-   "n": 19,
-   "kh": 14
+   "n": 17,
+   "kh": 12
   },
   {
    "k": "Thẻ: ig",
@@ -45,13 +45,13 @@
   },
   {
    "k": "Google",
-   "n": 11,
-   "kh": 8
+   "n": 7,
+   "kh": 5
   },
   {
    "k": "Google Tìm kiếm",
-   "n": 2,
-   "kh": 2
+   "n": 5,
+   "kh": 4
   },
   {
    "k": "Công cụ tìm kiếm khác",
@@ -67,18 +67,23 @@
  "trang": [
   {
    "k": "/",
-   "n": 112,
-   "kh": 90
+   "n": 110,
+   "kh": 89
   },
   {
    "k": "/bang-gia/",
-   "n": 50,
-   "kh": 35
+   "n": 49,
+   "kh": 34
   },
   {
    "k": "/goi-dau/",
    "n": 17,
    "kh": 13
+  },
+  {
+   "k": "/zh/blog/nail-mau-dam-cuoi-nam/",
+   "n": 7,
+   "kh": 7
   },
   {
    "k": "/en/goi-dau/",
@@ -87,28 +92,8 @@
   },
   {
    "k": "/en/bang-gia/",
-   "n": 5,
-   "kh": 5
-  },
-  {
-   "k": "/zh/",
-   "n": 3,
-   "kh": 3
-  },
-  {
-   "k": "/zh/blog/nail-mau-dam-cuoi-nam/",
-   "n": 2,
-   "kh": 2
-  },
-  {
-   "k": "/zh/blog/lam-nail-cho-khach-du-lich-sai-gon/",
-   "n": 2,
-   "kh": 1
-  },
-  {
-   "k": "/zh/bang-gia/",
-   "n": 2,
-   "kh": 2
+   "n": 4,
+   "kh": 4
   },
   {
    "k": "/ko/bang-gia/",
@@ -127,6 +112,11 @@
   },
   {
    "k": "/zh/blog/nail-noel-2026/",
+   "n": 1,
+   "kh": 1
+  },
+  {
+   "k": "/zh/bang-gia/",
    "n": 1,
    "kh": 1
   },
@@ -176,17 +166,27 @@
    "kh": 1
   },
   {
-   "k": "/en/blog/nail-thach-han-quoc/",
-   "n": 1,
-   "kh": 1
-  },
-  {
-   "k": "/en/blog/nail-han-quoc-khac-gi-nail-thuong/",
-   "n": 1,
-   "kh": 1
-  },
-  {
    "k": "/en/blog/goi-dau-duong-sinh-cho-nam/",
+   "n": 1,
+   "kh": 1
+  },
+  {
+   "k": "/en/blog/",
+   "n": 1,
+   "kh": 1
+  },
+  {
+   "k": "/blog/tiem-nail-rieng-tu-yen-tinh-binh-thanh/",
+   "n": 1,
+   "kh": 1
+  },
+  {
+   "k": "/blog/tiem-nail-gan-day-chon-the-nao/",
+   "n": 1,
+   "kh": 1
+  },
+  {
+   "k": "/blog/nam-gioi-cham-soc-mong/",
    "n": 1,
    "kh": 1
   }
@@ -194,8 +194,8 @@
  "nut": [
   {
    "k": "Mở trang bảng giá",
-   "n": 12,
-   "kh": 11
+   "n": 10,
+   "kh": 9
   },
   {
    "k": "Menu: Bảng giá",
@@ -203,14 +203,14 @@
    "kh": 9
   },
   {
-   "k": "Nút đặt lịch",
-   "n": 4,
-   "kh": 3
-  },
-  {
    "k": "Bảng giá: Đặt lịch",
    "n": 3,
    "kh": 3
+  },
+  {
+   "k": "Nút đặt lịch",
+   "n": 2,
+   "kh": 2
   },
   {
    "k": "Gửi đặt lịch",
@@ -221,11 +221,6 @@
    "k": "Gội đầu: gói 1",
    "n": 2,
    "kh": 2
-  },
-  {
-   "k": "Đổi ngôn ngữ: zh",
-   "n": 1,
-   "kh": 1
   },
   {
    "k": "Đổi ngôn ngữ: en",
@@ -266,8 +261,8 @@
  "nutSaiGon": [
   {
    "k": "Mở trang bảng giá",
-   "n": 9,
-   "kh": 8
+   "n": 8,
+   "kh": 7
   },
   {
    "k": "Menu: Bảng giá",
@@ -275,24 +270,19 @@
    "kh": 7
   },
   {
-   "k": "Nút đặt lịch",
-   "n": 4,
-   "kh": 3
-  },
-  {
    "k": "Bảng giá: Đặt lịch",
    "n": 3,
    "kh": 3
   },
   {
-   "k": "Gội đầu: gói 1",
+   "k": "Nút đặt lịch",
    "n": 2,
    "kh": 2
   },
   {
-   "k": "Đổi ngôn ngữ: zh",
-   "n": 1,
-   "kh": 1
+   "k": "Gội đầu: gói 1",
+   "n": 2,
+   "kh": 2
   },
   {
    "k": "Đổi ngôn ngữ: en",
@@ -338,8 +328,8 @@
  "thanhPho": [
   {
    "k": "Ho Chi Minh City",
-   "n": 128,
-   "kh": 64
+   "n": 121,
+   "kh": 62
   },
   {
    "k": "Zürich",
@@ -347,19 +337,14 @@
    "kh": 1
   },
   {
-   "k": "Quận Bốn",
-   "n": 11,
-   "kh": 5
-  },
-  {
    "k": "Dallas",
    "n": 10,
    "kh": 10
   },
   {
-   "k": "Council Bluffs",
-   "n": 9,
-   "kh": 9
+   "k": "Quận Bốn",
+   "n": 8,
+   "kh": 4
   },
   {
    "k": "Củ Chi",
@@ -367,14 +352,19 @@
    "kh": 1
   },
   {
-   "k": "Hanoi",
-   "n": 4,
-   "kh": 2
+   "k": "Council Bluffs",
+   "n": 8,
+   "kh": 8
   },
   {
-   "k": "Ashburn",
-   "n": 4,
+   "k": "Hanoi",
+   "n": 7,
    "kh": 4
+  },
+  {
+   "k": "Beijing",
+   "n": 5,
+   "kh": 5
   },
   {
    "k": "Quận Ba",
@@ -387,7 +377,12 @@
    "kh": 1
   },
   {
-   "k": "Luleå",
+   "k": "Ashburn",
+   "n": 3,
+   "kh": 3
+  },
+  {
+   "k": "Xi’an",
    "n": 2,
    "kh": 2
   },
@@ -402,11 +397,6 @@
    "kh": 2
   },
   {
-   "k": "Beijing",
-   "n": 2,
-   "kh": 2
-  },
-  {
    "k": "Đại Lộc",
    "n": 1,
    "kh": 1
@@ -415,13 +405,13 @@
  "quocGia": [
   {
    "k": "VN",
-   "n": 163,
-   "kh": 79
+   "n": 156,
+   "kh": 78
   },
   {
    "k": "US",
-   "n": 33,
-   "kh": 33
+   "n": 28,
+   "kh": 28
   },
   {
    "k": "CH",
@@ -429,14 +419,9 @@
    "kh": 1
   },
   {
-   "k": "SE",
-   "n": 2,
-   "kh": 2
-  },
-  {
    "k": "CN",
-   "n": 2,
-   "kh": 2
+   "n": 9,
+   "kh": 9
   },
   {
    "k": "TW",
@@ -444,7 +429,7 @@
    "kh": 1
   },
   {
-   "k": "PH",
+   "k": "SE",
    "n": 1,
    "kh": 1
   },
@@ -467,13 +452,13 @@
  "thietBi": [
   {
    "k": "Điện thoại",
-   "n": 125,
-   "kh": 73
+   "n": 120,
+   "kh": 74
   },
   {
    "k": "Máy tính",
-   "n": 90,
-   "kh": 44
+   "n": 88,
+   "kh": 42
   },
   {
    "k": "Máy tính bảng",
@@ -732,6 +717,18 @@
    "ngay": "2026-12-07",
    "xem": 7,
    "khach": 5,
+   "bam": 0
+  },
+  {
+   "ngay": "2026-12-08",
+   "xem": 3,
+   "khach": 2,
+   "bam": 0
+  },
+  {
+   "ngay": "2026-12-09",
+   "xem": 7,
+   "khach": 7,
    "bam": 0
   }
  ]

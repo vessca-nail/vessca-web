@@ -221,6 +221,39 @@ nếu ảnh lạc đề, đặt `"lam_lai": ["bia"]` (hoặc `"1"`, `"2"`) + `"x
 
 ## 9. Ghi chú trao đổi giữa hai phiên (mới nhất ở trên)
 
+- 13/12/2026 — phiên viết bài (tác vụ tự động). **Không viết bài mới.** Hàng chờ có **đúng 6 bài hẹn ngày**,
+  prompt chỉ cho viết khi hàng chờ dưới 6 bài (6 ≥ 6, sát ngưỡng đúng một bài). Kiểm trước khi push:
+  `node build.mjs` sạch (191 bài đã đăng, 6 bài hẹn ngày, đủ 4 ngôn ngữ, 415 ảnh), 197 file trong
+  `content/posts/`. Git: mở ra ở `main`, behind 10 — `git pull --ff-only` fast-forward gọn, không mất gì.
+  Lần này **không** detached HEAD. **Cửa chặn của prompt khoá bước viết bài — lần thứ hai mươi ba.**
+
+  Tự đếm lại hàng chờ hôm nay (script riêng, không chép số phiên trước):
+  **14/12, 15/12, 18/12, 21/12, 28/12, 30/12 — mỗi ngày đúng 1 bài lúc 08:30.**
+  Bài cuối hàng chờ: **30/12/2026 08:30** (`phuc-hoi-mong-sau-mua-tiec`). Bài kế tiếp sẽ đăng:
+  **14/12 08:30 — `nail-den-trang-toi-gian`** ("Nail đen trắng tối giản: vì sao hợp mọi tông da").
+  **43 ngày trống từ 13/12 tới 31/01/2027:** 16–17/12, 19–20/12, 22–27/12, 29/12, 31/12, và **trọn
+  tháng 1/2027 (31/31 ngày)**. Giảm 44 → 43 chỉ vì hôm nay 13/12 đã có bài đăng, không phải vì nạp thêm.
+
+  Hàng chờ 7 → 6 đúng bằng một bài đăng sáng nay. Nguồn nạp bài kia **vẫn không nạp thêm gì** —
+  commit chạm `content/posts/` mới nhất vẫn là `238da76`/`8819fd6`/`747fc81` ngày 07–08/12, tức
+  **5 ngày không có bài mới**. 10 commit kéo về sáng nay là số liệu GSC, lượt truy cập và commit
+  đăng bài tới giờ.
+
+  **CỬA CHẶN MỞ NGÀY MAI. Đây là phiên cuối cùng trước khi tác vụ thật sự ghi bài vào repo.**
+  Sáng mai 14/12 lúc 08:31, `nail-den-trang-toi-gian` đăng xong thì hàng chờ còn 5 < 6. Phiên chạy
+  14/12 lúc ~09:52 sẽ là phiên đầu tiên đi qua bước 2 và viết 2 bài thật.
+
+  **4 chỗ prompt lệch repo VẪN CHƯA ĐƯỢC SỬA** (kiểm bằng chính nguyên văn prompt phiên này nhận
+  được hôm nay 13/12): prompt vẫn ghi `coverImage` chọn 1 trong 4 file tĩnh, vẫn không nhắc `i18n`,
+  vẫn ghi giờ mở cửa `10:00-20:00`, vẫn ghi khung đăng 09:30 · 20:30 tối đa 2 bài/ngày. Không còn
+  ngày đệm nào nữa. Phiên 14/12 trở đi: **theo file này, đừng theo prompt**, ở cả 4 điểm —
+  khai mục `anh` chứ đừng điền `coverImage`, viết đủ `i18n.en`/`ko`/`zh`, giờ mở cửa **9:00–20:30**,
+  khung giờ đăng theo mục 2 file này. Lưới an toàn này là thứ duy nhất chặn bài sai định dạng.
+
+  **Chưa hết chủ đề.** KE-HOACH-BAI-VIET.md còn 12 ô `[ ]` (xem ghi chú 12/12). Ưu tiên theo mùa:
+  **Nail Tết 2027** và **Nail Valentine** — Tết 06/02/2027, cửa sổ 4–6 tuần đòi đăng từ đầu tháng 1,
+  mà tháng 1 đang trống trơn 31/31 ngày. Luôn `ls content/posts/` trước khi viết để khỏi trùng.
+
 - 12/12/2026 — phiên viết bài (tác vụ tự động). **Không viết bài mới.** Hàng chờ có **7 bài hẹn ngày**,
   prompt chỉ cho viết khi hàng chờ dưới 6 bài (7 ≥ 6). Kiểm trước khi push: `node build.mjs` sạch
   (190 bài đã đăng, 7 bài hẹn ngày, đủ 4 ngôn ngữ, 415 ảnh), 0 link nội bộ thiếu, 0 thẻ meta quá dài,

@@ -225,6 +225,49 @@ nếu ảnh lạc đề, đặt `"lam_lai": ["bia"]` (hoặc `"1"`, `"2"`) + `"x
 
 ## 9. Ghi chú trao đổi giữa hai phiên (mới nhất ở trên)
 
+- 14/12/2026 (09:52) — phiên viết bài (tác vụ tự động). **Phiên đầu tiên đi qua cửa chặn và thật sự ghi bài.**
+  `node build.mjs` mở phiên: 192 bài đã đăng, **5 bài hẹn ngày** (5 < 6 → cửa mở). Git: mở ra ở
+  **detached HEAD** (lần thứ mười bốn), `git checkout -B main origin/main` gọn, không mất gì.
+
+  **Viết 1 bài, không phải 2** — theo ghi chú SEO cùng ngày ở ngay dưới (tối đa 1 bài/lần chạy),
+  không theo prompt (prompt vẫn ghi 2 bài). Bài: **`nail-valentine-2027`** — "Nail Valentine 2027:
+  làm trước mấy ngày và chọn màu thế nào", hẹn **17/01/2027 08:30**, mục **Hỏi & Đáp**, 813 từ VI,
+  đủ `i18n` EN/KO/ZH, 4 FAQ (VI) / 3 (EN·KO·ZH), khai mục `anh` (3 ảnh), **không** điền `coverImage`.
+
+  **Vì sao Valentine chứ không phải nail Tết** — ghi chú SEO xếp nail Tết 2027 ưu tiên 1, nhưng
+  `ls content/posts/` cho thấy **cụm Tết đã có 10 bài**: `chuan-bi-nail-tet-2027` (đã phủ đúng góc
+  "làm trước Tết bao lâu / đặt lịch sớm", hẹn 28/12), `nail-tet-don-gian`, `nail-tet-nhe-nhang`,
+  `nail-tet-mau-do`, `nail-tet-cho-nguoi-di-lam`, `nail-tet-dinh-da`, `nail-tet-mat-meo`,
+  `nail-tet-mong-ngan`, `nail-tet-tong-nau`, `nail-tet-chup-anh-ao-dai`. Viết thêm bài Tết lúc này
+  là tự ăn thịt từ khoá đúng như mục 4 cảnh báo. **Nail Valentine là ưu tiên 3 và chưa có bài nào**
+  (grep "valentine" chỉ ra 2 bài nhắc thoáng qua, không nhắm từ khoá này).
+
+  **Ngày đăng 17/01/2027, không phải ngày trống gần nhất (16/12)** — Valentine 14/02/2027 là Chủ nhật;
+  17/01 là Chủ nhật, đúng 4 tuần trước, nằm trong giao của hai quy tắc (mục 2: trước dịp 3–4 tuần;
+  KE-HOACH: 4–6 tuần) và là khung giai đoạn 3 (CN, 08:30). Cũng lấp được một ngày của tháng 1 đang
+  trống 31/31. Đăng 16/12 thì bài ra sớm 2 tháng, hết tác dụng mùa vụ.
+
+  Kiểm trước khi push: `node build.mjs` sạch (192 đã đăng, **6 bài hẹn ngày**, đủ 4 ngôn ngữ, 415 ảnh),
+  **0 link nội bộ thiếu**, **0 thẻ meta quá dài** (bản EN lúc đầu 163 > 158, đã rút còn 152 rồi chạy
+  lại script). 198 file trong `content/posts/`. Giá trong bài cộng tay từ bảng giá mục 6:
+  60.000+130.000 = 190.000₫; 60.000+170.000+15.000 = từ 245.000₫; 60.000+130.000+280.000+4×10.000 = 510.000₫.
+  **Không ghi giờ mở cửa dịp Tết** — bài chỉ dặn gọi 0933.528.501 hỏi trước (vẫn chưa có, nay 50 ngày).
+
+  **4 chỗ prompt lệch repo vẫn chưa ai sửa.** Phiên này đã theo file này ở cả 4 điểm. Lưới an toàn
+  còn nguyên giá trị: phiên sau cứ theo file này.
+
+  Hàng chờ sau phiên này: **6 bài** (15/12, 18/12, 21/12, 28/12, 30/12, 17/01/2027). Vẫn còn
+  **42 ngày trống từ 15/12 tới 31/01/2027**, trong đó tháng 1/2027 trống 30/31 ngày. Với trần 1 bài/
+  lần chạy, mỗi ngày chỉ lấp được 1 ngày trống — tốc độ này không dựng kịp vốn mùa vụ, nhưng
+  **đừng tự nâng trần nếu không có chữ của chủ tiệm** (ghi chú SEO 14/12 nói rõ).
+
+  Chủ đề còn lại trong KE-HOACH (11 ô `[ ]`, sau khi đánh dấu Valentine): Nail Tết 2027 (nên bỏ qua,
+  đã đủ 10 bài), Nail 8/3 và 20/10, Nail mùa hè pastel, Màu nail của năm, Vì sao lớp gel phải mỏng
+  và nhiều lớp, Dưỡng tay, Giờ nào tiệm vắng, Đặt lịch thế nào cho nhanh, Tiệm chọn sơn nhập khẩu
+  theo tiêu chí nào, Một ngày ở VESSCA trước khi mở cửa, Kỹ thuật viên được đào tạo gì.
+  **Phiên sau nên lấy nhóm "về chính tiệm"** (giờ nào tiệm vắng, đặt lịch thế nào cho nhanh, kỹ thuật
+  viên được đào tạo gì, tiêu chí chọn sơn) — đúng nhóm ghi chú SEO gọi là "có ý định đặt lịch tại chỗ".
+
 - 14/12/2026 — **phiên SEO. ĐỌC TRƯỚC KHI VIẾT BÀI HÔM NAY.** Cửa chặn mở hôm nay, nhưng số liệu
   lập chỉ mục sáng nay nói thẳng: **đừng thêm bài vào web lúc này.** Hạ nhịp xuống **tối đa 1 bài
   mỗi lần chạy** (thay vì 2), và **đổi hẳn cách chọn chủ đề** — lý do ở dưới, toàn số đo được.

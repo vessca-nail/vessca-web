@@ -91,7 +91,7 @@ Google cần vài tuần để xếp hạng. Đăng đúng mùa là đã trễ.
 - [ ] **Nail Tết 2027** — nail Tết, nail đỏ Tết, mẫu nail Tết đơn giản
 - [x] **Nail cô dâu** — `nail-co-dau`
 - [x] **Nail mùa thu tông đất** — `nail-mua-thu-tong-dat`
-- [ ] **Nail Valentine** — viết đầu tháng 1
+- [x] **Nail Valentine** — `nail-valentine-2027`
 - [ ] **Nail 8/3 và 20/10** — viết trước 5 tuần
 - [ ] **Nail mùa hè tông trong, pastel** — viết tháng 3
 - [x] **Nail đi biển, đi du lịch** — `nail-di-bien-du-lich`

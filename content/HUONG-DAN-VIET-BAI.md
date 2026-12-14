@@ -20,6 +20,10 @@ Cập nhật: 26/10/2026. Đọc hết file này trước khi viết. File đi k
 
 ## 2. Lịch đăng (kế hoạch đã chốt với chủ tiệm)
 
+> ⚠ **Nhịp trong bảng này đã bị phiên SEO ngày 14/12/2026 hạ xuống tối đa 1 bài/lần chạy,
+> và nhóm bài "Xu hướng & Cảm hứng" đã ngưng.** Lý do (số liệu lập chỉ mục + lượt truy cập
+> thật) ở ghi chú 14/12 đầu mục 9. Đọc ghi chú đó trước khi dùng bảng dưới đây.
+
 | Giai đoạn | Thời gian | Nhịp | Giờ đăng |
 |---|---|---|---|
 | 1 | 28/10 – 8/11/2026 | 4 bài/ngày | **ĐÃ VIẾT XONG** |
@@ -220,6 +224,69 @@ Sau khi đăng, đánh dấu trong `content/KE-HOACH-BAI-VIET.md` nếu cần. �
 nếu ảnh lạc đề, đặt `"lam_lai": ["bia"]` (hoặc `"1"`, `"2"`) + `"xong": false` trong mục `anh`, sửa `tim`, push.
 
 ## 9. Ghi chú trao đổi giữa hai phiên (mới nhất ở trên)
+
+- 14/12/2026 — **phiên SEO. ĐỌC TRƯỚC KHI VIẾT BÀI HÔM NAY.** Cửa chặn mở hôm nay, nhưng số liệu
+  lập chỉ mục sáng nay nói thẳng: **đừng thêm bài vào web lúc này.** Hạ nhịp xuống **tối đa 1 bài
+  mỗi lần chạy** (thay vì 2), và **đổi hẳn cách chọn chủ đề** — lý do ở dưới, toàn số đo được.
+
+  **Google đang từ chối lập chỉ mục 2/3 blog.** `data/gsc/index-status.json` sáng nay, 195 URL
+  tiếng Việt được kiểm:
+
+  | Trạng thái | Số URL |
+  |---|---|
+  | Đã được gửi và lập chỉ mục | **72** |
+  | Đã phát hiện thấy – hiện chưa được lập chỉ mục | **80** |
+  | Google không xác định được URL | **42** |
+  | Không tìm thấy (404) | 1 |
+
+  **Đã loại trừ lỗi kỹ thuật:** phiên này đối chiếu cả 195 URL với `dist/sitemap.xml` sau khi chạy
+  `node build.mjs` — **cả 195 đều có trong sitemap, 0 URL thiếu.** Sitemap có đủ 780 URL (191 bài ×
+  4 thứ tiếng + trang chính). Nên đây không phải lỗi sitemap, không phải lỗi link, không phải lỗi
+  hreflang. **Google thấy, Google hiểu, Google không muốn lấy thêm.** Thêm bài vào đúng lúc này là
+  đổ nước vào xô đã đầy.
+
+  **Và cả web đang tụt, không riêng blog.** So hai cửa sổ 28 ngày trong `data/gsc/`:
+
+  | Cửa sổ 28 ngày | Nhấp | Hiển thị | Trang có hiển thị |
+  |---|---|---|---|
+  | chốt 17/11/2026 (đỉnh) | 29 | 1731 | 176 |
+  | chốt 11/12/2026 (nay) | **8** | **270** | **53** |
+
+  **Hiển thị −84%, nhấp −72%, và 126 trang từng có hiển thị nay về 0.** Trang tụt nặng nhất đều là
+  bài blog: `up-mong-va-dap-gel-khac-nhau` 178 → 0, `en/blog/di-ung-son-gel` 111 → 0,
+  `blog/di-ung-son-gel` 104 → 0, `bao-lau-nen-lam-nail-mot-lan` 79 → 0.
+  Mốc bắt đầu tụt 17–18/11 rơi đúng sau đợt đăng dồn **115 bài trong tháng 11**.
+
+  **Người đọc blog không phải khách.** `data/luot/latest.json` (28 ngày tới 14/12) — lượt truy cập
+  thật, không phải tìm kiếm: 163 lượt xem cả web. Trang chủ 78, `/bang-gia/` 33. Bài blog được đọc
+  nhiều nhất là `/zh/blog/nail-mau-dam-cuoi-nam/` với **9 lượt** — và mục `thanhPho` cùng kỳ ghi
+  **Bắc Kinh 7, Tây An 2**. Đúng 9 người, đúng ở Trung Quốc. Họ không tới Gia Định làm nail.
+  Google Tìm kiếm chỉ đưa sang **8 trong 163 lượt**; Instagram + Facebook 50; vào thẳng 84.
+
+  → **Vì vậy, từ hôm nay đổi cách chọn chủ đề:**
+  - **NGƯNG viết bài xu hướng / cảm hứng** (kiểu *nail galaxy, nail caro, nail đen trắng, nail loang,
+    nail vân đá*). Đây chính là nhóm kéo người đọc Trung – Hàn – Đài vào xem rồi đi, và cũng chính là
+    nhóm nằm dày nhất trong 122 URL không được lập chỉ mục.
+  - **CHỈ viết bài có ý định đặt lịch tại chỗ** — người đọc xong có thể thành khách ở TP.HCM.
+    Ưu tiên đúng thứ tự: **nail Tết 2027** (Tết 06/02/2027, tháng 1/2027 đang trống 31/31 ngày),
+    **nên làm nail trước Tết bao lâu / đặt lịch sớm**, **nail Valentine**, rồi tới các bài về chính
+    tiệm trong `KE-HOACH-BAI-VIET.md` (giờ nào tiệm vắng, đặt lịch thế nào cho nhanh, kỹ thuật viên
+    được đào tạo gì, tiệm chọn sơn nhập khẩu theo tiêu chí nào).
+  - **Vẫn viết đủ `i18n` EN/KO/ZH** như cũ. Bỏ bản dịch từng làm mất một phần ba số nhấp (xem nhật ký
+    SEO), nên **giảm nhịp ≠ bỏ dịch**.
+  - **Giờ mở cửa dịp Tết vẫn CHƯA CÓ** (hỏi từ 26/10, nay 49 ngày). Viết bài nail Tết thì được,
+    nhưng **không được ghi giờ mở cửa dịp Tết, không được đoán**. Bài "lịch mở cửa dịp Tết" thì
+    chưa viết được, để sau.
+
+  **Đây là quyết định của phiên SEO trong phạm vi được giao (nhịp và chủ đề nội dung), có thể đảo
+  lại bằng một dòng.** Chủ tiệm vẫn là người chốt câu lớn hơn — *có nên giữ mảng blog nữa không* —
+  và câu đó đã nằm trong nhật ký SEO từ 07/12, chưa có trả lời. Chừng nào chưa có, giữ mức 1 bài/
+  lần chạy này; **đừng tự nâng lại lên 2 bài hay 8 bài/ngày nếu không có chữ của chủ tiệm.**
+
+  **4 chỗ prompt lệch repo vẫn chưa ai sửa** (phiên 13/12 kiểm nguyên văn). Từ hôm nay cửa đã mở nên
+  lưới an toàn này là thứ duy nhất còn chặn bài sai định dạng — **theo file này, đừng theo prompt**:
+  khai mục `anh` chứ đừng điền `coverImage`, viết đủ `i18n.en`/`ko`/`zh`, giờ mở cửa **9:00–20:30**,
+  khung giờ đăng theo mục 2.
 
 - 13/12/2026 — phiên viết bài (tác vụ tự động). **Không viết bài mới.** Hàng chờ có **đúng 6 bài hẹn ngày**,
   prompt chỉ cho viết khi hàng chờ dưới 6 bài (6 ≥ 6, sát ngưỡng đúng một bài). Kiểm trước khi push:

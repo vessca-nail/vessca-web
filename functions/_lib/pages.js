@@ -5,6 +5,7 @@ import { keywordLibrary, categories } from '../../site.config.mjs';
 // nên nó đi kèm bản deploy — không gọi API lúc khách xem trang.
 import gsc from '../../data/gsc/latest.json' with { type: 'json' };
 import gscLichSu from '../../data/gsc/lich-su.json' with { type: 'json' };
+import gscChiMuc from '../../data/gsc/index-status.json' with { type: 'json' };
 
 const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -927,6 +928,27 @@ ${im.length ? `<h3 style="margin:16px 0 6px;font-size:15px">${so(im.length)} bà
 <p class="muted" style="margin-bottom:8px">Không bản nào hiện ra lần nào. Đây mới là nhóm đáng nghi Google chưa thu thập tới.</p>
 ${bang(im, false)}` : ''}</div>`;
     })();
+    // Tỉ lệ được lập chỉ mục. Đây là trần cứng của mọi việc SEO khác: trang
+    // Google không lấy vào chỉ mục thì không thể hiện ra, dù thẻ meta hay
+    // link nội bộ có tốt tới đâu. Thêm ngày 14/12/2026 vì trang này trước đó
+    // không hiện con số ấy ở đâu cả.
+    const chiMuc = (() => {
+      const th = gscChiMuc?.tongHop || {};
+      const cap = Object.entries(th).filter(([, v]) => typeof v === 'number' && v > 0);
+      const tong = cap.reduce((a, [, v]) => a + v, 0);
+      if (!tong) return '';
+      const daVao = cap.filter(([k]) => /lập chỉ mục/.test(k) && !/chưa/.test(k))
+        .reduce((a, [, v]) => a + v, 0);
+      const pct = Math.round((daVao / tong) * 100);
+      const dong = cap.sort((a, b) => b[1] - a[1]).map(([k, v]) => {
+        const tot = /lập chỉ mục/.test(k) && !/chưa/.test(k);
+        return `<tr><td class="tk-k">${esc(k)}<span class="tk-b" style="width:${Math.round((v / tong) * 100)}%"></span></td><td class="tk-n">${so(v)}</td><td class="tk-n"><span class="gsc-v ${tot ? 'ok' : 'far'}">${Math.round((v / tong) * 100)}%</span></td></tr>`;
+      }).join('');
+      return `<div class="card tk-c tk-w" style="margin-bottom:18px"><h2>Google có chịu lấy bài vào chỉ mục không?</h2>
+<p class="muted" style="margin-bottom:8px">Kiểm ${so(tong)} đường dẫn bản tiếng Việt. <b>Chỉ ${so(daVao)} trong ${so(tong)} được lập chỉ mục (${pct}%).</b> Trang không nằm trong chỉ mục thì không thể hiện ra trong kết quả tìm kiếm — nên đây là trần cứng của mọi việc khác trên trang này. Đã đối chiếu toàn bộ danh sách với sitemap ngày 14/12/2026: không thiếu đường dẫn nào, tức không phải lỗi kỹ thuật. Google đã thấy và đang chọn không lấy thêm.</p>
+<table class="tk-t"><tr><th class="tk-k">Trạng thái</th><th class="tk-n">Số trang</th><th class="tk-n">Tỉ lệ</th></tr>${dong}</table>
+<p class="muted" style="margin-top:10px">Khi tỉ lệ này còn thấp thì <b>viết thêm bài không làm nó cao lên</b>; Google đang từ chối phần lớn số bài đã có. Vì vậy ngày 14/12/2026 nhịp viết bài đã hạ xuống tối đa 1 bài mỗi lần chạy.</p></div>`;
+    })();
     const tu = (gsc.range?.startDate || '').split('-').reverse().join('/');
     const den = (gsc.range?.endDate || '').split('-').reverse().join('/');
     return `<style>
@@ -946,6 +968,7 @@ ${bang(im, false)}` : ''}</div>`;
 </div>
 <p class="muted" style="margin:-6px 0 10px">Từ 25/10 tới nay bốn số này tăng <b>chủ yếu vì Google lập chỉ mục thêm trang</b> (24 trang lên ${so((gsc.pages || []).length)} trang), không phải vì thứ hạng tốt lên. Bảng dưới cho thấy đợt đó đã dừng.</p>
   ${duong}
+  ${chiMuc}
 <div class="tk-g2">
   ${yDinh}
   <div class="card tk-c"><h2>Gần trang 1</h2>

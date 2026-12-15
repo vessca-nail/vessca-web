@@ -124,6 +124,11 @@
   .lang-switch button.active{opacity:1;background:var(--ink);border-color:var(--ink);color:var(--stone);}
   .nav.solid .lang-switch button.active{background:var(--ink);color:var(--stone);}
   .lang-switch button:hover{opacity:1;}
+  /* nút gọn chọn ngôn ngữ — chỉ hiện trên điện thoại (xem @media max-width:600px) */
+  .lang-toggle{display:none;align-items:center;gap:5px;background:none;border:1px solid currentColor;color:inherit;
+    font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.04em;padding:6px 8px;min-height:32px;cursor:pointer;}
+  .lang-toggle svg{width:9px;height:6px;transition:transform .2s ease;}
+  .lang-toggle[aria-expanded="true"] svg{transform:rotate(180deg);}
   .menu-panel{
     position:absolute;top:100%;left:0;right:0;
     background:var(--stone);color:var(--ink);
@@ -540,6 +545,18 @@
     .nav .mark{gap:9px;}
     .nav .mark .mark-tag,.nav.solid .mark .mark-tag{letter-spacing:0.08em;}
   }
+  @media(max-width:600px){
+    /* điện thoại: 4 nút ngôn ngữ dàn ngang chiếm chỗ và đè lên logo VESSCA →
+       gom vào một nút nhỏ (VI ▾), bấm vào mới xổ danh sách */
+    .nav-cta{position:relative;}
+    .lang-toggle{display:inline-flex;}
+    .lang-switch{display:none;position:absolute;top:calc(100% + 8px);right:0;flex-direction:column;align-items:stretch;gap:0;
+      background:var(--stone);color:var(--ink);border:1px solid var(--line);box-shadow:0 10px 24px rgba(0,0,0,.12);min-width:112px;z-index:5;}
+    .lang-switch.open{display:flex;}
+    .lang-switch button,.nav.solid .lang-switch button{border:none;opacity:1;text-align:left;font-size:13px;padding:12px 14px;min-height:44px;color:var(--ink);}
+    .lang-switch button + button{border-top:1px solid var(--line);}
+    .lang-switch button.active,.nav.solid .lang-switch button.active{background:var(--ink);color:var(--stone);}
+  }
   /* Link sang trang bảng giá riêng (/bang-gia) — để gửi cho khách */
   .price-full{display:inline-flex;align-self:flex-start;width:fit-content;align-items:center;gap:6px;margin-top:14px;font-size:13.5px;
     color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:2px;}
@@ -740,6 +757,7 @@
       <span class="mark-text"><span class="mark-name">VESSCA</span><span class="mark-tag">Korean Nail Lounge</span></span>
     </div>
     <div class="nav-cta">
+      <button type="button" class="lang-toggle" id="langToggle" aria-haspopup="true" aria-expanded="false" aria-controls="langSwitch"><span id="langToggleTxt">VI</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
       <div class="lang-switch" id="langSwitch">
         <button type="button" data-lang="vi" class="active">VI</button>
         <button type="button" data-lang="en">EN</button>
@@ -866,7 +884,7 @@
 
     <div class="acc-item expanded" data-cat="cs">
       <div class="acc-cover">
-        <img src="https://images.unsplash.com/photo-1610992015762-45dca7fa3a85?auto=format&fit=crop&w=1400&q=80" alt="Chăm sóc móng &amp; thư giãn">
+        <img src="images/bang-gia/dry-care.jpg" alt="Chăm sóc móng &amp; thư giãn">
         <span class="acc-label"><span class="al-num">01</span><span class="al-title" data-i18n="svc.cs.title">Chăm sóc móng &amp; thư giãn</span></span>
       </div>
       <div class="acc-expanded">
@@ -880,21 +898,21 @@
           <div class="app-eyebrow" data-i18n="svc.pricelabel">Bảng giá</div>
           <div class="app-row"><div class="app-name" data-i18n="svc.cs.r1">Cắt da, chỉnh form móng, dưỡng viền móng cao cấp (tay)</div><div class="app-price">60.000₫</div></div>
           <div class="app-row"><div class="app-name" data-i18n="svc.cs.r2">Cắt da, chỉnh form móng, dưỡng viền móng cao cấp (chân)</div><div class="app-price">70.000₫</div></div>
-          <div class="app-row"><div class="app-name" data-i18n="svc.cs.r3">Sơn cứng móng</div><div class="app-price">40.000₫</div></div>
-          <div class="app-row"><div class="app-name" data-i18n="svc.cs.r4">Tạo cầu móng</div><div class="app-price">60.000₫</div></div>
-          <div class="app-row"><div class="app-name" data-i18n="svc.cs.r5">Dặm che khuyết điểm móng</div><div class="app-price">40.000₫</div></div>
-          <div class="app-row"><div class="app-name" data-i18n="svc.cs.r6">Phá gel, phá móng úp / đắp gel / bột</div><div class="app-price">30.000₫</div></div>
+          <div class="app-row"><div class="app-name" data-i18n="svc.cs.r3">Phá gel, phá móng úp / đắp gel / bột</div><div class="app-price">30.000–60.000₫</div></div>
+          <div class="app-row"><div class="app-name" data-i18n="svc.cs.r4">Sơn cứng móng</div><div class="app-price">40.000₫</div></div>
+          <div class="app-row"><div class="app-name" data-i18n="svc.cs.r5">Tạo cầu móng</div><div class="app-price">60.000–80.000₫</div></div>
+          <div class="app-row"><div class="app-name" data-i18n="svc.cs.r6">Dặm che khuyết điểm móng</div><div class="app-price">40.000₫</div></div>
           <div class="app-eyebrow app-group" data-i18n="svc.cs.sub7">Signature rituals</div>
-          <div class="app-row"><div class="app-name" data-i18n="svc.cs.r8">Hand Ritual — chăm sóc tay mềm mịn<span class="app-desc" data-i18n="svc.cs.r8d">30 phút</span></div><div class="app-price">250.000₫</div></div>
-          <div class="app-row"><div class="app-name" data-i18n="svc.cs.r9">Foot Ritual — chăm sóc chân thư giãn<span class="app-desc" data-i18n="svc.cs.r9d">45 phút</span></div><div class="app-price">350.000₫</div></div>
-          <div class="app-row"><div class="app-name" data-i18n="svc.cs.r10">Full Ritual — chăm sóc tay và chân<span class="app-desc" data-i18n="svc.cs.r10d">60 phút</span></div><div class="app-price">550.000₫</div></div>
+          <div class="app-row"><div class="app-name" data-i18n="svc.cs.r8">Hand Ritual — chăm sóc tay mềm mịn<span class="app-desc" data-i18n="svc.cs.r8d">30 phút · ngâm tay thảo mộc, tẩy tế bào chết, massage thư giãn, đắp mặt nạ tay, dưỡng da mềm mịn, bôi chống nắng</span></div><div class="app-price">249.000₫</div></div>
+          <div class="app-row"><div class="app-name" data-i18n="svc.cs.r9">Foot Ritual — chăm sóc chân thư giãn<span class="app-desc" data-i18n="svc.cs.r9d">45 phút · ngâm chân thảo mộc, ủ dưỡng, chà gót chân, tẩy tế bào chết, massage thư giãn, đắp mặt nạ chân, dưỡng da mềm mịn, bôi chống nắng</span></div><div class="app-price">349.000₫</div></div>
+          <div class="app-row"><div class="app-name" data-i18n="svc.cs.r10">Full Ritual — chăm sóc tay và chân<span class="app-desc" data-i18n="svc.cs.r10d">60 phút · nâng niu đôi tay và chân trong một buổi yêu chiều bản thân</span></div><div class="app-price">549.000₫</div></div>
         </div>
       </div>
     </div>
 
     <div class="acc-item" data-cat="sg">
       <div class="acc-cover">
-        <img src="https://images.unsplash.com/photo-1619607146034-5a05296c8f9a?auto=format&fit=crop&w=1400&q=80" alt="Sơn gel cơ bản">
+        <img src="images/bang-gia/son-gel-tinkergel.jpg" alt="Sơn gel cơ bản">
         <span class="acc-label"><span class="al-num">02</span><span class="al-title" data-i18n="svc.sg.title">Sơn gel cơ bản</span></span>
       </div>
       <div class="acc-expanded">
@@ -910,7 +928,7 @@
           <div class="app-row"><div class="app-name" data-i18n="svc.sg.r2">Sơn thạch</div><div class="app-price">150.000₫</div></div>
           <div class="app-row"><div class="app-name" data-i18n="svc.sg.r3">Sơn mắt mèo, nhũ</div><div class="app-price">170.000₫</div></div>
           <div class="app-row"><div class="app-name" data-i18n="svc.sg.r4">Sơn mix từ 2 màu</div><div class="app-price">+10.000₫ / màu</div></div>
-          <div class="app-row"><div class="app-name" data-i18n="svc.sg.r5">Sơn lẻ</div><div class="app-price">từ 15.000₫</div></div>
+          <div class="app-row"><div class="app-name" data-i18n="svc.sg.r5">Nâng cấp sơn base Hàn Quốc<span class="app-desc" data-i18n="svc.sg.r5d">Bảo vệ nền móng tốt hơn, an toàn cho cả mẹ bầu và trẻ em</span></div><div class="app-price">+60.000₫</div></div>
         </div>
       </div>
     </div>
@@ -936,14 +954,13 @@
           <div class="app-row"><div class="app-name" data-i18n="svc.sh.r5">Nhũ AURORA QUEEN</div><div class="app-price">280.000₫</div></div>
           <div class="app-row"><div class="app-name" data-i18n="svc.sh.r6">Mắt mèo KISS NY / CATS ME</div><div class="app-price">280.000₫</div></div>
           <div class="app-row"><div class="app-name" data-i18n="svc.sh.r7">Thạch SWEET CANDY</div><div class="app-price">280.000₫</div></div>
-          <p class="app-note" data-i18n="svc.sh.note">Sơn nhập khẩu chính hãng từ Kiss New York Gel Pro, Aurora Queen và 눈서림 Snow Velvet.</p>
         </div>
       </div>
     </div>
 
     <div class="acc-item" data-cat="um">
       <div class="acc-cover">
-        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1400&q=80" alt="Nối móng, đắp gel">
+        <img src="images/bang-gia/noi-mong-1.jpg" alt="Nối móng, đắp gel">
         <span class="acc-label"><span class="al-num">04</span><span class="al-title" data-i18n="svc.um.title">Nối móng, đắp gel</span></span>
       </div>
       <div class="acc-expanded">
@@ -957,9 +974,10 @@
           <div class="app-eyebrow" data-i18n="svc.pricelabel">Bảng giá</div>
           <div class="app-row"><div class="app-name" data-i18n="svc.um.r1">Úp móng</div><div class="app-price">130.000₫</div></div>
           <div class="app-row"><div class="app-name" data-i18n="svc.um.r2">Úp móng Gel X</div><div class="app-price">190.000₫</div></div>
-          <div class="app-row"><div class="app-name" data-i18n="svc.um.r3">Đắp gel</div><div class="app-price">250.000₫</div></div>
-          <div class="app-row"><div class="app-name" data-i18n="svc.um.r4">Dual form</div><div class="app-price">350.000₫</div></div>
-          <div class="app-row"><div class="app-name" data-i18n="svc.um.r5">Fill gel</div><div class="app-price">190.000₫ / bộ</div></div>
+          <div class="app-row"><div class="app-name" data-i18n="svc.um.r3">Đắp gel</div><div class="app-price">250.000–300.000₫</div></div>
+          <div class="app-row"><div class="app-name" data-i18n="svc.um.r4">Dual form</div><div class="app-price">350.000–400.000₫</div></div>
+          <div class="app-row"><div class="app-name" data-i18n="svc.um.r5">Fill gel</div><div class="app-price">130.000–350.000₫ / bộ</div></div>
+          <p class="app-note" data-i18n="svc.um.note">Form móng được dựng theo kỹ thuật Hàn Quốc: lớp gel mỏng, ôm sát viền móng nên nhẹ tay và bền đẹp.</p>
         </div>
       </div>
     </div>
@@ -979,26 +997,26 @@
         <div class="acc-price-pane">
           <div class="app-eyebrow" data-i18n="svc.pricelabel">Bảng giá</div>
           <div class="app-eyebrow app-group" data-i18n="svc.dg.sub1">Nail art</div>
-          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r2">Vẽ<span class="app-desc" data-i18n="svc.dg.r2d">Tuỳ độ chi tiết</span></div><div class="app-price">10.000₫</div></div>
-          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r3">Hoạt hình nặn 3D</div><div class="app-price">40.000₫</div></div>
-          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r4">Hoạt hình bột 3D</div><div class="app-price">50.000₫</div></div>
-          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r5">Đắp nhũ, rắc nhũ</div><div class="app-price">10.000₫</div></div>
-          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r6">Tráng gương</div><div class="app-price">từ 15.000₫</div></div>
-          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r7">Tráng gương nổi</div><div class="app-price">15.000₫</div></div>
-          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r8">Loang, vân đá, galaxy</div><div class="app-price">15.000₫</div></div>
-          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r9">French đầu móng</div><div class="app-price">từ 15.000₫</div></div>
-          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r10">Ombre</div><div class="app-price">10.000₫</div></div>
-          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r11">Ấn xà cừ, hoa khô, thuỷ tinh</div><div class="app-price">10.000₫</div></div>
+          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r2">Vẽ<span class="app-desc" data-i18n="svc.dg.r2d">Tuỳ độ chi tiết</span></div><div class="app-price">10.000–300.000₫</div></div>
+          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r3">Hoạt hình nặn 3D</div><div class="app-price">40.000–150.000₫</div></div>
+          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r4">Hoạt hình bột 3D</div><div class="app-price">50.000–180.000₫</div></div>
+          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r5">Đắp nhũ, rắc nhũ</div><div class="app-price">10.000–25.000₫</div></div>
+          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r6">Tráng gương</div><div class="app-price">15.000₫</div></div>
+          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r7">Tráng gương nổi</div><div class="app-price">15.000–60.000₫</div></div>
+          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r8">Loang, vân đá, galaxy</div><div class="app-price">15.000–100.000₫</div></div>
+          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r9">French đầu móng</div><div class="app-price">15.000₫</div></div>
+          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r10">Ombre</div><div class="app-price">10.000–25.000₫</div></div>
+          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r11">Ẩn xà cừ, hoa khô, thuỷ tinh</div><div class="app-price">10.000–25.000₫</div></div>
           <div class="app-eyebrow app-group" data-i18n="svc.dg.sub12">Đính phụ kiện</div>
-          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r13">Đính đá</div><div class="app-price">10.000₫ / viên</div></div>
-          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r14">Đính đá Swarovski cao cấp</div><div class="app-price">20.000₫ / viên</div></div>
-          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r15">Đính đá Hàn cao cấp</div><div class="app-price">100.000₫ / viên</div></div>
-          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r16">Đính charm các loại</div><div class="app-price">10.000₫ / viên</div></div>
-          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r17">Charm đổ khuôn</div><div class="app-price">20.000₫ / viên</div></div>
-          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r18">Rắc đá</div><div class="app-price">từ 35.000₫</div></div>
-          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r19">Ngọc trai</div><div class="app-price">từ 5.000₫ / viên</div></div>
-          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r20">Sticker (lụa, 3D, Hàn)</div><div class="app-price">10.000₫</div></div>
-          <p class="app-note" data-i18n="svc.dg.note">Giá design tính theo từng chi tiết — kỹ thuật viên sẽ báo tổng trước khi làm.</p>
+          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r13">Đính đá</div><div class="app-price">10.000–100.000₫ / viên</div></div>
+          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r14">Đá Hàn cao cấp</div><div class="app-price">50.000–250.000₫ / viên</div></div>
+          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r15">Đá Swarovski (Áo)</div><div class="app-price">20.000–80.000₫ / viên</div></div>
+          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r16">Rắc đá</div><div class="app-price">35.000₫</div></div>
+          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r17">Charm các loại</div><div class="app-price">10.000–50.000₫ / viên</div></div>
+          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r18">Charm đổ khuôn</div><div class="app-price">20.000–40.000₫ / viên</div></div>
+          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r19">Ngọc trai</div><div class="app-price">5.000₫ / viên</div></div>
+          <div class="app-row"><div class="app-name" data-i18n="svc.dg.r20">Sticker (lụa, 3D, Hàn)</div><div class="app-price">10.000–30.000₫</div></div>
+          <p class="app-note" data-i18n="svc.dg.note">Giá design tính theo từng ngón, chưa bao gồm lớp sơn nền.</p>
         </div>
       </div>
     </div>
@@ -1339,27 +1357,25 @@
     "services.full": "Xem toàn bộ bảng giá",
     "services.sub": "Năm nhóm dịch vụ chính tại VESSCA, kèm bảng giá.",
     "svc.pricelabel": "Bảng giá",
-    "svc.cs.title": "Chăm sóc móng & thư giãn",
     "svc.cs.r1": "Cắt da, chỉnh form móng, dưỡng viền móng cao cấp (tay)",
     "svc.cs.r2": "Cắt da, chỉnh form móng, dưỡng viền móng cao cấp (chân)",
-    "svc.cs.r3": "Sơn cứng móng",
-    "svc.cs.r4": "Tạo cầu móng",
-    "svc.cs.r5": "Dặm che khuyết điểm móng",
-    "svc.cs.r6": "Phá gel, phá móng úp / đắp gel / bột",
+    "svc.cs.r3": "Phá gel, phá móng úp / đắp gel / bột",
+    "svc.cs.r4": "Sơn cứng móng",
+    "svc.cs.r5": "Tạo cầu móng",
+    "svc.cs.r6": "Dặm che khuyết điểm móng",
     "svc.cs.sub7": "Signature rituals",
     "svc.cs.r8": "Hand Ritual — chăm sóc tay mềm mịn",
-    "svc.cs.r8d": "30 phút",
+    "svc.cs.r8d": "30 phút · ngâm tay thảo mộc, tẩy tế bào chết, massage thư giãn, đắp mặt nạ tay, dưỡng da mềm mịn, bôi chống nắng",
     "svc.cs.r9": "Foot Ritual — chăm sóc chân thư giãn",
-    "svc.cs.r9d": "45 phút",
+    "svc.cs.r9d": "45 phút · ngâm chân thảo mộc, ủ dưỡng, chà gót chân, tẩy tế bào chết, massage thư giãn, đắp mặt nạ chân, dưỡng da mềm mịn, bôi chống nắng",
     "svc.cs.r10": "Full Ritual — chăm sóc tay và chân",
-    "svc.cs.r10d": "60 phút",
-    "svc.sg.title": "Sơn gel cơ bản",
+    "svc.cs.r10d": "60 phút · nâng niu đôi tay và chân trong một buổi yêu chiều bản thân",
     "svc.sg.r1": "Sơn trơn",
     "svc.sg.r2": "Sơn thạch",
     "svc.sg.r3": "Sơn mắt mèo, nhũ",
     "svc.sg.r4": "Sơn mix từ 2 màu",
-    "svc.sg.r5": "Sơn lẻ",
-    "svc.sh.title": "Sơn Hàn cao cấp",
+    "svc.sg.r5": "Nâng cấp sơn base Hàn Quốc",
+    "svc.sg.r5d": "Bảo vệ nền móng tốt hơn, an toàn cho cả mẹ bầu và trẻ em",
     "svc.sh.sub1": "Signature collection",
     "svc.sh.r2": "Nhũ SHOW ME (top)",
     "svc.sh.r3": "Lông vũ Velvet SWEET CANDY (top)",
@@ -1367,14 +1383,12 @@
     "svc.sh.r5": "Nhũ AURORA QUEEN",
     "svc.sh.r6": "Mắt mèo KISS NY / CATS ME",
     "svc.sh.r7": "Thạch SWEET CANDY",
-    "svc.sh.note": "Sơn nhập khẩu chính hãng từ Kiss New York Gel Pro, Aurora Queen và 눈서림 Snow Velvet.",
-    "svc.um.title": "Nối móng, đắp gel",
     "svc.um.r1": "Úp móng",
     "svc.um.r2": "Úp móng Gel X",
     "svc.um.r3": "Đắp gel",
     "svc.um.r4": "Dual form",
     "svc.um.r5": "Fill gel",
-    "svc.dg.title": "Design, đính phụ kiện",
+    "svc.um.note": "Form móng được dựng theo kỹ thuật Hàn Quốc: lớp gel mỏng, ôm sát viền móng nên nhẹ tay và bền đẹp.",
     "svc.dg.sub1": "Nail art",
     "svc.dg.r2": "Vẽ",
     "svc.dg.r2d": "Tuỳ độ chi tiết",
@@ -1386,17 +1400,22 @@
     "svc.dg.r8": "Loang, vân đá, galaxy",
     "svc.dg.r9": "French đầu móng",
     "svc.dg.r10": "Ombre",
-    "svc.dg.r11": "Ấn xà cừ, hoa khô, thuỷ tinh",
+    "svc.dg.r11": "Ẩn xà cừ, hoa khô, thuỷ tinh",
     "svc.dg.sub12": "Đính phụ kiện",
     "svc.dg.r13": "Đính đá",
-    "svc.dg.r14": "Đính đá Swarovski cao cấp",
-    "svc.dg.r15": "Đính đá Hàn cao cấp",
-    "svc.dg.r16": "Đính charm các loại",
-    "svc.dg.r17": "Charm đổ khuôn",
-    "svc.dg.r18": "Rắc đá",
+    "svc.dg.r14": "Đá Hàn cao cấp",
+    "svc.dg.r15": "Đá Swarovski (Áo)",
+    "svc.dg.r16": "Rắc đá",
+    "svc.dg.r17": "Charm các loại",
+    "svc.dg.r18": "Charm đổ khuôn",
     "svc.dg.r19": "Ngọc trai",
     "svc.dg.r20": "Sticker (lụa, 3D, Hàn)",
-    "svc.dg.note": "Giá design tính theo từng chi tiết — kỹ thuật viên sẽ báo tổng trước khi làm.",
+    "svc.dg.note": "Giá design tính theo từng ngón, chưa bao gồm lớp sơn nền.",
+    "svc.cs.title": "Chăm sóc móng & thư giãn",
+    "svc.sg.title": "Sơn gel cơ bản",
+    "svc.sh.title": "Sơn Hàn cao cấp",
+    "svc.um.title": "Nối móng, đắp gel",
+    "svc.dg.title": "Design, đính phụ kiện",
     "collection.title": "Bộ sưu tập",
     "collection.sub": "Một vài bộ nail gần đây tại VESSCA, cùng bảng màu mới nhất từ các thương hiệu tiệm đang dùng.",
     "col.1.tag": "Đang được yêu thích nhất",
@@ -1528,64 +1547,65 @@
     "services.full": "See the full price list",
     "services.sub": "The five main services at VESSCA, with prices.",
     "svc.pricelabel": "Price list",
-    "svc.cs.title": "Nail Care & Rituals",
-    "svc.cs.r1": "Cuticle care, shaping & premium edge treatment (hands)",
-    "svc.cs.r2": "Cuticle care, shaping & premium edge treatment (feet)",
-    "svc.cs.r3": "Strengthening coat",
-    "svc.cs.r4": "Nail arch building",
-    "svc.cs.r5": "Nail flaw concealing",
-    "svc.cs.r6": "Removal — gel, tips, builder gel or acrylic",
+    "svc.cs.r1": "Cuticle care, nail shaping & premium cuticle conditioning (hands)",
+    "svc.cs.r2": "Cuticle care, nail shaping & premium cuticle conditioning (feet)",
+    "svc.cs.r3": "Removal: gel polish, tips, hard gel & acrylic",
+    "svc.cs.r4": "Nail strengthener",
+    "svc.cs.r5": "Apex building",
+    "svc.cs.r6": "Nail repair & correction",
     "svc.cs.sub7": "Signature rituals",
-    "svc.cs.r8": "Hand Ritual — softening hand care",
-    "svc.cs.r8d": "30 minutes",
+    "svc.cs.r8": "Hand Ritual — soft, smooth hands",
+    "svc.cs.r8d": "30 min · herbal hand soak, exfoliation, relaxing massage, hand mask, moisturising & sunscreen",
     "svc.cs.r9": "Foot Ritual — relaxing foot care",
-    "svc.cs.r9d": "45 minutes",
+    "svc.cs.r9d": "45 min · herbal foot soak, nourishing wrap, heel & callus care, exfoliation, relaxing massage, foot mask, moisturising & sunscreen",
     "svc.cs.r10": "Full Ritual — hands and feet",
-    "svc.cs.r10d": "60 minutes",
-    "svc.sg.title": "Classic Gel Polish",
-    "svc.sg.r1": "Solid colour",
-    "svc.sg.r2": "Jelly finish",
-    "svc.sg.r3": "Cat-eye & shimmer",
-    "svc.sg.r4": "Custom mix, from 2 colours",
-    "svc.sg.r5": "Single-nail polish",
-    "svc.sh.title": "Premium Korean Gel",
+    "svc.cs.r10d": "60 min · complete care for hands and feet in one unhurried session",
+    "svc.sg.r1": "Solid colour gel polish",
+    "svc.sg.r2": "Jelly gel polish",
+    "svc.sg.r3": "Cat-eye & glitter gel polish",
+    "svc.sg.r4": "Colour mix, two colours or more",
+    "svc.sg.r5": "Korean base gel upgrade",
+    "svc.sg.r5d": "Better protection for the natural nail, safe for expecting mothers and children",
     "svc.sh.sub1": "Signature collection",
-    "svc.sh.r2": "SHOW ME shimmer (top)",
-    "svc.sh.r3": "SWEET CANDY velvet feather (top)",
-    "svc.sh.r4": "SHOW ME mother-of-pearl",
-    "svc.sh.r5": "AURORA QUEEN shimmer",
-    "svc.sh.r6": "KISS NY / CATS ME cat-eye",
-    "svc.sh.r7": "SWEET CANDY jelly",
-    "svc.sh.note": "Genuine imported gels from Kiss New York Gel Pro, Aurora Queen and 눈서림 Snow Velvet.",
-    "svc.um.title": "Extensions & Gel Building",
-    "svc.um.r1": "Press-on tips",
-    "svc.um.r2": "Gel X tips",
-    "svc.um.r3": "Builder gel",
-    "svc.um.r4": "Dual form",
+    "svc.sh.r2": "SHOW ME glitter top gel",
+    "svc.sh.r3": "SWEET CANDY velvet feather top gel",
+    "svc.sh.r4": "SHOW ME pearl shell effect",
+    "svc.sh.r5": "AURORA QUEEN glitter gel",
+    "svc.sh.r6": "KISS NY / CATS ME cat-eye gel",
+    "svc.sh.r7": "SWEET CANDY jelly gel",
+    "svc.um.r1": "Full-cover tip extensions",
+    "svc.um.r2": "Gel-X extensions",
+    "svc.um.r3": "Builder gel sculpting",
+    "svc.um.r4": "Dual-form extensions",
     "svc.um.r5": "Gel fill",
-    "svc.dg.title": "Design & Embellishment",
+    "svc.um.note": "Extensions are built with Korean technique: a thin gel layer that hugs the nail edge, so they feel light and last.",
     "svc.dg.sub1": "Nail art",
     "svc.dg.r2": "Hand-painted art",
-    "svc.dg.r2d": "Depending on detail",
-    "svc.dg.r3": "3D sculpted character",
-    "svc.dg.r4": "3D acrylic character",
-    "svc.dg.r5": "Glitter overlay",
-    "svc.dg.r6": "Chrome finish",
+    "svc.dg.r2d": "Priced by detail",
+    "svc.dg.r3": "3D sculpted gel characters",
+    "svc.dg.r4": "3D acrylic characters",
+    "svc.dg.r5": "Glitter overlay & dust",
+    "svc.dg.r6": "Chrome powder",
     "svc.dg.r7": "Raised chrome",
-    "svc.dg.r8": "Marble, stone, galaxy",
-    "svc.dg.r9": "French tip",
-    "svc.dg.r10": "Ombré gradient",
-    "svc.dg.r11": "Pressed shell, dried flower, glass",
-    "svc.dg.sub12": "Embellishment",
+    "svc.dg.r8": "Blooming, marble & galaxy",
+    "svc.dg.r9": "French tips",
+    "svc.dg.r10": "Ombré",
+    "svc.dg.r11": "Encapsulated shell, flowers & glass",
+    "svc.dg.sub12": "Embellishments",
     "svc.dg.r13": "Rhinestones",
-    "svc.dg.r14": "Premium Swarovski crystals",
-    "svc.dg.r15": "Premium Korean crystals",
-    "svc.dg.r16": "Charms",
-    "svc.dg.r17": "Moulded charms",
-    "svc.dg.r18": "Scattered crystals",
+    "svc.dg.r14": "Premium Korean crystals",
+    "svc.dg.r15": "Genuine Swarovski, Austria",
+    "svc.dg.r16": "Pixie crystal scatter",
+    "svc.dg.r17": "Nail charms",
+    "svc.dg.r18": "Moulded gel charms",
     "svc.dg.r19": "Pearls",
-    "svc.dg.r20": "Stickers (silk, 3D, Korean)",
-    "svc.dg.note": "Design is priced per detail — your technician quotes the total before starting.",
+    "svc.dg.r20": "Stickers: silk, 3D & Korean",
+    "svc.dg.note": "Design is priced per nail and does not include the base polish.",
+    "svc.cs.title": "Nail Care & Rituals",
+    "svc.sg.title": "Classic Gel Polish",
+    "svc.sh.title": "Premium Korean Gel",
+    "svc.um.title": "Extensions & Gel Building",
+    "svc.dg.title": "Design & Embellishment",
     "collection.title": "Collection",
     "collection.sub": "A few recent sets from VESSCA, alongside the newest colours from the brands the salon uses.",
     "col.1.tag": "Most loved right now",
@@ -1717,64 +1737,65 @@
     "services.full": "전체 가격표 보기",
     "services.sub": "VESSCA의 다섯 가지 주요 서비스와 가격.",
     "svc.pricelabel": "가격표",
-    "svc.cs.title": "케어 & 리추얼",
     "svc.cs.r1": "큐티클 케어, 쉐입, 프리미엄 큐티클 정리 (손)",
     "svc.cs.r2": "큐티클 케어, 쉐입, 프리미엄 큐티클 정리 (발)",
-    "svc.cs.r3": "손톱 강화제",
-    "svc.cs.r4": "아치 만들기",
-    "svc.cs.r5": "손톱 결점 커버",
-    "svc.cs.r6": "제거 — 젤, 팁, 빌더젤, 아크릴",
-    "svc.cs.sub7": "Signature rituals",
-    "svc.cs.r8": "Hand Ritual — 손 보습 케어",
-    "svc.cs.r8d": "30분",
-    "svc.cs.r9": "Foot Ritual — 발 릴랙스 케어",
-    "svc.cs.r9d": "45분",
+    "svc.cs.r3": "제거: 젤, 팁, 하드젤, 아크릴",
+    "svc.cs.r4": "손톱 강화제",
+    "svc.cs.r5": "에이펙스(아치) 만들기",
+    "svc.cs.r6": "손톱 보수·커버",
+    "svc.cs.sub7": "시그니처 리추얼",
+    "svc.cs.r8": "Hand Ritual — 부드러운 손 케어",
+    "svc.cs.r8d": "30분 · 허브 핸드 스파, 각질 케어, 릴랙싱 마사지, 핸드 마스크, 보습, 선크림",
+    "svc.cs.r9": "Foot Ritual — 릴랙싱 풋 케어",
+    "svc.cs.r9d": "45분 · 허브 족욕, 영양 랩, 뒤꿈치 각질 케어, 스크럽, 릴랙싱 마사지, 풋 마스크, 보습, 선크림",
     "svc.cs.r10": "Full Ritual — 손·발 풀 케어",
-    "svc.cs.r10d": "60분",
-    "svc.sg.title": "기본 젤네일",
-    "svc.sg.r1": "원컬러",
-    "svc.sg.r2": "시럽(젤리)",
-    "svc.sg.r3": "자석젤 & 글리터",
+    "svc.cs.r10d": "60분 · 손과 발을 한 번에 여유롭게 케어",
+    "svc.sg.r1": "원컬러 젤",
+    "svc.sg.r2": "시럽(젤리) 젤",
+    "svc.sg.r3": "자석젤·글리터 젤",
     "svc.sg.r4": "2컬러 이상 믹스",
-    "svc.sg.r5": "한 손가락 컬러",
-    "svc.sh.title": "한국 프리미엄 젤",
+    "svc.sg.r5": "한국 베이스 젤 업그레이드",
+    "svc.sg.r5d": "손톱을 더 잘 보호하며 임산부와 어린이도 안심하고 사용할 수 있습니다",
     "svc.sh.sub1": "Signature collection",
-    "svc.sh.r2": "SHOW ME 글리터 (탑)",
-    "svc.sh.r3": "SWEET CANDY 벨벳 페더 (탑)",
-    "svc.sh.r4": "SHOW ME 진주 쉘",
-    "svc.sh.r5": "AURORA QUEEN 펄",
+    "svc.sh.r2": "SHOW ME 글리터 탑젤",
+    "svc.sh.r3": "SWEET CANDY 벨벳 페더 탑젤",
+    "svc.sh.r4": "SHOW ME 진주 쉘 효과",
+    "svc.sh.r5": "AURORA QUEEN 글리터 젤",
     "svc.sh.r6": "KISS NY / CATS ME 자석젤",
-    "svc.sh.r7": "SWEET CANDY 시럽",
-    "svc.sh.note": "정품 수입 젤: 키스뉴욕 젤프로(Kiss New York Gel Pro), 오로라퀸(Aurora Queen), 눈서림 스노우벨벳.",
-    "svc.um.title": "연장 & 빌더젤",
-    "svc.um.r1": "팁 연장",
-    "svc.um.r2": "Gel X 팁",
-    "svc.um.r3": "빌더젤",
-    "svc.um.r4": "듀얼폼",
+    "svc.sh.r7": "SWEET CANDY 시럽 젤",
+    "svc.um.r1": "풀커버 팁 연장",
+    "svc.um.r2": "Gel-X 연장",
+    "svc.um.r3": "빌더 젤 연장",
+    "svc.um.r4": "듀얼폼 연장",
     "svc.um.r5": "젤 리필",
-    "svc.dg.title": "아트 & 파츠",
-    "svc.dg.sub1": "네일아트",
+    "svc.um.note": "한국식 기법으로 쉐입을 만듭니다. 젤을 얇게 올려 손톱 라인에 밀착시켜 가볍고 오래 유지됩니다.",
+    "svc.dg.sub1": "네일 아트",
     "svc.dg.r2": "핸드 페인팅",
     "svc.dg.r2d": "디테일에 따라",
-    "svc.dg.r3": "3D 입체 캐릭터",
+    "svc.dg.r3": "3D 젤 캐릭터",
     "svc.dg.r4": "3D 아크릴 캐릭터",
-    "svc.dg.r5": "글리터 오버레이",
-    "svc.dg.r6": "크롬",
-    "svc.dg.r7": "입체 크롬",
-    "svc.dg.r8": "마블, 스톤, 갤럭시",
+    "svc.dg.r5": "글리터 올리기·뿌리기",
+    "svc.dg.r6": "미러(크롬) 파우더",
+    "svc.dg.r7": "입체 미러",
+    "svc.dg.r8": "블루밍·마블·갤럭시",
     "svc.dg.r9": "프렌치",
-    "svc.dg.r10": "그라데이션",
-    "svc.dg.r11": "자개, 드라이플라워, 글라스",
-    "svc.dg.sub12": "파츠",
+    "svc.dg.r10": "옴브레(그라데이션)",
+    "svc.dg.r11": "쉘·드라이플라워·유리 인캡슐",
+    "svc.dg.sub12": "파츠 장식",
     "svc.dg.r13": "스톤",
-    "svc.dg.r14": "프리미엄 스와로브스키",
-    "svc.dg.r15": "프리미엄 한국 스톤",
-    "svc.dg.r16": "참",
-    "svc.dg.r17": "몰드 참",
-    "svc.dg.r18": "스톤 흩뿌리기",
+    "svc.dg.r14": "한국 프리미엄 스톤",
+    "svc.dg.r15": "정품 스와로브스키 (오스트리아)",
+    "svc.dg.r16": "픽시 스톤",
+    "svc.dg.r17": "네일 파츠",
+    "svc.dg.r18": "몰드 젤 파츠",
     "svc.dg.r19": "진주",
-    "svc.dg.r20": "스티커 (실크, 3D, 한국)",
-    "svc.dg.note": "아트는 디테일 단위로 계산하며, 시작 전에 디자이너가 총 금액을 안내해 드립니다.",
+    "svc.dg.r20": "스티커 (실크·3D·한국)",
+    "svc.dg.note": "디자인은 손톱 1개 기준이며 기본 컬러는 포함되지 않습니다.",
+    "svc.cs.title": "케어 & 리추얼",
+    "svc.sg.title": "기본 젤네일",
+    "svc.sh.title": "한국 프리미엄 젤",
+    "svc.um.title": "연장 & 빌더젤",
+    "svc.dg.title": "아트 & 파츠",
     "collection.title": "컬렉션",
     "collection.sub": "VESSCA의 최근 네일 작업과, 샵에서 사용하는 브랜드의 새 컬러입니다.",
     "col.1.tag": "지금 가장 사랑받는",
@@ -1906,64 +1927,65 @@
     "services.full": "查看完整價目表",
     "services.sub": "VESSCA 的五大服務與價格。",
     "svc.pricelabel": "價目表",
-    "svc.cs.title": "基礎護甲與放鬆",
     "svc.cs.r1": "修皮、修形、高級護邊（手）",
     "svc.cs.r2": "修皮、修形、高級護邊（足）",
-    "svc.cs.r3": "硬甲油",
-    "svc.cs.r4": "做甲弓",
-    "svc.cs.r5": "瑕疵修補",
-    "svc.cs.r6": "卸甲（甲油膠／貼片／延長）",
-    "svc.cs.sub7": "Signature rituals",
-    "svc.cs.r8": "Hand Ritual — 手部護理",
-    "svc.cs.r8d": "30 分鐘",
-    "svc.cs.r9": "Foot Ritual — 足部放鬆護理",
-    "svc.cs.r9d": "45 分鐘",
+    "svc.cs.r3": "卸甲：甲油膠、甲片、硬膠、水晶甲",
+    "svc.cs.r4": "指甲強化",
+    "svc.cs.r5": "甲面弧度塑形",
+    "svc.cs.r6": "指甲修補遮瑕",
+    "svc.cs.sub7": "招牌護理",
+    "svc.cs.r8": "Hand Ritual — 柔嫩手部護理",
+    "svc.cs.r8d": "30 分鐘 · 草本泡手、去角質、放鬆按摩、手膜、保濕、防曬",
+    "svc.cs.r9": "Foot Ritual — 放鬆足部護理",
+    "svc.cs.r9d": "45 分鐘 · 草本泡腳、滋養敷裹、腳跟去繭、去角質、放鬆按摩、足膜、保濕、防曬",
     "svc.cs.r10": "Full Ritual — 手足全套",
-    "svc.cs.r10d": "60 分鐘",
-    "svc.sg.title": "基礎甲油膠",
-    "svc.sg.r1": "純色",
-    "svc.sg.r2": "果凍感",
-    "svc.sg.r3": "貓眼、閃粉",
-    "svc.sg.r4": "雙色以上混色",
-    "svc.sg.r5": "單指補色",
-    "svc.sh.title": "韓國高級甲油膠",
+    "svc.cs.r10d": "60 分鐘 · 一次完整呵護雙手與雙腳",
+    "svc.sg.r1": "純色甲油膠",
+    "svc.sg.r2": "果凍色甲油膠",
+    "svc.sg.r3": "貓眼、亮片甲油膠",
+    "svc.sg.r4": "兩色以上混色",
+    "svc.sg.r5": "升級韓國底膠",
+    "svc.sg.r5d": "更能保護甲面，孕婦與兒童也可安心使用",
     "svc.sh.sub1": "Signature collection",
-    "svc.sh.r2": "SHOW ME 閃粉（封層）",
-    "svc.sh.r3": "SWEET CANDY 絲絨羽毛（封層）",
-    "svc.sh.r4": "SHOW ME 貝母",
-    "svc.sh.r5": "AURORA QUEEN 閃粉",
-    "svc.sh.r6": "KISS NY / CATS ME 貓眼",
-    "svc.sh.r7": "SWEET CANDY 果凍",
-    "svc.sh.note": "正品進口：Kiss New York Gel Pro、Aurora Queen、눈서림 Snow Velvet。",
-    "svc.um.title": "延長與加固",
-    "svc.um.r1": "貼片",
-    "svc.um.r2": "Gel X 貼片",
-    "svc.um.r3": "延長膠",
-    "svc.um.r4": "Dual form 模具",
-    "svc.um.r5": "補甲",
-    "svc.dg.title": "彩繪與飾品",
-    "svc.dg.sub1": "彩繪",
+    "svc.sh.r2": "SHOW ME 亮片封層",
+    "svc.sh.r3": "SWEET CANDY 絲絨羽毛封層",
+    "svc.sh.r4": "SHOW ME 珍珠貝殼光",
+    "svc.sh.r5": "AURORA QUEEN 亮片膠",
+    "svc.sh.r6": "KISS NY / CATS ME 貓眼膠",
+    "svc.sh.r7": "SWEET CANDY 果凍膠",
+    "svc.um.r1": "全貼甲片延長",
+    "svc.um.r2": "Gel-X 延長甲",
+    "svc.um.r3": "建構膠塑形",
+    "svc.um.r4": "雙面模延長",
+    "svc.um.r5": "補膠",
+    "svc.um.note": "依韓式技法塑形：膠層薄、緊貼甲緣，輕盈不厚重且持久美觀。",
+    "svc.dg.sub1": "美甲彩繪",
     "svc.dg.r2": "手繪",
-    "svc.dg.r2d": "視細節而定",
-    "svc.dg.r3": "3D 立體造型",
-    "svc.dg.r4": "3D 雕花造型",
-    "svc.dg.r5": "疊閃、撒閃",
-    "svc.dg.r6": "鏡面",
+    "svc.dg.r2d": "依細節計價",
+    "svc.dg.r3": "3D 立體凝膠造型",
+    "svc.dg.r4": "3D 水晶粉造型",
+    "svc.dg.r5": "亮粉、灑亮片",
+    "svc.dg.r6": "鏡面粉",
     "svc.dg.r7": "立體鏡面",
     "svc.dg.r8": "暈染、大理石、星空",
-    "svc.dg.r9": "法式",
-    "svc.dg.r10": "漸變",
-    "svc.dg.r11": "貝殼、乾花、玻璃紙",
-    "svc.dg.sub12": "飾品",
-    "svc.dg.r13": "鑲鑽",
-    "svc.dg.r14": "施華洛世奇高級水鑽",
-    "svc.dg.r15": "韓國高級水鑽",
-    "svc.dg.r16": "各式掛飾",
-    "svc.dg.r17": "模具掛飾",
-    "svc.dg.r18": "撒鑽",
+    "svc.dg.r9": "法式指尖",
+    "svc.dg.r10": "漸層",
+    "svc.dg.r11": "封層貝殼、乾燥花、玻璃紙",
+    "svc.dg.sub12": "飾品鑲嵌",
+    "svc.dg.r13": "水鑽",
+    "svc.dg.r14": "韓國高端水鑽",
+    "svc.dg.r15": "奧地利正品施華洛世奇",
+    "svc.dg.r16": "碎鑽",
+    "svc.dg.r17": "各式飾品",
+    "svc.dg.r18": "模具凝膠飾品",
     "svc.dg.r19": "珍珠",
-    "svc.dg.r20": "貼紙（絲綢、3D、韓式）",
-    "svc.dg.note": "彩繪按細節計價——技師會在開始前報出總價。",
+    "svc.dg.r20": "貼紙（絲綢、3D、韓國）",
+    "svc.dg.note": "彩繪按每指計價，不含底色。",
+    "svc.cs.title": "基礎護甲與放鬆",
+    "svc.sg.title": "基礎甲油膠",
+    "svc.sh.title": "韓國高級甲油膠",
+    "svc.um.title": "延長與加固",
+    "svc.dg.title": "彩繪與飾品",
     "collection.title": "作品系列",
     "collection.sub": "VESSCA 近期的幾套美甲作品，以及店內使用品牌的最新色系。",
     "col.1.tag": "目前最受歡迎",
@@ -2110,6 +2132,7 @@
     });
     document.querySelectorAll('#langSwitch button').forEach(btn=>{
       btn.classList.toggle('active', btn.dataset.lang === lang);
+      if(btn.dataset.lang === lang){ const t = document.getElementById('langToggleTxt'); if(t) t.textContent = btn.textContent; }
     });
     const pl = document.getElementById('priceFullLink');
     if(pl) pl.setAttribute('href', lang === 'vi' ? '/bang-gia/' : '/' + lang + '/bang-gia/');
@@ -2126,9 +2149,22 @@
     try{ localStorage.setItem('vessca-lang', lang); }catch(e){}
   }
 
+  const langSwitchEl = document.getElementById('langSwitch');
+  const langToggle = document.getElementById('langToggle');
+  function closeLang(){ langSwitchEl.classList.remove('open'); if(langToggle) langToggle.setAttribute('aria-expanded','false'); }
   document.querySelectorAll('#langSwitch button').forEach(btn=>{
-    btn.addEventListener('click', ()=> applyLanguage(btn.dataset.lang));
+    btn.addEventListener('click', ()=>{ applyLanguage(btn.dataset.lang); closeLang(); });
   });
+  if(langToggle){
+    langToggle.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      const mo = !langSwitchEl.classList.contains('open');
+      langSwitchEl.classList.toggle('open', mo);
+      langToggle.setAttribute('aria-expanded', mo ? 'true' : 'false');
+    });
+    document.addEventListener('click', (e)=>{ if(!langSwitchEl.contains(e.target)) closeLang(); });
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeLang(); });
+  }
 
   // ---- dropdown menu (hamburger) ----
   const navEl = document.getElementById('nav');

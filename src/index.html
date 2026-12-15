@@ -168,9 +168,10 @@
   }
   .hero-content .eyebrow{
     font-size:13px;letter-spacing:0.06em;color:#E0E0E0;margin-bottom:18px;opacity:0.9;
-    display:flex;align-items:center;gap:10px;
+    display:inline-flex;flex-direction:column;align-items:flex-start;
   }
-  .hero-content .eyebrow::before{content:"";display:inline-block;width:26px;height:2px;background:var(--gold-light);}
+  /* (15/12) tên tiệm và địa chỉ thành 2 dòng, kẻ một đường mảnh ở giữa */
+  .hero-content .eyebrow .eb-addr{display:block;align-self:stretch;margin-top:9px;padding-top:9px;border-top:1px solid rgba(255,255,255,.45);}
   .hero-content h1{
     font-size:clamp(40px,6vw,76px);font-weight:300;line-height:1.06;max-width:760px;
   }
@@ -811,7 +812,7 @@
   </script>
   <div class="hero-content">
     <div>
-      <span class="eyebrow" data-i18n="hero.eyebrow">vessca korean nail lounge — 251/30 Lê Quang Định, Bình Thạnh</span>
+      <span class="eyebrow" data-i18n="hero.eyebrow">vessca korean nail lounge<span class="eb-addr">251/30 Lê Quang Định, Bình Thạnh</span></span>
       <h1 data-i18n="hero.title">Chăm chút từng<br><em>đường nét</em>, chuẩn mực Hàn Quốc.</h1>
     </div>
     <div class="hero-sub">
@@ -1356,7 +1357,7 @@
     "nav.collection": "Bộ sưu tập",
     "nav.booking": "Đặt lịch",
     "nav.contact": "Ghé thăm",
-    "hero.eyebrow": "vessca korean nail lounge — 251/30 Lê Quang Định, Bình Thạnh",
+    "hero.eyebrow": "vessca korean nail lounge<span class=\"eb-addr\">251/30 Lê Quang Định, Bình Thạnh</span>",
     "hero.title": "Chăm chút từng<br><em>đường nét</em>, chuẩn mực Hàn Quốc.",
     "hero.sub": "Không gian riêng tư, kỹ thuật viên tay nghề cao, trải nghiệm như một khách mời — không phải một lượt khách.",
     "hero.cta": "Đặt lịch của bạn",
@@ -1556,7 +1557,7 @@
     "nav.collection": "Collection",
     "nav.booking": "Booking",
     "nav.contact": "Visit",
-    "hero.eyebrow": "vessca korean nail lounge — 251/30 Le Quang Dinh, Binh Thanh",
+    "hero.eyebrow": "vessca korean nail lounge<span class=\"eb-addr\">251/30 Le Quang Dinh, Binh Thanh</span>",
     "hero.title": "Every <em>line</em> considered,<br>Korean standards throughout.",
     "hero.sub": "A private space, skilled technicians, an experience built around you as a guest — not just another appointment.",
     "hero.cta": "Book your visit",
@@ -1756,7 +1757,7 @@
     "nav.collection": "컬렉션",
     "nav.booking": "예약",
     "nav.contact": "오시는 길",
-    "hero.eyebrow": "vessca korean nail lounge — 호치민 빈탄 251/30 Lê Quang Định",
+    "hero.eyebrow": "vessca korean nail lounge<span class=\"eb-addr\">호치민 빈탄 251/30 Lê Quang Định</span>",
     "hero.title": "모든 <em>라인</em>을 섬세하게,<br>한국식 기준 그대로.",
     "hero.sub": "프라이빗한 공간, 숙련된 디자이너, 한 분 한 분을 위한 시간 — 예약 목록의 한 명이 아니라 손님으로 모십니다.",
     "hero.cta": "예약하기",
@@ -1956,7 +1957,7 @@
     "nav.collection": "作品系列",
     "nav.booking": "預約",
     "nav.contact": "到店",
-    "hero.eyebrow": "vessca korean nail lounge — 胡志明市黎光定街251/30號",
+    "hero.eyebrow": "vessca korean nail lounge<span class=\"eb-addr\">胡志明市黎光定街251/30號</span>",
     "hero.title": "精雕細琢每一處<em>線條</em>，<br>韓式美甲標準。",
     "hero.sub": "私密空間，資深技師，把每一位客人當作貴賓對待——而不只是排隊中的一位。",
     "hero.cta": "立即預約",

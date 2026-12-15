@@ -411,6 +411,7 @@
   }
   .stats-grid .stat span{display:block;margin-top:10px;font-size:12.5px;letter-spacing:0.03em;color:var(--rosewood-deep);}
   .stats-grid .stat:not(:last-child){border-right:1px solid rgba(17,17,17,0.12);}
+  a.stat{color:inherit;text-decoration:none;display:block;}
 
   /* ---------- JOURNEY / PROCESS ---------- */
   /* ---------- CHUẨN MỰC VESSCA ---------- */
@@ -533,6 +534,7 @@
     .stats-grid .stat{padding:0 6px;}
     .stats-grid .stat b{font-size:clamp(22px,6.4vw,30px);}
     .stats-grid .stat span{font-size:11px;line-height:1.35;}
+    .stats-grid .stat b.st-sm{font-size:clamp(17px,5vw,30px);white-space:nowrap;}
     .journey-grid{grid-template-columns:1fr 1fr;gap:36px;}
     .sticky-cta{padding:12px 18px;display:flex;}
   }
@@ -812,7 +814,7 @@
   </script>
   <div class="hero-content">
     <div>
-      <span class="eyebrow" data-i18n="hero.eyebrow">vessca korean nail lounge<span class="eb-addr">251/30 Lê Quang Định, Bình Thạnh</span></span>
+      <span class="eyebrow" data-i18n="hero.eyebrow">VESSCA KOREAN NAIL LOUNGE<span class="eb-addr">251/30 Lê Quang Định, Bình Thạnh</span></span>
       <h1 data-i18n="hero.title">Chăm chút từng<br><em>đường nét</em>, chuẩn mực Hàn Quốc.</h1>
     </div>
     <div class="hero-sub">
@@ -827,8 +829,8 @@
   <div class="wrap">
     <div class="stats-grid" data-reveal>
       <div class="stat"><b>5,0 ★</b><span data-i18n="stats.1">Đánh giá trên Google</span></div>
-      <div class="stat"><b data-count="55" data-suffix="">0</b><span data-i18n="stats.2">Lượt khách đã đánh giá</span></div>
-      <div class="stat"><b>9–20:30</b><span data-i18n="stats.3">Mở cửa tất cả các ngày</span></div>
+      <a class="stat" href="#chuan-muc"><b class="st-sm" data-i18n="stats.2b">Hàn Quốc</b><span data-i18n="stats.2">Kỹ thuật và chứng chỉ nail Hàn</span></a>
+      <div class="stat"><b class="st-sm">9:00–20:30</b><span data-i18n="stats.3">Mỗi ngày</span></div>
     </div>
   </div>
 </section>
@@ -851,7 +853,7 @@
       <p data-i18n="about.p2">Mỗi lịch hẹn được sắp xếp riêng, không chồng ca, không vội. Đó là tiêu chuẩn chúng tôi giữ từ ngày đầu.</p>
       <div class="about-facts">
         <div><span class="f-num">1:1</span><span class="f-label" data-i18n="about.f1">một kỹ thuật viên / một khách</span></div>
-        <div><span class="f-num">5,0 ★</span><span class="f-label" data-i18n="about.f2">55 đánh giá trên Google</span></div>
+        <div><span class="f-num">5,0 ★</span><span class="f-label" data-i18n="about.f2">điểm đánh giá trên Google</span></div>
         <div><span class="f-num">3</span><span class="f-label" data-i18n="about.f3">ngôn ngữ phục vụ</span></div>
       </div>
     </div>
@@ -1357,19 +1359,20 @@
     "nav.collection": "Bộ sưu tập",
     "nav.booking": "Đặt lịch",
     "nav.contact": "Ghé thăm",
-    "hero.eyebrow": "vessca korean nail lounge<span class=\"eb-addr\">251/30 Lê Quang Định, Bình Thạnh</span>",
+    "hero.eyebrow": "VESSCA KOREAN NAIL LOUNGE<span class=\"eb-addr\">251/30 Lê Quang Định, Bình Thạnh</span>",
     "hero.title": "Chăm chút từng<br><em>đường nét</em>, chuẩn mực Hàn Quốc.",
     "hero.sub": "Không gian riêng tư, kỹ thuật viên tay nghề cao, trải nghiệm như một khách mời — không phải một lượt khách.",
     "hero.cta": "Đặt lịch của bạn",
     "stats.1": "Đánh giá trên Google",
-    "stats.2": "Lượt khách đã đánh giá",
-    "stats.3": "Mở cửa tất cả các ngày",
+    "stats.2b": "Hàn Quốc",
+    "stats.2": "Kỹ thuật và chứng chỉ nail Hàn",
+    "stats.3": "Mỗi ngày",
     "about.num": "VESSCA — khoảng lặng cho riêng bạn",
     "about.title": "Một tiệm nail ở Bình Thạnh, nhưng được vận hành như một lounge riêng tư.",
     "about.p1": "VESSCA Korean Nail Lounge ra đời từ một điều đơn giản: cảm giác được chăm sóc kỹ lưỡng không nên là đặc quyền. Chúng tôi mang kỹ thuật nail Hàn Quốc — glass gel, ombre mịn, nail art tối giản — vào một không gian được thiết kế để bạn chậm lại.",
     "about.p2": "Mỗi lịch hẹn được sắp xếp riêng, không chồng ca, không vội. Đó là tiêu chuẩn chúng tôi giữ từ ngày đầu.",
     "about.f1": "một kỹ thuật viên / một khách",
-    "about.f2": "55 đánh giá trên Google",
+    "about.f2": "điểm đánh giá trên Google",
     "about.f3": "ngôn ngữ phục vụ",
     "journey.title": "Trải nghiệm tại VESSCA",
     "journey.sub": "Một buổi chăm sóc nail tại VESSCA được thiết kế theo 4 bước, không vội vã.",
@@ -1557,13 +1560,14 @@
     "nav.collection": "Collection",
     "nav.booking": "Booking",
     "nav.contact": "Visit",
-    "hero.eyebrow": "vessca korean nail lounge<span class=\"eb-addr\">251/30 Le Quang Dinh, Binh Thanh</span>",
+    "hero.eyebrow": "VESSCA KOREAN NAIL LOUNGE<span class=\"eb-addr\">251/30 Le Quang Dinh, Binh Thanh</span>",
     "hero.title": "Every <em>line</em> considered,<br>Korean standards throughout.",
     "hero.sub": "A private space, skilled technicians, an experience built around you as a guest — not just another appointment.",
     "hero.cta": "Book your visit",
     "stats.1": "Google rating",
-    "stats.2": "Guest reviews",
-    "stats.3": "Open every day",
+    "stats.2b": "Korea",
+    "stats.2": "Korean nail technique & certification",
+    "stats.3": "Every day",
     "about.num": "VESSCA — a quiet moment for you",
     "about.title": "A nail studio, run like a private lounge.",
     "about.p1": "VESSCA Korean Nail Lounge began with one simple belief: being cared for properly shouldn't be a privilege. We bring Korean nail techniques — glass gel, soft ombré, minimalist nail art — into a space designed to help you slow down.",
@@ -1757,13 +1761,14 @@
     "nav.collection": "컬렉션",
     "nav.booking": "예약",
     "nav.contact": "오시는 길",
-    "hero.eyebrow": "vessca korean nail lounge<span class=\"eb-addr\">호치민 빈탄 251/30 Lê Quang Định</span>",
+    "hero.eyebrow": "VESSCA KOREAN NAIL LOUNGE<span class=\"eb-addr\">호치민 빈탄 251/30 Lê Quang Định</span>",
     "hero.title": "모든 <em>라인</em>을 섬세하게,<br>한국식 기준 그대로.",
     "hero.sub": "프라이빗한 공간, 숙련된 디자이너, 한 분 한 분을 위한 시간 — 예약 목록의 한 명이 아니라 손님으로 모십니다.",
     "hero.cta": "예약하기",
     "stats.1": "구글 평점",
-    "stats.2": "구글 리뷰",
-    "stats.3": "연중무휴 운영",
+    "stats.2b": "한국",
+    "stats.2": "한국 네일 기술·자격증",
+    "stats.3": "매일",
     "about.num": "VESSCA — 나를 위한 조용한 시간",
     "about.title": "네일샵이지만, 프라이빗 라운지처럼 운영합니다.",
     "about.p1": "VESSCA Korean Nail Lounge는 하나의 생각에서 시작했습니다. 제대로 케어받는 일이 특권이어서는 안 된다는 것. 글라스 젤, 부드러운 그라데이션, 미니멀 아트 같은 한국식 네일 기술을 천천히 쉬어 갈 수 있는 공간에 담았습니다.",
@@ -1957,13 +1962,14 @@
     "nav.collection": "作品系列",
     "nav.booking": "預約",
     "nav.contact": "到店",
-    "hero.eyebrow": "vessca korean nail lounge<span class=\"eb-addr\">胡志明市黎光定街251/30號</span>",
+    "hero.eyebrow": "VESSCA KOREAN NAIL LOUNGE<span class=\"eb-addr\">胡志明市黎光定街251/30號</span>",
     "hero.title": "精雕細琢每一處<em>線條</em>，<br>韓式美甲標準。",
     "hero.sub": "私密空間，資深技師，把每一位客人當作貴賓對待——而不只是排隊中的一位。",
     "hero.cta": "立即預約",
     "stats.1": "Google 評分",
-    "stats.2": "Google 評價數",
-    "stats.3": "每天營業",
+    "stats.2b": "韓國",
+    "stats.2": "韓式美甲技術與證書",
+    "stats.3": "每天",
     "about.num": "VESSCA — 屬於你的靜謐時刻",
     "about.title": "一間美甲店，卻以私人休閒空間的方式運營。",
     "about.p1": "VESSCA Korean Nail Lounge 的初衷很簡單：被用心對待不應該是一種特權。我們將韓式美甲技術——玻璃甲、柔和漸變、極簡美甲藝術——帶入一個專為讓你放慢腳步而設計的空間。",

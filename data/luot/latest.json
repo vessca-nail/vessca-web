@@ -1,32 +1,32 @@
 {
- "dungLuc": "2026-12-14T00:31:12.359Z",
+ "dungLuc": "2026-12-15T00:31:13.900Z",
  "cuaSo": {
   "soNgay": 28,
-  "tu": "2026-11-17",
-  "den": "2026-12-14"
+  "tu": "2026-11-18",
+  "den": "2026-12-15"
  },
  "tong": {
-  "xem": 163,
-  "khach": 98,
-  "bam": 27
+  "xem": 188,
+  "khach": 104,
+  "bam": 32
  },
  "saiGon": {
-  "xem": 92,
-  "khach": 58,
-  "bam": 26
+  "xem": 117,
+  "khach": 64,
+  "bam": 31
  },
  "don": {
-  "trongKy": 12,
-  "tatCa": 16,
+  "trongKy": 13,
+  "tatCa": 17,
   "coDauVet": 2,
   "saiGon": 2,
-  "khongDauVet": 10
+  "khongDauVet": 11
  },
  "nguon": [
   {
    "k": "Vào thẳng",
-   "n": 84,
-   "kh": 57
+   "n": 87,
+   "kh": 59
   },
   {
    "k": "Instagram",
@@ -34,14 +34,14 @@
    "kh": 14
   },
   {
+   "k": "Facebook",
+   "n": 14,
+   "kh": 12
+  },
+  {
    "k": "Thẻ: ig",
    "n": 13,
    "kh": 9
-  },
-  {
-   "k": "Facebook",
-   "n": 12,
-   "kh": 10
   },
   {
    "k": "Google Tìm kiếm",
@@ -67,32 +67,42 @@
  "trang": [
   {
    "k": "/",
-   "n": 78,
+   "n": 83,
    "kh": 66
   },
   {
    "k": "/bang-gia/",
-   "n": 33,
-   "kh": 26
+   "n": 41,
+   "kh": 30
   },
   {
    "k": "/zh/blog/nail-mau-dam-cuoi-nam/",
-   "n": 9,
-   "kh": 9
+   "n": 11,
+   "kh": 11
   },
   {
    "k": "/goi-dau/",
-   "n": 6,
-   "kh": 6
+   "n": 9,
+   "kh": 7
   },
   {
    "k": "/en/bang-gia/",
-   "n": 4,
-   "kh": 4
+   "n": 7,
+   "kh": 5
+  },
+  {
+   "k": "/ko/bang-gia/",
+   "n": 2,
+   "kh": 2
   },
   {
    "k": "/en/",
    "n": 2,
+   "kh": 1
+  },
+  {
+   "k": "/zh/goi-dau/",
+   "n": 1,
    "kh": 1
   },
   {
@@ -127,6 +137,11 @@
   },
   {
    "k": "/zh/",
+   "n": 1,
+   "kh": 1
+  },
+  {
+   "k": "/ko/goi-dau/",
    "n": 1,
    "kh": 1
   },
@@ -166,7 +181,7 @@
    "kh": 1
   },
   {
-   "k": "/ko/bang-gia/",
+   "k": "/en/goi-dau/",
    "n": 1,
    "kh": 1
   },
@@ -174,38 +189,23 @@
    "k": "/en/blog/nail-loang-galaxy/",
    "n": 1,
    "kh": 1
-  },
-  {
-   "k": "/en/blog/nail-ket-hop-trang-suc/",
-   "n": 1,
-   "kh": 1
-  },
-  {
-   "k": "/en/blog/nail-hoa-nhi-ve-tay/",
-   "n": 1,
-   "kh": 1
-  },
-  {
-   "k": "/en/blog/nail-cho-me-nguoi-lon-tuoi/",
-   "n": 1,
-   "kh": 1
   }
  ],
  "nut": [
   {
    "k": "Menu: Bảng giá",
-   "n": 10,
-   "kh": 9
+   "n": 11,
+   "kh": 10
   },
   {
    "k": "Mở trang bảng giá",
-   "n": 6,
-   "kh": 5
+   "n": 8,
+   "kh": 7
   },
   {
    "k": "Bảng giá: Đặt lịch",
-   "n": 3,
-   "kh": 3
+   "n": 5,
+   "kh": 5
   },
   {
    "k": "Nút đặt lịch",
@@ -241,18 +241,18 @@
  "nutSaiGon": [
   {
    "k": "Menu: Bảng giá",
-   "n": 9,
-   "kh": 8
+   "n": 10,
+   "kh": 9
   },
   {
    "k": "Mở trang bảng giá",
-   "n": 6,
-   "kh": 5
+   "n": 8,
+   "kh": 7
   },
   {
    "k": "Bảng giá: Đặt lịch",
-   "n": 3,
-   "kh": 3
+   "n": 5,
+   "kh": 5
   },
   {
    "k": "Nút đặt lịch",
@@ -288,8 +288,8 @@
  "thanhPho": [
   {
    "k": "Ho Chi Minh City",
-   "n": 92,
-   "kh": 58
+   "n": 117,
+   "kh": 64
   },
   {
    "k": "Miami",
@@ -298,23 +298,23 @@
   },
   {
    "k": "Beijing",
-   "n": 7,
-   "kh": 7
-  },
-  {
-   "k": "Dallas",
-   "n": 6,
-   "kh": 6
-  },
-  {
-   "k": "Củ Chi",
-   "n": 5,
-   "kh": 1
+   "n": 9,
+   "kh": 9
   },
   {
    "k": "Hanoi",
+   "n": 7,
+   "kh": 4
+  },
+  {
+   "k": "Dallas",
+   "n": 4,
+   "kh": 4
+  },
+  {
+   "k": "Củ Chi",
    "n": 3,
-   "kh": 2
+   "kh": 1
   },
   {
    "k": "Biên Hòa",
@@ -330,11 +330,6 @@
    "k": "Gò Vấp",
    "n": 2,
    "kh": 1
-  },
-  {
-   "k": "Council Bluffs",
-   "n": 2,
-   "kh": 2
   },
   {
    "k": "Đại Lộc",
@@ -360,23 +355,28 @@
    "k": "SeaTac",
    "n": 1,
    "kh": 1
+  },
+  {
+   "k": "Puli",
+   "n": 1,
+   "kh": 1
   }
  ],
  "quocGia": [
   {
    "k": "VN",
-   "n": 110,
-   "kh": 68
+   "n": 137,
+   "kh": 76
   },
   {
    "k": "US",
-   "n": 35,
-   "kh": 13
+   "n": 31,
+   "kh": 9
   },
   {
    "k": "CN",
-   "n": 11,
-   "kh": 11
+   "n": 13,
+   "kh": 13
   },
   {
    "k": "TW",
@@ -417,13 +417,13 @@
  "thietBi": [
   {
    "k": "Điện thoại",
-   "n": 94,
-   "kh": 64
+   "n": 121,
+   "kh": 72
   },
   {
    "k": "Máy tính",
-   "n": 56,
-   "kh": 30
+   "n": 54,
+   "kh": 28
   },
   {
    "k": "Máy tính bảng",
@@ -719,6 +719,12 @@
    "xem": 34,
    "khach": 7,
    "bam": 2
+  },
+  {
+   "ngay": "2026-12-14",
+   "xem": 31,
+   "khach": 11,
+   "bam": 5
   }
  ]
 }

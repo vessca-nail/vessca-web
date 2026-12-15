@@ -412,6 +412,18 @@
   .stats-grid .stat:not(:last-child){border-right:1px solid rgba(17,17,17,0.12);}
 
   /* ---------- JOURNEY / PROCESS ---------- */
+  /* ---------- CHUẨN MỰC VESSCA ---------- */
+  .chuanmuc{background:var(--panel);}
+  .cm-eyebrow{display:block;font-family:var(--sans);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:12px;}
+  .cm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin:56px 0 36px;}
+  .cm-img{aspect-ratio:4/5;overflow:hidden;margin:0 0 22px;background:#fff;}
+  .cm-img img{width:100%;height:100%;object-fit:cover;display:block;}
+  .cm-cert{background:#F6F1EC;}
+  .cm-cert img{object-fit:contain;padding:16px;}
+  .cm-num{font-size:12px;letter-spacing:.14em;color:var(--ink-soft);}
+  .cm-item h3{font-size:22px;margin:6px 0 10px;}
+  .cm-item p{font-size:14.5px;line-height:1.7;color:var(--ink-soft);}
+  @media(max-width:860px){.cm-grid{grid-template-columns:1fr;gap:44px;margin-top:36px;}.cm-img{aspect-ratio:4/3;}.cm-cert{aspect-ratio:3/4;max-width:340px;}}
   .journey-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:60px;}
   .journey-step{position:relative;padding-top:30px;border-top:1px solid var(--line);}
   .journey-step .js-num{
@@ -842,6 +854,22 @@
         <div><span class="f-num">3</span><span class="f-label" data-i18n="about.f3">ngôn ngữ phục vụ</span></div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ---------- CHUẨN MỰC VESSCA (15/12/2026, theo menu in của tiệm) ---------- -->
+<section class="chuanmuc" id="chuan-muc">
+  <div class="wrap">
+    <div class="head-row" data-reveal>
+      <h2><span class="cm-eyebrow" data-i18n="std.eyebrow">Ba điều tạo nên sự khác biệt</span><span data-i18n="std.title">Chuẩn mực Vessca</span></h2>
+      <p data-i18n="std.sub">Kỹ thuật học trực tiếp tại Hàn Quốc, sơn cao cấp chính hãng và nguyên liệu chọn lọc. Đây là những gì bạn nhận được ở mỗi buổi làm nail tại Vessca.</p>
+    </div>
+    <div class="cm-grid">
+      <article class="cm-item" data-reveal><figure class="cm-img cm-cert"><img src="images/bang-gia/chung-chi-han.jpg" alt="Chứng chỉ nail Prism Master cấp tại Hàn Quốc cho VESSCA" loading="lazy" width="990" height="1400"></figure><span class="cm-num">01</span><h3 data-i18n="std.1.h">Đào tạo & chứng chỉ tại Hàn Quốc</h3><p data-i18n="std.1.p">Chủ tiệm được đào tạo trực tiếp và cấp chứng chỉ nghề nail tại Hàn Quốc (chứng chỉ Prism Master của Prism Nail Class), không qua trung gian. Mỗi bộ móng đi đúng quy trình dry care, chỉnh form, design và các kỹ thuật chuẩn của salon Hàn.</p></article>
+      <article class="cm-item" data-reveal><figure class="cm-img"><img src="images/bang-gia/son-cao-cap.jpg" alt="Sơn gel Hàn Quốc chính hãng tại VESSCA" loading="lazy" width="1148" height="1260"></figure><span class="cm-num">02</span><h3 data-i18n="std.2.h">Sơn cao cấp, chính hãng</h3><p data-i18n="std.2.p">Mọi dòng sơn tại Vessca đều là hàng cao cấp, nhập chính hãng. Khách nhận xét sơn lên chuẩn màu, thạch trong suốt, nhũ và mắt mèo sáng lấp lánh. Bên cạnh đó còn có các dòng sơn Hàn Quốc cao cấp hơn nữa như Show Me, Sweet Candy, Aurora Queen, Kiss New York.</p></article>
+      <article class="cm-item" data-reveal><figure class="cm-img"><img src="images/bang-gia/da-cao-cap.jpg" alt="Đá Swarovski và đá Hàn Quốc cao cấp đính móng" loading="lazy" width="736" height="1313"></figure><span class="cm-num">03</span><h3 data-i18n="std.3.h">Nguyên liệu cao cấp, chất lượng</h3><p data-i18n="std.3.p">Toàn bộ nguyên liệu tại Vessca đều ở mức cao cấp. Bạn còn có thể chọn thêm đá, charm nhập trực tiếp từ Hàn Quốc và đá Swarovski chính hãng từ Áo.</p></article>
+    </div>
+    <a class="price-full" href="/bang-gia/" data-tk="Chuẩn mực: mở bảng giá" data-cm-link><span data-i18n="std.more">Xem bảng giá và điểm khác biệt từng dịch vụ</span> <span aria-hidden="true">→</span></a>
   </div>
 </section>
 
@@ -1356,6 +1384,16 @@
     "services.subTouch": "Năm nhóm dịch vụ chính tại VESSCA, kèm bảng giá.",
     "services.full": "Xem toàn bộ bảng giá",
     "services.sub": "Năm nhóm dịch vụ chính tại VESSCA, kèm bảng giá.",
+    "std.eyebrow": "Ba điều tạo nên sự khác biệt",
+    "std.title": "Chuẩn mực Vessca",
+    "std.sub": "Kỹ thuật học trực tiếp tại Hàn Quốc, sơn cao cấp chính hãng và nguyên liệu chọn lọc. Đây là những gì bạn nhận được ở mỗi buổi làm nail tại Vessca.",
+    "std.1.h": "Đào tạo & chứng chỉ tại Hàn Quốc",
+    "std.1.p": "Chủ tiệm được đào tạo trực tiếp và cấp chứng chỉ nghề nail tại Hàn Quốc (chứng chỉ Prism Master của Prism Nail Class), không qua trung gian. Mỗi bộ móng đi đúng quy trình dry care, chỉnh form, design và các kỹ thuật chuẩn của salon Hàn.",
+    "std.2.h": "Sơn cao cấp, chính hãng",
+    "std.2.p": "Mọi dòng sơn tại Vessca đều là hàng cao cấp, nhập chính hãng. Khách nhận xét sơn lên chuẩn màu, thạch trong suốt, nhũ và mắt mèo sáng lấp lánh. Bên cạnh đó còn có các dòng sơn Hàn Quốc cao cấp hơn nữa như Show Me, Sweet Candy, Aurora Queen, Kiss New York.",
+    "std.3.h": "Nguyên liệu cao cấp, chất lượng",
+    "std.3.p": "Toàn bộ nguyên liệu tại Vessca đều ở mức cao cấp. Bạn còn có thể chọn thêm đá, charm nhập trực tiếp từ Hàn Quốc và đá Swarovski chính hãng từ Áo.",
+    "std.more": "Xem bảng giá và điểm khác biệt từng dịch vụ",
     "svc.pricelabel": "Bảng giá",
     "svc.cs.r1": "Cắt da, chỉnh form móng, dưỡng viền móng cao cấp (tay)",
     "svc.cs.r2": "Cắt da, chỉnh form móng, dưỡng viền móng cao cấp (chân)",
@@ -1546,6 +1584,16 @@
     "services.subTouch": "The five main services at VESSCA, with prices.",
     "services.full": "See the full price list",
     "services.sub": "The five main services at VESSCA, with prices.",
+    "std.eyebrow": "Three things that set us apart",
+    "std.title": "The Vessca standard",
+    "std.sub": "Technique learned directly in Korea, genuine premium gel polish and carefully chosen materials. This is what you get at every Vessca appointment.",
+    "std.1.h": "Trained and certified in Korea",
+    "std.1.p": "The owner trained and was certified directly in Korea (Prism Master certificate, Prism Nail Class), not through a middleman. Every set follows the Korean salon process: dry care, shaping, design and technique.",
+    "std.2.h": "Authentic premium gel polish",
+    "std.2.p": "Every polish at Vessca is premium and genuine. Guests say the colours come out true, jelly shades stay clear, and glitter and cat-eye shine bright. There are also higher-end Korean lines such as Show Me, Sweet Candy, Aurora Queen and Kiss New York.",
+    "std.3.h": "Premium materials, yours to choose",
+    "std.3.p": "All materials at Vessca are premium. You can also add crystals and charms imported directly from Korea, or genuine Swarovski crystals from Austria.",
+    "std.more": "See prices and what makes each service different",
     "svc.pricelabel": "Price list",
     "svc.cs.r1": "Cuticle care, nail shaping & premium cuticle conditioning (hands)",
     "svc.cs.r2": "Cuticle care, nail shaping & premium cuticle conditioning (feet)",
@@ -1736,6 +1784,16 @@
     "services.subTouch": "VESSCA의 다섯 가지 주요 서비스와 가격.",
     "services.full": "전체 가격표 보기",
     "services.sub": "VESSCA의 다섯 가지 주요 서비스와 가격.",
+    "std.eyebrow": "Vessca를 특별하게 만드는 세 가지",
+    "std.title": "Vessca 스탠다드",
+    "std.sub": "한국에서 직접 배운 기술, 정품 프리미엄 젤, 엄선한 재료. Vessca의 모든 시술에 담긴 기준입니다.",
+    "std.1.h": "한국에서 교육·자격 취득",
+    "std.1.p": "원장이 한국에서 직접 교육을 받고 자격증(Prism Nail Class의 Prism Master)을 취득했습니다. 모든 시술은 드라이 케어, 쉐입, 디자인까지 한국 살롱 기준 그대로 진행합니다.",
+    "std.2.h": "정품 프리미엄 젤",
+    "std.2.p": "Vessca의 모든 젤은 정품 프리미엄 제품입니다. 발색이 정확하고 시럽 컬러는 투명하며 글리터와 자석젤이 반짝인다는 후기가 많습니다. Show Me, Sweet Candy, Aurora Queen, Kiss New York 등 더 고급스러운 한국 젤 라인도 준비되어 있습니다.",
+    "std.3.h": "프리미엄 재료",
+    "std.3.p": "Vessca의 모든 재료는 프리미엄 등급입니다. 한국에서 직수입한 스톤·파츠와 오스트리아 정품 스와로브스키도 선택하실 수 있습니다.",
+    "std.more": "가격표와 시술별 차별점 보기",
     "svc.pricelabel": "가격표",
     "svc.cs.r1": "큐티클 케어, 쉐입, 프리미엄 큐티클 정리 (손)",
     "svc.cs.r2": "큐티클 케어, 쉐입, 프리미엄 큐티클 정리 (발)",
@@ -1926,6 +1984,16 @@
     "services.subTouch": "VESSCA 的五大服務與價格。",
     "services.full": "查看完整價目表",
     "services.sub": "VESSCA 的五大服務與價格。",
+    "std.eyebrow": "讓 Vessca 與眾不同的三件事",
+    "std.title": "Vessca 標準",
+    "std.sub": "在韓國直接習得的技術、正品高端甲油膠與嚴選材料，是每一次 Vessca 美甲的基本標準。",
+    "std.1.h": "韓國培訓與認證",
+    "std.1.p": "店主親赴韓國接受培訓並取得證書（Prism Nail Class 的 Prism Master 證書），不經中間機構。每一組指甲都依照韓式沙龍流程：乾式護理、修形、設計與標準技法。",
+    "std.2.h": "正品高端甲油膠",
+    "std.2.p": "Vessca 所有甲油膠皆為正品高端產品。客人評價顯色準確、果凍色清透、亮片與貓眼閃耀。另有 Show Me、Sweet Candy、Aurora Queen、Kiss New York 等更高階的韓國品牌可供選擇。",
+    "std.3.h": "高端優質材料",
+    "std.3.p": "Vessca 所有材料皆為高端等級。您還可加選韓國直接進口的水鑽、飾品，以及奧地利正品施華洛世奇水晶。",
+    "std.more": "查看價目表與各項服務的特色",
     "svc.pricelabel": "價目表",
     "svc.cs.r1": "修皮、修形、高級護邊（手）",
     "svc.cs.r2": "修皮、修形、高級護邊（足）",
@@ -2136,6 +2204,9 @@
     });
     const pl = document.getElementById('priceFullLink');
     if(pl) pl.setAttribute('href', lang === 'vi' ? '/bang-gia/' : '/' + lang + '/bang-gia/');
+    document.querySelectorAll('a[data-cm-link]').forEach(a=>{
+      a.setAttribute('href', lang === 'vi' ? '/bang-gia/' : '/' + lang + '/bang-gia/');
+    });
     document.querySelectorAll('a[data-i18n="nav.prices"]').forEach(a=>{
       a.setAttribute('href', lang === 'vi' ? '/bang-gia/' : '/' + lang + '/bang-gia/');
     });

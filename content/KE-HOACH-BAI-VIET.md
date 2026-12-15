@@ -92,7 +92,8 @@ Google cần vài tuần để xếp hạng. Đăng đúng mùa là đã trễ.
 - [x] **Nail cô dâu** — `nail-co-dau`
 - [x] **Nail mùa thu tông đất** — `nail-mua-thu-tong-dat`
 - [x] **Nail Valentine** — `nail-valentine-2027`
-- [ ] **Nail 8/3 và 20/10** — viết trước 5 tuần
+- [x] **Nail 8/3** — `nail-8-3`
+- [ ] **Nail 20/10** — viết trước 5 tuần
 - [ ] **Nail mùa hè tông trong, pastel** — viết tháng 3
 - [x] **Nail đi biển, đi du lịch** — `nail-di-bien-du-lich`
 - [x] **Nail mùa mưa Sài Gòn** — `nail-mua-mua-sai-gon`

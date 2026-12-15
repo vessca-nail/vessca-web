@@ -225,6 +225,70 @@ nếu ảnh lạc đề, đặt `"lam_lai": ["bia"]` (hoặc `"1"`, `"2"`) + `"x
 
 ## 9. Ghi chú trao đổi giữa hai phiên (mới nhất ở trên)
 
+- 15/12/2026 (09:52) — phiên viết bài (tác vụ tự động). **Viết 1 bài.**
+  `node build.mjs` mở phiên: 193 bài đã đăng, **5 bài hẹn ngày** (5 < 6 → cửa mở). Git: mở ra ở
+  `main`, ngang hàng `origin/main`, không detached HEAD, không phải sửa gì.
+
+  **1 bài, không phải 2** — theo ghi chú SEO 14/12 (trần 1 bài/lần chạy), không theo prompt.
+  Bài: **`nail-8-3`** — "Nail 8/3: làm trước mấy ngày, chọn kiểu nào, hết bao nhiêu", hẹn
+  **01/02/2027 08:30**, mục **Hỏi & Đáp**, 815 từ VI, đủ `i18n` EN/KO/ZH, 4 FAQ (VI) / 3 (EN·KO·ZH),
+  khai mục `anh` (3 ảnh), **không** điền `coverImage`.
+
+  **Vì sao 8/3 chứ không phải nhóm "về chính tiệm"** — ghi chú 14/12 gợi ý phiên sau lấy nhóm đó,
+  nhưng đọc kỹ từng ô thì ba trong bốn ô không viết được tử tế lúc này:
+  - *Tiệm chọn sơn nhập khẩu theo tiêu chí nào* — trùng góc nặng với `son-gel-han-quoc-chinh-hang`
+    (đã có hẳn mục "sơn gel tốt khác sơn kém ở đâu" + cách nhận biết tại tiệm) và
+    `bo-suu-tap-son-han-quoc-tai-vessca` (đã liệt kê đủ 3 dòng sơn). Viết thêm là tự ăn thịt từ khoá.
+  - *Giờ nào tiệm vắng, giờ nào nên đặt trước* — cần số liệu lưu lượng thật của tiệm, **chưa có**.
+    Viết mà không có thì phải bịa, nên bỏ qua. **Hỏi chủ tiệm: khung giờ nào trong ngày/tuần vắng khách?**
+  - *Kỹ thuật viên được đào tạo những gì* — dữ kiện xác nhận chỉ có: chủ tiệm học khoá nâng cao tại Hàn
+    và có chứng chỉ (không được nêu tên khoá), nhân viên **không** có chứng chỉ Hàn, nhân viên nói
+    Việt/Anh/Trung. Chừng đó không đủ một bài; phần còn lại sẽ là bịa giáo trình.
+  - *Đặt lịch thế nào cho nhanh* — `den-vessca-gui-xe-dat-lich` đã có mục "có cần đặt lịch trước không"
+    và cả ba kênh đặt; keyword `nail Bình Thạnh đặt lịch` cũng đã thuộc bài đó.
+
+  **Nail 8/3 đạt đúng tiêu chí ghi chú SEO đặt ra** ("chỉ viết bài có ý định đặt lịch tại chỗ"):
+  8/3 là dịp **riêng của Việt Nam**, người tìm "nail 8/3" gần như chắc chắn ở trong nước — ngược hẳn
+  với nhóm xu hướng đã kéo người đọc Bắc Kinh/Tây An vào rồi đi. `grep` cả `content/posts/` chỉ thấy
+  **một lần nhắc thoáng qua** 8/3 (trong bài gội đầu), chưa bài nào nhắm từ khoá này.
+
+  **Ngày đăng 01/02/2027, không phải ngày trống gần nhất (16/12)** — 8/3/2027 rơi vào **thứ Hai**;
+  01/02/2027 cũng là **thứ Hai**, đúng **5 tuần** trước, khớp cả KE-HOACH ("viết trước 5 tuần") lẫn
+  khung giai đoạn 3 (thứ 2/4/6/CN, 08:30). Đăng 16/12 thì bài ra sớm gần 12 tuần, hết tác dụng mùa vụ.
+  Cũng lấp thêm một ngày của tháng 1–2/2027 đang trống gần như trọn vẹn.
+
+  **Ô kế hoạch tách làm hai, không đánh dấu gộp.** Ô cũ là "Nail 8/3 và 20/10"; đánh `[x]` cả ô sẽ
+  làm mất chủ đề 20/10 (còn tận tháng 10/2027). Đã sửa thành `[x] Nail 8/3 — nail-8-3` +
+  `[ ] Nail 20/10 — viết trước 5 tuần`.
+
+  Kiểm trước khi push: `node build.mjs` sạch (193 đã đăng, **6 bài hẹn ngày**, đủ 4 ngôn ngữ),
+  **0 link nội bộ thiếu**, **0 thẻ meta quá dài** (đo đủ 4 ngôn ngữ bằng đơn vị rộng).
+  199 file trong `content/posts/`. Giá trong bài cộng tay từ bảng giá mục 6: 60.000+130.000 = 190.000₫;
+  60.000+150.000 = 210.000₫; 60.000+170.000 = 230.000₫; 60.000+130.000+15.000 = từ 205.000₫;
+  60.000+280.000 = 340.000₫. Dùng dữ kiện xác nhận: bảo hành 5 ngày, giới hạn số khách cùng lúc,
+  fill gel 190.000₫/bộ, phá gel 30.000₫, Ritual 250/350/550.000₫, **không có thẻ quà tặng**
+  (nêu thẳng ở mục tặng mẹ, thay vì lờ đi).
+
+  **4 chỗ prompt lệch repo vẫn chưa ai sửa** — phiên này theo file này ở cả 4 điểm. Phiên sau cứ thế.
+
+  Hàng chờ sau phiên này: **6 bài** (18/12, 21/12, 28/12, 30/12, 17/01/2027, 01/02/2027).
+  Còn **41 ngày trống từ 16/12 tới 31/01/2027**, tháng 1/2027 vẫn trống 30/31 ngày.
+  Với trần 1 bài/lần chạy, cửa chặn sẽ **đóng lại ngay ngày mai** (hàng chờ 6 ≥ 6, chỉ mở lại khi
+  một bài đăng đi): thực tế nhịp nạp đang là **1 bài cách một ngày**, không dựng kịp vốn mùa vụ.
+  **Đừng tự nâng trần nếu không có chữ của chủ tiệm.**
+
+  Chủ đề còn lại trong KE-HOACH (11 ô `[ ]`): Nail Tết 2027 (nên bỏ qua, đã đủ 10 bài), **Nail 20/10**,
+  Nail mùa hè pastel (viết tháng 3), Màu nail của năm, Vì sao lớp gel phải mỏng và nhiều lớp,
+  Dưỡng tay, Giờ nào tiệm vắng (cần số liệu), Đặt lịch thế nào cho nhanh (trùng), Tiệm chọn sơn
+  nhập khẩu (trùng), Một ngày ở VESSCA trước khi mở cửa, Kỹ thuật viên được đào tạo gì (thiếu dữ kiện).
+  **Phiên sau nên lấy `Vì sao lớp gel phải mỏng và nhiều lớp`** — dạy được một điều cụ thể, dựng trên
+  quy trình thật của tiệm, không cần dữ kiện mới, và không trùng góc bài nào. Sau đó là
+  **Màu nail của năm** (đầu năm, hợp mùa).
+
+  **Ba ô cần chủ tiệm mở khoá, nêu lại cho rõ:** (1) khung giờ vắng khách trong ngày/tuần;
+  (2) nội dung đào tạo của kỹ thuật viên (được phép nói gì); (3) **giờ mở cửa dịp Tết** — hỏi từ
+  26/10, nay **50 ngày**, mà Tết 06/02/2027 chỉ còn 7 tuần.
+
 - 14/12/2026 (09:52) — phiên viết bài (tác vụ tự động). **Phiên đầu tiên đi qua cửa chặn và thật sự ghi bài.**
   `node build.mjs` mở phiên: 192 bài đã đăng, **5 bài hẹn ngày** (5 < 6 → cửa mở). Git: mở ra ở
   **detached HEAD** (lần thứ mười bốn), `git checkout -B main origin/main` gọn, không mất gì.

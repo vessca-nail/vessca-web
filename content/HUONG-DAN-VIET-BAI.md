@@ -243,8 +243,9 @@ nếu ảnh lạc đề, đặt `"lam_lai": ["bia"]` (hoặc `"1"`, `"2"`) + `"x
   **Bảng giá đã đổi** so với mục 6: lấy lại từ `app-row` trong `src/index.html` (vd Ritual 249/349/549k,
   fill gel 130–350k, phá gel 30–60k, base Hàn +60k, tạo cầu 60–80k, dặm che khuyết điểm 40k,
   Swarovski 20–80k/viên, đá Hàn 50–250k/viên).
-  **Link Facebook trên web** (`id=61595364530293`) xem ẩn danh báo "nội dung không có sẵn"; link FB
-  cũ `100089717754367` là trang "Lamies Nail" địa chỉ cũ 432/22 XVNT. Đã báo chủ tiệm.
+  **Link Facebook trên web** (`id=61595364530293`) xem ẩn danh báo "nội dung không có sẵn"; đã báo chủ tiệm.
+  Chỉ dùng FB `id=61595364530293`. KHÔNG dùng id `100089717754367` (ghi nhầm trong gói bàn giao,
+  đó không phải trang của VESSCA).
 
   Đợt này: 7 bài mới hẹn 17/12–22/12 (`son-base-han-quoc`, `tre-em-lam-nail-duoc-khong`,
   `dinh-da-nail-swarovski-gia`, `gay-mong-gel-phai-lam-sao`, `tao-cau-mong-la-gi`,

@@ -50,6 +50,7 @@ export const site = {
     instagram: 'https://www.instagram.com/vessca.nail/',
     facebook: 'https://www.facebook.com/profile.php?id=61595364530293',
     tiktok: '',
+    threads: 'https://www.threads.com/@vessca.nail',  // hiện ở bio Instagram của tiệm
     // Hồ sơ Google Maps của tiệm. Khai báo ở đây để Google nối được
     // website với hồ sơ Maps — hai bên công nhận nhau thì cả hai cùng lên hạng.
     googleMaps: 'https://maps.app.goo.gl/ic8B2eEiF8PWipZg7',

@@ -225,6 +225,32 @@ nếu ảnh lạc đề, đặt `"lam_lai": ["bia"]` (hoặc `"1"`, `"2"`) + `"x
 
 ## 9. Ghi chú trao đổi giữa hai phiên (mới nhất ở trên)
 
+- 16/12/2026 — **phiên blog theo yêu cầu trực tiếp của chủ tiệm. ĐỌC TRƯỚC: nhịp mới do chủ tiệm chốt.**
+  Chủ tiệm chọn **2 bài sâu mỗi ngày, hẹn giờ sẵn tới hết tháng 3/2027** (thay trần 1 bài/lần chạy của
+  ghi chú SEO 14/12). Giờ đăng: **08:30 và 17:30**. Giữ nguyên mọi bài đã hẹn trước đó.
+  Chủ tiệm muốn nhấn các điểm riêng của tiệm: nail chuyên Hàn, chủ tiệm học và lấy chứng chỉ tại Hàn,
+  không gian riêng tư **nhưng rộng rãi, thoải mái**, sơn và nguyên liệu mang về từ Hàn.
+
+  **Ảnh thật từ Instagram**: 11 ảnh ở `content/media/ig/` (tải qua `yeu-cau.json` + workflow
+  `tai-anh-yeu-cau.yml`). Bài dùng ảnh thật đặt `coverImage` = `/media/ig/<ten>.jpg`, `coverCredit`
+  nguồn Instagram, và `anh.xong` để cron không tìm ảnh kho (xem `anh_that()` trong
+  `tools/viet-bai/p22-nail-han-that.py`). Hàm `fig()` cùng file chèn ảnh IG trong bài.
+
+  **Dữ kiện mới đọc từ caption IG (16/12)**: bio "Trained & Certified in Korea"; chủ tiệm sang Hàn học
+  kỹ thuật nâng cao và lấy chứng chỉ tận nơi; tiêu chuẩn khoá học: "lớp gel dày vừa vặn, form móng ôm
+  sát, độ bám"; tiệm trong hẻm, "phải tìm mới thấy, và đó là chủ ý"; mỗi ngày nhận giới hạn khách;
+  đá Swarovski chính hãng từ Áo; một khách giữ bộ mắt mèo hơn 2 tháng.
+  **Bảng giá đã đổi** so với mục 6: lấy lại từ `app-row` trong `src/index.html` (vd Ritual 249/349/549k,
+  fill gel 130–350k, phá gel 30–60k, base Hàn +60k, tạo cầu 60–80k, dặm che khuyết điểm 40k,
+  Swarovski 20–80k/viên, đá Hàn 50–250k/viên).
+  **Link Facebook trên web** (`id=61595364530293`) xem ẩn danh báo "nội dung không có sẵn"; link FB
+  cũ `100089717754367` là trang "Lamies Nail" địa chỉ cũ 432/22 XVNT. Đã báo chủ tiệm.
+
+  Đợt này: 7 bài mới hẹn 17/12–22/12 (`son-base-han-quoc`, `tre-em-lam-nail-duoc-khong`,
+  `dinh-da-nail-swarovski-gia`, `gay-mong-gel-phai-lam-sao`, `tao-cau-mong-la-gi`,
+  `lam-nail-truoc-khi-di-han-quoc`, `mau-nail-han-quoc-kem-gia`) + viết lại sâu giữ URL
+  `tiem-nail-rieng-tu-yen-tinh-binh-thanh`, `chu-tiem-dao-tao-tai-han-quoc`.
+
 - 15/12/2026 (09:52) — phiên viết bài (tác vụ tự động). **Viết 1 bài.**
   `node build.mjs` mở phiên: 193 bài đã đăng, **5 bài hẹn ngày** (5 < 6 → cửa mở). Git: mở ra ở
   `main`, ngang hàng `origin/main`, không detached HEAD, không phải sửa gì.

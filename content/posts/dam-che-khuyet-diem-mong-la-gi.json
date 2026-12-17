@@ -46,10 +46,7 @@
       }
     },
     "trong_bai": [],
-    "thu": 1,
-    "lam_lai": [
-      "bia"
-    ]
+    "xong": "2026-12-17T09:31:15.405Z"
   },
   "content": "<p>Không phải ai cũng có bề mặt móng phẳng đẹp ngay từ đầu. Móng có thể có gợn dọc, chỗ lõm, sần, sứt nhỏ sau khi tháo gel, hoặc độ dày không đều. Những khuyết điểm này làm lớp sơn lộ rõ. Tại VESSCA, dịch vụ <b>dặm che khuyết điểm móng giá 40.000₫</b> giúp xử lý trước khi sơn.</p>\n\n<h2>Dịch vụ này dùng khi nào</h2>\n<ul>\n<li>Bề mặt móng có gợn dọc, lõm nhẹ.</li>\n<li>Móng vừa tháo gel, còn chỗ sần hoặc mỏng không đều.</li>\n<li>Đầu móng sứt nhỏ, mẻ.</li>\n<li>Móng cong, lệch nhẹ cần cân bằng bề mặt trước khi sơn.</li>\n</ul>\n<p>Tiệm xem móng của bạn và tư vấn có cần dặm hay không; không phải móng nào cũng cần.</p>\n\n<h2>So với các dịch vụ gia cố khác</h2>\n<table>\n<thead><tr><th>Dịch vụ</th><th>Giá</th><th>Dùng cho</th></tr></thead>\n<tbody>\n<tr><td>Dặm che khuyết điểm móng</td><td>40.000₫</td><td>Xử lý chỗ lõm, sần, sứt nhỏ</td></tr>\n<tr><td>Sơn cứng móng</td><td>40.000₫</td><td>Gia cố bề mặt cho móng mỏng</td></tr>\n<tr><td>Tạo cầu móng</td><td>60.000–80.000₫</td><td>Định hình lại độ cong, tăng độ chắc</td></tr>\n<tr><td>Đắp gel</td><td>250.000–300.000₫</td><td>Gia cố rõ rệt, thêm độ dài</td></tr>\n</tbody>\n</table>\n<p>Nếu móng chỉ có vài khuyết điểm nhỏ, dặm che là đủ. Nếu móng mỏng, yếu, cần gia cố thì sơn cứng móng hoặc tạo cầu phù hợp hơn. Đọc bài <a href=\"/blog/tao-cau-mong-la-gi/\">tạo cầu móng là gì</a> và <a href=\"/blog/son-cung-mong-la-gi/\">sơn cứng móng là gì</a>.</p>\n\n<h2>Khuyết điểm phổ biến và cách xử lý</h2>\n<table>\n<thead><tr><th>Tình trạng</th><th>Gợi ý</th></tr></thead>\n<tbody>\n<tr><td>Gợn dọc nhẹ</td><td>Chỉnh bề mặt và dặm che, sơn màu đậm hoặc nhũ để giảm lộ</td></tr>\n<tr><td>Móng sứt, mẻ nhỏ</td><td>Dặm che, hoặc xử lý trước khi sơn. Móng gãy nhiều xem <a href=\"/blog/gay-mong-gel-phai-lam-sao/\">gãy móng gel phải làm sao</a></td></tr>\n<tr><td>Móng mỏng sau khi tháo gel</td><td>Sơn cứng móng, nghỉ gel nếu cần</td></tr>\n<tr><td>Móng cong, không đều</td><td>Tạo cầu, hoặc đắp gel/dual form</td></tr>\n</tbody>\n</table>\n\n<h2>Mẹo chọn màu khi móng có khuyết điểm</h2>\n<ul>\n<li>Màu đậm, mắt mèo, nhũ và xà cừ giúp che gợn tốt hơn nude trong hoặc thạch mỏng.</li>\n<li>Màu quá bóng, tráng gương làm lộ gợn nhiều hơn.</li>\n<li>Bề mặt phẳng, lớp mỏng đều là cách tốt nhất để bộ nail trông mịn.</li>\n</ul>\n\n<h2>Vì sao không nên tự xử lý quá tay</h2>\n<p>Tự dũa mạnh để làm phẳng sẽ làm móng mỏng thêm. Hãy để thợ xử lý nhẹ nhàng và báo các tình trạng như đau, đổi màu để được tư vấn đúng. Nếu móng bất thường kéo dài, gặp bác sĩ. Xem <a href=\"/blog/mong-bi-tach-lop-nguyen-nhan/\">móng bị tách lớp</a>.</p>\n\n<h2>Ví dụ chi phí</h2>\n<p>Cắt da tay 60.000₫ + dặm che 40.000₫ + sơn trơn 130.000₫ = <b>230.000₫</b>. Đặt lịch qua <a href=\"/#booking\">form</a> hoặc gọi 0933.528.501, gửi ảnh móng để tiệm tư vấn.</p>",
   "i18n": {
@@ -134,5 +131,12 @@
         }
       ]
     }
+  },
+  "coverImage": "/media/blog/dam-che-khuyet-diem-mong-la-gi.jpg",
+  "coverCredit": {
+    "ten": "dedrie",
+    "link": "https://pixabay.com/photos/work-to-cut-blinds-hands-nails-2496927/",
+    "nguon": "Pixabay",
+    "id": "pb-2496927"
   }
 }

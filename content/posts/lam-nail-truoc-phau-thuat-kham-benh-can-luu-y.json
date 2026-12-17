@@ -46,10 +46,7 @@
       }
     },
     "trong_bai": [],
-    "thu": 1,
-    "lam_lai": [
-      "bia"
-    ]
+    "xong": "2026-12-17T15:31:15.457Z"
   },
   "content": "<p>Nếu bạn sắp phẫu thuật, nhập viện hoặc đi khám, đừng quên chuyện nail. Nhiều cơ sở y tế yêu cầu bỏ sơn móng, và bạn sẽ tiện hơn nếu biết trước.</p>\n\n<h2>Vì sao bệnh viện hay yêu cầu bỏ sơn móng</h2>\n<ul>\n<li><b>Đo nồng độ oxy ở đầu ngón tay.</b> Thiết bị đo bằng ánh sáng xuyên qua móng; sơn móng, nhất là màu đậm, có thể ảnh hưởng độ chính xác. Đây là lý do thường được nhắc nhất.</li>\n<li><b>Quan sát màu móng, đầu ngón.</b> Màu da và móng giúp nhân viên y tế nhận biết tuần hoàn.</li>\n<li><b>Vệ sinh và nhiễm khuẩn.</b> Một số khu vực như phòng mổ, phòng sinh yêu cầu móng sạch, không đính phụ kiện.</li>\n</ul>\n<p>Mỗi bệnh viện và mỗi ca có quy định riêng. Cách chắc nhất là <b>hỏi trực tiếp bác sĩ hoặc bệnh viện</b> xem bạn cần tháo tất cả hay chỉ một vài móng, và tháo từ khi nào.</p>\n\n<h2>Nên làm gì trước khi nhập viện</h2>\n<ol>\n<li><b>Hỏi bệnh viện</b> về quy định móng tay, móng chân.</li>\n<li><b>Lên lịch phá gel</b> trước ngày nhập viện, đừng để sát giờ. Phá gel khoảng 20 phút, giá 30.000–60.000₫ tuỳ loại. Xem <a href=\"/blog/vi-sao-thao-gel-mat-20-phut/\">vì sao tháo gel mất 20 phút</a>.</li>\n<li><b>Không tự bóc gel.</b> Làm móng yếu, tách lớp.</li>\n<li><b>Dưỡng móng sau khi tháo.</b> Xem <a href=\"/blog/duong-mong-sau-khi-thao-gel/\">dưỡng móng sau khi tháo gel</a>.</li>\n</ol>\n\n<h2>Nếu đã làm gel mà cần nhập viện gấp</h2>\n<p>Hãy báo nhân viên y tế ngay khi đến. Họ sẽ hướng dẫn; có thể cho đo ở ngón khác hoặc ngón chân, hoặc yêu cầu tháo. Nếu bạn là người thân, hãy nhờ người nhà liên hệ tiệm để đặt lịch phá gel khi có thể.</p>\n\n<h2>Làm nail sau khi ra viện hoặc sau phẫu thuật</h2>\n<p>Hãy hỏi bác sĩ khi nào bạn có thể làm nail trở lại, nhất là nếu bạn có vết thương ở tay, chân, đang dùng thuốc hoặc đang hồi phục. Móng và da sau điều trị có thể nhạy hơn bình thường. Khi quay lại, hãy báo thợ để tư vấn lớp nhẹ, nền phù hợp. Xem <a href=\"/blog/da-tay-nhay-cam-lam-nail-duoc-khong/\">da tay nhạy cảm có làm nail được không</a>.</p>\n\n<h2>Lịch trình gợi ý</h2>\n<table>\n<thead><tr><th>Thời điểm</th><th>Việc nên làm</th></tr></thead>\n<tbody>\n<tr><td>Khi có lịch mổ hoặc nhập viện</td><td>Hỏi quy định về móng</td></tr>\n<tr><td>Vài ngày trước</td><td>Đặt lịch phá gel, dưỡng móng</td></tr>\n<tr><td>Sau khi ra viện</td><td>Hỏi bác sĩ khi nào làm nail lại</td></tr>\n<tr><td>Khi sẵn sàng</td><td>Quay lại, báo tình trạng da, móng cho thợ</td></tr>\n</tbody>\n</table>\n\n<h2>Khám sức khoẻ định kỳ</h2>\n<p>Với khám thông thường, thường không cần tháo nail, nhưng nếu có đo oxy, nên hỏi trước. Nếu có chuyện lớn cần xét nghiệm, mổ lịch, hãy lên lịch tháo sớm.</p>\n\n<h2>Đặt lịch phá gel</h2>\n<p>Đặt qua <a href=\"/#booking\">form</a>, gọi 0933.528.501 hoặc nhắn Instagram @vessca.nail, ghi rõ bạn cần phá gel (tay, chân hoặc cả hai) để tiệm giữ đủ thời gian. Bài này chỉ mang tính thông tin chung, không thay hướng dẫn của bác sĩ.</p>",
   "i18n": {
@@ -134,5 +131,12 @@
         }
       ]
     }
+  },
+  "coverImage": "/media/blog/lam-nail-truoc-phau-thuat-kham-benh-can-luu-y.jpg",
+  "coverCredit": {
+    "ten": "fernandozhiminaicela",
+    "link": "https://pixabay.com/photos/medical-equipment-medicine-4099429/",
+    "nguon": "Pixabay",
+    "id": "pb-4099429"
   }
 }

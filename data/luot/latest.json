@@ -1,52 +1,57 @@
 {
- "dungLuc": "2026-12-16T00:31:13.884Z",
+ "dungLuc": "2026-12-17T00:31:13.944Z",
  "cuaSo": {
   "soNgay": 28,
-  "tu": "2026-11-19",
-  "den": "2026-12-16"
+  "tu": "2026-11-20",
+  "den": "2026-12-17"
  },
  "tong": {
-  "xem": 302,
-  "khach": 136,
-  "bam": 45
+  "xem": 320,
+  "khach": 137,
+  "bam": 50
  },
  "saiGon": {
-  "xem": 207,
-  "khach": 87,
-  "bam": 41
+  "xem": 223,
+  "khach": 86,
+  "bam": 46
  },
  "don": {
   "trongKy": 13,
-  "tatCa": 17,
-  "coDauVet": 2,
-  "saiGon": 2,
-  "khongDauVet": 11
+  "tatCa": 18,
+  "coDauVet": 3,
+  "saiGon": 3,
+  "khongDauVet": 10
  },
  "nguon": [
   {
    "k": "Vào thẳng",
-   "n": 114,
-   "kh": 63
+   "n": 115,
+   "kh": 61
   },
   {
    "k": "Facebook",
-   "n": 49,
-   "kh": 27
+   "n": 53,
+   "kh": 29
   },
   {
    "k": "Instagram",
-   "n": 29,
-   "kh": 17
+   "n": 27,
+   "kh": 16
   },
   {
    "k": "Thẻ: ig",
-   "n": 14,
-   "kh": 10
+   "n": 15,
+   "kh": 11
+  },
+  {
+   "k": "Thẻ: chatgptcom",
+   "n": 10,
+   "kh": 1
   },
   {
    "k": "Google Tìm kiếm",
-   "n": 8,
-   "kh": 6
+   "n": 9,
+   "kh": 7
   },
   {
    "k": "Zalo",
@@ -57,11 +62,6 @@
    "k": "Thẻ: zalo",
    "n": 2,
    "kh": 2
-  },
-  {
-   "k": "Thẻ: chatgptcom",
-   "n": 1,
-   "kh": 1
   },
   {
    "k": "Google",
@@ -77,13 +77,13 @@
  "trang": [
   {
    "k": "/",
-   "n": 106,
-   "kh": 72
+   "n": 115,
+   "kh": 71
   },
   {
    "k": "/bang-gia/",
-   "n": 101,
-   "kh": 51
+   "n": 108,
+   "kh": 52
   },
   {
    "k": "/en/bang-gia/",
@@ -91,14 +91,14 @@
    "kh": 24
   },
   {
+   "k": "/zh/blog/nail-mau-dam-cuoi-nam/",
+   "n": 12,
+   "kh": 12
+  },
+  {
    "k": "/goi-dau/",
    "n": 12,
    "kh": 9
-  },
-  {
-   "k": "/zh/blog/nail-mau-dam-cuoi-nam/",
-   "n": 11,
-   "kh": 11
   },
   {
    "k": "/ko/bang-gia/",
@@ -209,22 +209,27 @@
   },
   {
    "k": "Mở trang bảng giá",
-   "n": 8,
-   "kh": 7
+   "n": 7,
+   "kh": 6
   },
   {
    "k": "Bảng giá: Đặt lịch",
-   "n": 5,
-   "kh": 5
+   "n": 6,
+   "kh": 6
   },
   {
    "k": "Nút đặt lịch",
+   "n": 5,
+   "kh": 4
+  },
+  {
+   "k": "Gửi đặt lịch",
    "n": 3,
    "kh": 3
   },
   {
-   "k": "Gửi đặt lịch",
-   "n": 2,
+   "k": "Chuẩn mực: mở bảng giá",
+   "n": 3,
    "kh": 2
   },
   {
@@ -264,11 +269,6 @@
   },
   {
    "k": "Facebook",
-   "n": 1,
-   "kh": 1
-  },
-  {
-   "k": "Chuẩn mực: mở bảng giá",
    "n": 1,
    "kh": 1
   }
@@ -281,22 +281,27 @@
   },
   {
    "k": "Mở trang bảng giá",
-   "n": 8,
-   "kh": 7
+   "n": 7,
+   "kh": 6
   },
   {
    "k": "Bảng giá: Đặt lịch",
-   "n": 5,
-   "kh": 5
+   "n": 6,
+   "kh": 6
   },
   {
    "k": "Nút đặt lịch",
+   "n": 5,
+   "kh": 4
+  },
+  {
+   "k": "Gửi đặt lịch",
    "n": 3,
    "kh": 3
   },
   {
-   "k": "Gửi đặt lịch",
-   "n": 2,
+   "k": "Chuẩn mực: mở bảng giá",
+   "n": 3,
    "kh": 2
   },
   {
@@ -338,18 +343,13 @@
    "k": "Facebook",
    "n": 1,
    "kh": 1
-  },
-  {
-   "k": "Chuẩn mực: mở bảng giá",
-   "n": 1,
-   "kh": 1
   }
  ],
  "thanhPho": [
   {
    "k": "Ho Chi Minh City",
-   "n": 207,
-   "kh": 87
+   "n": 223,
+   "kh": 86
   },
   {
    "k": "Miami",
@@ -363,8 +363,8 @@
   },
   {
    "k": "Beijing",
-   "n": 9,
-   "kh": 9
+   "n": 10,
+   "kh": 10
   },
   {
    "k": "Hanoi",
@@ -425,7 +425,7 @@
  "quocGia": [
   {
    "k": "VN",
-   "n": 240,
+   "n": 257,
    "kh": 99
   },
   {
@@ -435,8 +435,8 @@
   },
   {
    "k": "CN",
-   "n": 13,
-   "kh": 13
+   "n": 14,
+   "kh": 14
   },
   {
    "k": "SE",
@@ -487,17 +487,17 @@
  "thietBi": [
   {
    "k": "Điện thoại",
-   "n": 206,
-   "kh": 102
+   "n": 224,
+   "kh": 105
   },
   {
    "k": "Máy tính",
-   "n": 64,
-   "kh": 27
+   "n": 62,
+   "kh": 25
   },
   {
    "k": "Máy tính bảng",
-   "n": 32,
+   "n": 34,
    "kh": 9
   }
  ],
@@ -804,8 +804,14 @@
   },
   {
    "ngay": "2026-12-16",
-   "xem": 2,
-   "khach": 2,
+   "xem": 23,
+   "khach": 10,
+   "bam": 6
+  },
+  {
+   "ngay": "2026-12-17",
+   "xem": 3,
+   "khach": 3,
    "bam": 0
   }
  ]

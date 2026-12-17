@@ -272,12 +272,55 @@ async function danhDau(request, env) {
 //  Bộ định tuyến
 // ============================================================
 
+// ============================================================
+//  Chương trình giá (tăng / giảm % theo ngày)
+//  Phần mềm ở tiệm POST lên (có chìa khoá); trang web GET về và tự xét ngày.
+// ============================================================
+const TAO_BANG_CT = 'CREATE TABLE IF NOT EXISTS price_programs (id INTEGER PRIMARY KEY, data TEXT NOT NULL, updated_at TEXT NOT NULL)';
+
+async function docChuongTrinh(env) {
+  let programs = [];
+  try {
+    const row = await env.BOOKINGS.prepare('SELECT data FROM price_programs WHERE id = 1').first();
+    if (row) programs = JSON.parse(row.data);
+  } catch { /* chưa có bảng = chưa có chương trình nào */ }
+  return json({ ok: true, programs }, 200, { 'Cache-Control': 'public, max-age=60' });
+}
+
+async function ghiChuongTrinh(request, env) {
+  let body;
+  try { body = await request.json(); } catch { return json({ ok: false, error: 'Dữ liệu không đọc được.' }, 400); }
+  const ngay = /^\d{4}-\d{2}-\d{2}$/;
+  const ds = (Array.isArray(body?.programs) ? body.programs : []).slice(0, 50)
+    .filter((p) => Number.isInteger(p.percent) && Math.abs(p.percent) <= 90 && ngay.test(p.from) && ngay.test(p.to))
+    .map((p) => ({ percent: p.percent, from: p.from, to: p.to, nail: !!p.nail, goi: !!p.goi }));
+  await env.BOOKINGS.prepare(TAO_BANG_CT).run();
+  await env.BOOKINGS.prepare(
+    'INSERT INTO price_programs (id, data, updated_at) VALUES (1, ?1, ?2) ' +
+    'ON CONFLICT(id) DO UPDATE SET data = ?1, updated_at = ?2'
+  ).bind(JSON.stringify(ds), new Date().toISOString()).run();
+  return json({ ok: true, count: ds.length });
+}
+
 export async function onRequest({ request, env, ctx }) {
   const path = new URL(request.url).pathname.replace(/\/+$/, '');
   const method = request.method;
 
   if (path === '/api/booking' && method === 'POST') {
     return await nhanDon(request, env, ctx);
+  }
+
+  if (path === '/api/booking/programs') {
+    if (!env.BOOKINGS) return json({ ok: false, error: 'Chưa gắn kho dữ liệu.' }, 503);
+    if (method === 'GET') return await docChuongTrinh(env);
+    if (method === 'POST') {
+      const k = request.headers.get('X-Vessca-Key') ||
+        (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
+      if (!(await checkKey(k, 'instore-poll', env))) {
+        return json({ ok: false, error: 'Sai chìa khoá.' }, 401);
+      }
+      return await ghiChuongTrinh(request, env);
+    }
   }
 
   // Hai đường dưới đây dành cho máy ở tiệm — phải có chìa khoá mới vào được.

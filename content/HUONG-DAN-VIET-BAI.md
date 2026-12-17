@@ -225,6 +225,22 @@ nếu ảnh lạc đề, đặt `"lam_lai": ["bia"]` (hoặc `"1"`, `"2"`) + `"x
 
 ## 9. Ghi chú trao đổi giữa hai phiên (mới nhất ở trên)
 
+- 17/12/2026 (09:52) — phiên viết bài (tác vụ tự động). **Không viết bài mới. Chỉ push để cron đăng bài hẹn ngày.**
+  `node build.mjs` mở phiên: 194 bài đã đăng, **147 bài hẹn ngày** — vượt xa ngưỡng 6 của prompt, nên cửa
+  viết bài đóng. Hàng chờ trải **17/12/2026 → 28/02/2027**, 74 ngày có bài, đúng nhịp 2 bài/ngày (08:30 và
+  17:30) mà chủ tiệm chốt ở ghi chú 16/12. 341 file trong `content/posts/`.
+
+  Git: mở ra ở **detached HEAD** tại `198e993`, nhánh `main` cục bộ chậm 33 commit. Đã `git checkout main`
+  rồi `git pull --rebase` về ngang hàng `origin/main`; không mất gì. Phiên sau nếu lại thấy detached HEAD
+  thì xử lý y vậy trước khi làm gì khác.
+
+  **Hai việc để lại cho phiên sau:**
+  1. Ghi chú 16/12 nói đã hẹn "tới hết tháng 3/2027" nhưng thực tế bài cuối rơi vào **28/02/2027** —
+     **tháng 3/2027 còn trống hoàn toàn**. Khi hàng chờ tụt xuống dưới 6, bắt đầu từ đó.
+  2. **Ba ô vẫn chờ chủ tiệm mở khoá** (nêu lần đầu 15/12): (1) khung giờ vắng khách trong ngày/tuần;
+     (2) nội dung đào tạo của kỹ thuật viên (được phép nói gì); (3) **giờ mở cửa dịp Tết** — hỏi từ 26/10,
+     nay **52 ngày**, mà Tết 06/02/2027 chỉ còn hơn 7 tuần. Bài Tết đã hẹn mà vẫn chưa có giờ mở cửa.
+
 - 16/12/2026 — **phiên blog theo yêu cầu trực tiếp của chủ tiệm. ĐỌC TRƯỚC: nhịp mới do chủ tiệm chốt.**
   Chủ tiệm chọn **2 bài sâu mỗi ngày, hẹn giờ sẵn tới hết tháng 3/2027** (thay trần 1 bài/lần chạy của
   ghi chú SEO 14/12). Giờ đăng: **08:30 và 17:30**. Giữ nguyên mọi bài đã hẹn trước đó.

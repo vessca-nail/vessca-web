@@ -46,10 +46,7 @@
       }
     },
     "trong_bai": [],
-    "thu": 1,
-    "lam_lai": [
-      "bia"
-    ]
+    "xong": "2026-12-17T13:31:15.468Z"
   },
   "content": "<p>Ảnh mẫu là cách nhanh nhất để bạn và kỹ thuật viên hiểu nhau. Nhưng một bức ảnh đẹp chưa chắc chuyển thành bộ nail giống y hệt trên tay bạn. Có vài điều giúp thu hẹp khoảng cách đó.</p>\n\n<h2>Chọn ảnh mẫu thế nào</h2>\n<ul>\n<li><b>Ảnh rõ, gần, sáng.</b> Ảnh mờ hoặc chỉnh màu nặng khiến khó biết màu thật.</li>\n<li><b>Nhiều ảnh cùng một phong cách</b> tốt hơn một ảnh duy nhất: thợ nhìn ra điểm chung.</li>\n<li><b>Chọn ảnh có đủ cả bàn tay</b> để thấy độ dài, form và tỉ lệ.</li>\n<li><b>Ảnh từ nhiều góc</b> nếu có chi tiết quan trọng như hiệu ứng mắt mèo, đá.</li>\n</ul>\n\n<h2>Điều nên nói với thợ</h2>\n<table>\n<thead><tr><th>Bạn nói</th><th>Thợ cần biết để</th></tr></thead>\n<tbody>\n<tr><td>Điều bạn thích nhất ở ảnh (màu, form, hoạ tiết)</td><td>Ưu tiên đúng điểm bạn quan tâm</td></tr>\n<tr><td>Điều bạn không muốn</td><td>Tránh sai ý</td></tr>\n<tr><td>Độ dài mong muốn</td><td>Chọn form và cách nối nếu cần</td></tr>\n<tr><td>Thói quen dùng tay</td><td>Tư vấn độ bền, tránh chi tiết dễ mắc</td></tr>\n<tr><td>Ngân sách</td><td>Đề xuất bản đơn giản hơn nếu cần</td></tr>\n</tbody>\n</table>\n\n<h2>Những lý do bộ nail ra khác ảnh</h2>\n<ul>\n<li><b>Màu trên ảnh bị chỉnh.</b> Ánh sáng và bộ lọc làm màu khác thật. Xem màu trên kệ sơn tại tiệm là chắc nhất.</li>\n<li><b>Nền móng khác nhau.</b> Cùng một màu thạch, trên móng trắng và móng ngả vàng nhìn khác. Đọc <a href=\"/blog/son-gel-show-me-sweet-candy-aurora-queen/\">các dòng sơn Hàn tại VESSCA</a>.</li>\n<li><b>Kích thước móng khác.</b> Hoạ tiết trên móng dài, rộng khó chép sang móng ngắn, nhỏ.</li>\n<li><b>Hiệu ứng khác nhau.</b> Mắt mèo hay velvet phụ thuộc loại sơn.</li>\n<li><b>Hoạ tiết vẽ.</b> Không ai vẽ giống y hệt nghệ sĩ ban đầu; thợ làm theo phong cách của mình.</li>\n</ul>\n\n<h2>Gửi ảnh trước khi đến</h2>\n<p>Khi đặt lịch qua <a href=\"/#booking\">form</a>, gọi 0933.528.501 hoặc nhắn Instagram @vessca.nail, gửi kèm ảnh mẫu. Tiệm xem trước độ phức tạp, báo giá sát và giữ đủ thời gian. Đọc <a href=\"/blog/nail-art-ve-tay-gia-bao-nhieu/\">vẽ nail art giá bao nhiêu</a> để ước tính.</p>\n\n<h2>Khi bạn chưa có mẫu</h2>\n<ul>\n<li>Nói cảm giác bạn muốn: nhẹ nhàng, nổi bật, dễ thương, tối giản.</li>\n<li>Cho biết dịp: đi làm, tiệc, chụp ảnh, đám cưới.</li>\n<li>Cho biết trang phục hay màu da; thợ gợi ý màu hợp.</li>\n<li>Xem các bài gợi ý, ví dụ <a href=\"/blog/chon-mau-nail-cong-so-theo-trang-phuc/\">chọn màu nail đi làm theo trang phục</a>.</li>\n</ul>\n\n<h2>Đừng ngại điều chỉnh</h2>\n<p>Hãy nói ngay khi thấy chưa ưng, nhất là ở bước chọn màu và form, trước khi sơn nhiều lớp. Đổi sau khi sơn base, màu đầu là phải làm lại. Tiệm giới hạn số khách mỗi ngày nên có thời gian trao đổi kỹ cùng bạn. Xem <a href=\"/blog/lam-nail-mat-bao-lau/\">làm nail mất bao lâu</a>.</p>",
   "i18n": {
@@ -134,5 +131,12 @@
         }
       ]
     }
+  },
+  "coverImage": "/media/blog/mang-anh-mau-di-lam-nail-sao-cho-dung-y.jpg",
+  "coverCredit": {
+    "ten": "webandi",
+    "link": "https://pixabay.com/photos/nail-polish-nail-design-cosmetics-3703243/",
+    "nguon": "Pixabay",
+    "id": "pb-3703243"
   }
 }

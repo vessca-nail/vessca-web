@@ -46,10 +46,7 @@
       }
     },
     "trong_bai": [],
-    "thu": 1,
-    "lam_lai": [
-      "bia"
-    ]
+    "xong": "2026-12-18T09:31:15.563Z"
   },
   "content": "<p>Một bộ nail một màu luôn gọn và dễ. Nhưng nếu bạn muốn có điểm nhấn mà không muốn vẽ cầu kỳ, phối hai màu là cách đơn giản nhất. Chỉ cần chọn đúng cặp màu, bộ nail sẽ có chiều sâu và nhìn chuyên nghiệp hơn nhiều.</p>\n\n<h2>Giá phối thêm màu</h2>\n<p>Tại VESSCA, phần sơn có giá theo kiểu: sơn trơn 130.000₫, sơn thạch 150.000₫, sơn mắt mèo hoặc nhũ 170.000₫. Khi bạn muốn <b>phối thêm một màu</b>, mức cộng thêm là 10.000₫. Đây là khoản nhỏ, nên bạn không cần cân nhắc quá lâu nếu muốn thử.</p>\n\n<h2>Có mấy cách phối hai màu</h2>\n<ol>\n<li><b>Xen kẽ:</b> các ngón lần lượt hai màu, ví dụ ngón trỏ và áp út khác màu còn lại.</li>\n<li><b>Một ngón làm điểm nhấn:</b> chín ngón cùng màu, một ngón khác màu hoặc có nhũ.</li>\n<li><b>Chia đôi từng móng:</b> mỗi móng hai màu, ví dụ phần chân móng một màu, phần đầu một màu. Gần với kiểu <a href=\"/blog/nail-ombre-kieu-han/\">ombre kiểu Hàn</a>.</li>\n<li><b>Một màu nền và một màu viền:</b> như French màu. Xem <a href=\"/blog/nail-french-kieu-han/\">nail French kiểu Hàn</a>.</li>\n</ol>\n\n<h2>Cặp màu dễ chọn, khó sai</h2>\n<table>\n<thead><tr><th>Cặp màu</th><th>Cảm giác</th></tr></thead>\n<tbody>\n<tr><td>Be kem với nâu trà</td><td>Ấm, sang, hợp công sở. Xem <a href=\"/blog/nail-mau-nau-tra/\">nail màu nâu trà</a></td></tr>\n<tr><td>Hồng sữa với trắng sữa</td><td>Nhẹ nhàng, ngọt, hợp đi chơi</td></tr>\n<tr><td>Xám khói với bạc</td><td>Lạnh, hiện đại. Xem <a href=\"/blog/nail-mau-xam-khoi-sang-trong/\">nail màu xám khói</a></td></tr>\n<tr><td>Đỏ trầm với be</td><td>Rõ nét mà vẫn dịu</td></tr>\n<tr><td>Xanh biển nhạt với trắng</td><td>Mát, hợp mùa nóng. Xem <a href=\"/blog/nail-mau-xanh-bien/\">nail màu xanh biển</a></td></tr>\n</tbody>\n</table>\n\n<h2>Quy tắc đơn giản để không bị rối</h2>\n<ul>\n<li>Chọn hai màu cùng độ sáng hoặc cùng tông ấm, lạnh.</li>\n<li>Một màu làm chủ đạo, màu còn lại làm điểm nhấn.</li>\n<li>Nếu bạn dùng sơn thạch, hãy nhớ nền móng ảnh hưởng đến màu. Xem <a href=\"/blog/gel-tron-gel-thach-mat-meo-khac-nhau-the-nao/\">gel trơn, thạch, mắt mèo khác nhau thế nào</a>.</li>\n<li>Không nên phối quá ba màu nếu bạn muốn nhìn gọn.</li>\n</ul>\n\n<h2>Khi muốn hợp với trang phục</h2>\n<p>Lấy một màu trong trang phục làm màu nền, màu còn lại là màu trung tính như be, trắng, nâu. Xem <a href=\"/blog/chon-mau-nail-cong-so-theo-trang-phuc/\">chọn màu nail công sở theo trang phục</a>.</p>\n\n<h2>Trước khi chọn</h2>\n<p>Bạn có thể mang ảnh mẫu hoặc chọn từ <a href=\"/blog/bo-suu-tap-son-han-quoc-tai-vessca/\">bộ sưu tập sơn Hàn tại VESSCA</a>, rồi nhờ kỹ thuật viên đặt thử hai màu cạnh nhau trên bảng màu. Đặt lịch qua <a href=\"/#booking\">form</a> hoặc gọi 0933.528.501.</p>",
   "i18n": {
@@ -134,5 +131,12 @@
         }
       ]
     }
+  },
+  "coverImage": "/media/blog/phoi-hai-mau-gel-gia-phoi-them-bao-nhieu.jpg",
+  "coverCredit": {
+    "ten": "rhianag",
+    "link": "https://pixabay.com/photos/nail-art-4th-of-july-nails-hands-2154665/",
+    "nguon": "Pixabay",
+    "id": "pb-2154665"
   }
 }

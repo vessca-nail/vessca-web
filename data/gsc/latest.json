@@ -1,13 +1,13 @@
 {
   "site": "sc-domain:vessca.com",
-  "fetchedAt": "2026-12-18T03:52:38.993Z",
+  "fetchedAt": "2026-12-19T03:48:25.027Z",
   "range": {
-    "startDate": "2026-11-19",
-    "endDate": "2026-12-16"
+    "startDate": "2026-11-20",
+    "endDate": "2026-12-17"
   },
   "totals": {
-    "clicks": 7,
-    "impressions": 256
+    "clicks": 9,
+    "impressions": 264
   },
   "queries": [
     {
@@ -93,13 +93,6 @@
       "impressions": 2,
       "ctr": 0,
       "position": 3
-    },
-    {
-      "query": "korean style nail art",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
     },
     {
       "query": "làm nail gần đây",
@@ -223,9 +216,9 @@
     {
       "query": "vessca",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 3,
       "ctr": 0,
-      "position": 6.5
+      "position": 5
     },
     {
       "query": "virginia nails",
@@ -340,13 +333,6 @@
       "position": 2.5
     },
     {
-      "query": "젤네일 손톱 얇아짐",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 41
-    },
-    {
       "query": "젤네일 알러지",
       "clicks": 0,
       "impressions": 2,
@@ -391,25 +377,25 @@
     {
       "query": "팁연장 젤연장 차이",
       "clicks": 0,
-      "impressions": 7,
+      "impressions": 11,
       "ctr": 0,
-      "position": 2.9
+      "position": 3
     }
   ],
   "pages": [
     {
       "page": "https://vessca.com/",
-      "clicks": 5,
-      "impressions": 127,
-      "ctr": 3.94,
-      "position": 5
+      "clicks": 6,
+      "impressions": 131,
+      "ctr": 4.58,
+      "position": 5.1
     },
     {
       "page": "https://vessca.com/en/",
-      "clicks": 1,
-      "impressions": 7,
-      "ctr": 14.29,
-      "position": 3.7
+      "clicks": 2,
+      "impressions": 8,
+      "ctr": 25,
+      "position": 3.4
     },
     {
       "page": "https://vessca.com/zh/blog/nail-noel-2026/",
@@ -440,6 +426,13 @@
       "position": 1
     },
     {
+      "page": "https://vessca.com/blog/cat-da-kieu-han/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
       "page": "https://vessca.com/blog/form-mong-oval-vuong-almond/",
       "clicks": 0,
       "impressions": 2,
@@ -466,13 +459,6 @@
       "impressions": 1,
       "ctr": 0,
       "position": 5
-    },
-    {
-      "page": "https://vessca.com/blog/lan-dau-lam-nail-can-biet-gi/",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 13
     },
     {
       "page": "https://vessca.com/blog/mong-yeu-co-lam-gel-duoc-khong/",
@@ -685,13 +671,6 @@
       "position": 31
     },
     {
-      "page": "https://vessca.com/ko/blog/mong-yeu-co-lam-gel-duoc-khong/",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 41
-    },
-    {
       "page": "https://vessca.com/ko/blog/nail-mong-ngan-kieu-han/",
       "clicks": 0,
       "impressions": 1,
@@ -708,9 +687,9 @@
     {
       "page": "https://vessca.com/ko/blog/up-mong-va-dap-gel-khac-nhau/",
       "clicks": 0,
-      "impressions": 15,
+      "impressions": 19,
       "ctr": 0,
-      "position": 8.4
+      "position": 7.3
     },
     {
       "page": "https://vessca.com/zh/",
@@ -811,14 +790,6 @@
       "impressions": 2,
       "ctr": 0,
       "position": 3
-    },
-    {
-      "page": "https://vessca.com/",
-      "query": "korean style nail art",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
     },
     {
       "page": "https://vessca.com/",
@@ -960,9 +931,9 @@
       "page": "https://vessca.com/",
       "query": "vessca",
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 2,
       "ctr": 0,
-      "position": 3
+      "position": 2.5
     },
     {
       "page": "https://vessca.com/",
@@ -1125,14 +1096,6 @@
       "position": 51
     },
     {
-      "page": "https://vessca.com/ko/blog/mong-yeu-co-lam-gel-duoc-khong/",
-      "query": "젤네일 손톱 얇아짐",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 41
-    },
-    {
       "page": "https://vessca.com/ko/blog/nail-mong-ngan-kieu-han/",
       "query": "짧은손톱 쉐입",
       "clicks": 0,
@@ -1192,9 +1155,9 @@
       "page": "https://vessca.com/ko/blog/up-mong-va-dap-gel-khac-nhau/",
       "query": "팁연장 젤연장 차이",
       "clicks": 0,
-      "impressions": 7,
+      "impressions": 11,
       "ctr": 0,
-      "position": 2.9
+      "position": 3
     },
     {
       "page": "https://vessca.com/zh/blog/cat-mong-tay-dung-cach/",
@@ -1241,9 +1204,9 @@
     {
       "page": "https://vessca.com/ko/blog/up-mong-va-dap-gel-khac-nhau/",
       "clicks": 0,
-      "impressions": 15,
+      "impressions": 19,
       "ctr": 0,
-      "position": 8.4
+      "position": 7.3
     },
     {
       "page": "https://vessca.com/blog/up-mong-va-dap-gel-khac-nhau/",
@@ -1397,17 +1360,6 @@
       "banDichHien": 1
     },
     {
-      "url": "https://vessca.com/blog/cat-da-kieu-han/",
-      "slug": "cat-da-kieu-han",
-      "title": "Cắt da kiểu Hàn: vì sao không cắt sâu mà viền móng vẫn sạch lâu",
-      "banDich": {
-        "en": 0,
-        "ko": 0,
-        "zh": 0
-      },
-      "banDichHien": 0
-    },
-    {
       "url": "https://vessca.com/blog/cat-mong-tay-dung-cach/",
       "slug": "cat-mong-tay-dung-cach",
       "title": "Cắt móng tay đúng cách ở nhà: cắt, dũa và những lỗi nên tránh",
@@ -1422,6 +1374,17 @@
       "url": "https://vessca.com/blog/cau-hoi-thuong-gap-vessca/",
       "slug": "cau-hoi-thuong-gap-vessca",
       "title": "10 câu hỏi thường gặp về VESSCA",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
+      "url": "https://vessca.com/blog/cham-soc-mong-mua-kho/",
+      "slug": "cham-soc-mong-mua-kho",
+      "title": "Chăm móng mùa khô Sài Gòn: vì sao móng giòn hơn và dưỡng thế nào",
       "banDich": {
         "en": 0,
         "ko": 0,
@@ -1903,6 +1866,17 @@
       "banDichHien": 1
     },
     {
+      "url": "https://vessca.com/blog/lan-dau-lam-nail-can-biet-gi/",
+      "slug": "lan-dau-lam-nail-can-biet-gi",
+      "title": "Lần đầu làm nail cần biết gì? Có đau không, tốn bao nhiêu, chuẩn bị gì",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
       "url": "https://vessca.com/blog/lich-duong-mong-giua-hai-lan-lam-nail/",
       "slug": "lich-duong-mong-giua-hai-lan-lam-nail",
       "title": "Lịch dưỡng móng giữa hai lần làm nail: làm gì từng tuần",
@@ -1950,6 +1924,17 @@
       "url": "https://vessca.com/blog/mong-tay-bi-o-vang/",
       "slug": "mong-tay-bi-o-vang",
       "title": "Móng tay bị ố vàng: nguyên nhân, cách làm trắng lại và khi nào cần khám",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
+      "url": "https://vessca.com/blog/nail-basic-han-quoc/",
+      "slug": "nail-basic-han-quoc",
+      "title": "Nail basic Hàn Quốc: bộ nền ai cũng nên làm một lần",
       "banDich": {
         "en": 0,
         "ko": 0,
@@ -2596,6 +2581,28 @@
       "banDichHien": 0
     },
     {
+      "url": "https://vessca.com/blog/nail-tet-cho-nguoi-di-lam/",
+      "slug": "nail-tet-cho-nguoi-di-lam",
+      "title": "Nail Tết cho người đi làm: một bộ cho cả tất niên và mùng 1",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
+      "url": "https://vessca.com/blog/nail-tet-don-gian/",
+      "slug": "nail-tet-don-gian",
+      "title": "Nail Tết đơn giản: chọn bộ chịu được mấy ngày bếp núc",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
       "url": "https://vessca.com/blog/nail-tet-mat-meo/",
       "slug": "nail-tet-mat-meo",
       "title": "Nail Tết mắt mèo: hiệu ứng hợp dịp mà không cần vẽ",
@@ -2632,6 +2639,17 @@
       "url": "https://vessca.com/blog/nail-tet-nhe-nhang/",
       "slug": "nail-tet-nhe-nhang",
       "title": "Nail Tết nhẹ nhàng: ra Tết mà không cần đỏ rực",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
+      "url": "https://vessca.com/blog/nail-tet-tong-nau/",
+      "slug": "nail-tet-tong-nau",
+      "title": "Nail Tết tông nâu: lựa chọn cho người đã chán đỏ",
       "banDich": {
         "en": 0,
         "ko": 0,

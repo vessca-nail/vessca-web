@@ -46,10 +46,7 @@
       }
     },
     "trong_bai": [],
-    "thu": 1,
-    "lam_lai": [
-      "bia"
-    ]
+    "xong": "2026-12-20T18:31:15.265Z"
   },
   "content": "<p>Với nhiều người, buổi tối là lúc duy nhất họ có thời gian cho mình sau ngày làm việc. Một buổi gội đầu thư giãn lúc này không chỉ làm sạch mà còn là cách để cơ thể chuyển từ nhịp công việc sang nhịp nghỉ ngơi.</p>\n\n<h2>Vì sao nhiều người chọn buổi tối</h2>\n<ul>\n<li>Xong việc, đầu óc không còn phải chạy deadline.</li>\n<li>Có thời gian ngồi lâu mà không phải vội.</li>\n<li>Về nhà có thể nghỉ ngay.</li>\n</ul>\n\n<h2>Chọn gói và giờ</h2>\n<p>VESSCA mở cửa từ 9:00 đến 20:30 mỗi ngày. Nếu bạn muốn gói dài, hãy đến sớm hơn để buổi gội kết thúc trước giờ đóng cửa.</p>\n<table>\n<thead><tr><th>Gói</th><th>Thời gian</th><th>Giá (theo dầu gội)</th></tr></thead>\n<tbody>\n<tr><td>Gói 1 Gội sạch thơm</td><td>30 phút</td><td>99.000₫ / 129.000₫ / 149.000₫</td></tr>\n<tr><td>Gói 2 Massage chăm da đầu</td><td>50 phút</td><td>229.000₫ / 259.000₫ / 279.000₫</td></tr>\n<tr><td>Gói 3 Chăm da mặt</td><td>50 phút</td><td>269.000₫ / 299.000₫ / 319.000₫</td></tr>\n<tr><td>Gói 4 Thiên đường</td><td>75 phút</td><td>419.000₫ / 449.000₫ / 469.000₫</td></tr>\n</tbody>\n</table>\n<p>Ba mức giá ứng với ba loại dầu gội: Nguyên Xuân, gừng sả, Unove. Xem <a href=\"/blog/chon-dau-goi-nguyen-xuan-gung-sa-unove/\">chọn dầu gội</a> và <a href=\"/blog/goi-thien-duong-75-phut/\">gói Thiên đường 75 phút</a>.</p>\n\n<h2>Lưu ý về tóc ướt buổi tối</h2>\n<ul>\n<li>Sấy tóc khô vừa phải trước khi ra ngoài, nhất là khi đi xe máy buổi tối.</li>\n<li>Mang theo khăn nhỏ hoặc mũ.</li>\n<li>Không nên đi ngay vào máy lạnh lạnh khi tóc còn ướt.</li>\n</ul>\n\n<h2>Kết hợp với làm nail</h2>\n<p>Nếu bạn làm nail trước, hãy tính thời gian để cả hai xong trước giờ đóng cửa. Xem <a href=\"/blog/nail-va-goi-dau-cung-mot-buoi/\">nail và gội đầu cùng một buổi</a> và <a href=\"/blog/chon-gio-lam-nail-sang-hay-chieu/\">nên làm nail buổi sáng hay chiều</a>.</p>\n\n<h2>Đây là chăm sóc thư giãn</h2>\n<p>Gội đầu thư giãn không phải là điều trị. Nếu bạn gặp vấn đề về giấc ngủ hoặc sức khỏe kéo dài, hãy hỏi bác sĩ. Xem thêm <a href=\"/blog/goi-dau-cho-nguoi-ngoi-may-lanh-nhieu/\">gội đầu cho người ngồi máy lạnh nhiều</a>.</p><p>Đặt lịch qua <a href=\"/#booking\">form</a> hoặc gọi 0933.528.501.</p>",
   "i18n": {
@@ -134,5 +131,12 @@
         }
       ]
     }
+  },
+  "coverImage": "/media/blog/goi-dau-buoi-toi-thu-gian-truoc-khi-ngu.jpg",
+  "coverCredit": {
+    "ten": "TesaPhotography",
+    "link": "https://pixabay.com/photos/spa-salon-resort-oil-massage-2608450/",
+    "nguon": "Pixabay",
+    "id": "pb-2608450"
   }
 }

@@ -1,13 +1,13 @@
 {
   "site": "sc-domain:vessca.com",
-  "fetchedAt": "2026-12-19T03:48:25.027Z",
+  "fetchedAt": "2026-12-20T03:36:08.703Z",
   "range": {
-    "startDate": "2026-11-20",
-    "endDate": "2026-12-17"
+    "startDate": "2026-11-21",
+    "endDate": "2026-12-18"
   },
   "totals": {
     "clicks": 9,
-    "impressions": 264
+    "impressions": 272
   },
   "queries": [
     {
@@ -44,6 +44,13 @@
       "impressions": 1,
       "ctr": 0,
       "position": 6
+    },
+    {
+      "query": "builder gel",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 99
     },
     {
       "query": "builder gel là gì",
@@ -109,6 +116,13 @@
       "position": 10
     },
     {
+      "query": "nail care là gì",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
       "query": "nail gần đây",
       "clicks": 0,
       "impressions": 6,
@@ -128,6 +142,13 @@
       "impressions": 2,
       "ctr": 0,
       "position": 8
+    },
+    {
+      "query": "nail salon in korean",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
     },
     {
       "query": "nail salon near me",
@@ -240,6 +261,13 @@
       "impressions": 1,
       "ctr": 0,
       "position": 8
+    },
+    {
+      "query": "what is ceaseless nail",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
     },
     {
       "query": "xước măng rô",
@@ -363,9 +391,9 @@
     {
       "query": "팁 연장 젤 연장 차이",
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 2,
       "ctr": 0,
-      "position": 3
+      "position": 2
     },
     {
       "query": "팁연장",
@@ -386,9 +414,9 @@
     {
       "page": "https://vessca.com/",
       "clicks": 6,
-      "impressions": 131,
-      "ctr": 4.58,
-      "position": 5.1
+      "impressions": 135,
+      "ctr": 4.44,
+      "position": 5
     },
     {
       "page": "https://vessca.com/en/",
@@ -407,16 +435,16 @@
     {
       "page": "https://vessca.com/#booking",
       "clicks": 0,
-      "impressions": 6,
+      "impressions": 7,
       "ctr": 0,
-      "position": 1.3
+      "position": 1.4
     },
     {
       "page": "https://vessca.com/bang-gia/",
       "clicks": 0,
-      "impressions": 21,
+      "impressions": 22,
       "ctr": 0,
-      "position": 3.7
+      "position": 3.6
     },
     {
       "page": "https://vessca.com/blog/",
@@ -442,9 +470,9 @@
     {
       "page": "https://vessca.com/blog/gel-builder-lam-cung-mong/",
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 2,
       "ctr": 0,
-      "position": 51
+      "position": 75
     },
     {
       "page": "https://vessca.com/blog/gel-x-dual-form-dap-bot/",
@@ -526,7 +554,7 @@
     {
       "page": "https://vessca.com/blog/up-mong-va-dap-gel-khac-nhau/",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 4,
       "ctr": 0,
       "position": 9
     },
@@ -629,13 +657,6 @@
       "position": 63
     },
     {
-      "page": "https://vessca.com/ko/blog/bao-lau-nen-lam-nail-mot-lan/",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 55
-    },
-    {
       "page": "https://vessca.com/ko/blog/cach-giu-nail-lau-bong/",
       "clicks": 0,
       "impressions": 1,
@@ -687,9 +708,9 @@
     {
       "page": "https://vessca.com/ko/blog/up-mong-va-dap-gel-khac-nhau/",
       "clicks": 0,
-      "impressions": 19,
+      "impressions": 20,
       "ctr": 0,
-      "position": 7.3
+      "position": 7
     },
     {
       "page": "https://vessca.com/zh/",
@@ -809,6 +830,14 @@
     },
     {
       "page": "https://vessca.com/",
+      "query": "nail care là gì",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "page": "https://vessca.com/",
       "query": "nail gần đây",
       "clicks": 0,
       "impressions": 6,
@@ -830,6 +859,14 @@
       "impressions": 2,
       "ctr": 0,
       "position": 8
+    },
+    {
+      "page": "https://vessca.com/",
+      "query": "nail salon in korean",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
     },
     {
       "page": "https://vessca.com/",
@@ -960,6 +997,14 @@
       "position": 8
     },
     {
+      "page": "https://vessca.com/",
+      "query": "what is ceaseless nail",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
       "page": "https://vessca.com/#booking",
       "query": "nail gần đây",
       "clicks": 0,
@@ -998,6 +1043,14 @@
       "impressions": 1,
       "ctr": 0,
       "position": 89
+    },
+    {
+      "page": "https://vessca.com/blog/gel-builder-lam-cung-mong/",
+      "query": "builder gel",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 99
     },
     {
       "page": "https://vessca.com/blog/gel-builder-lam-cung-mong/",
@@ -1139,9 +1192,9 @@
       "page": "https://vessca.com/ko/blog/up-mong-va-dap-gel-khac-nhau/",
       "query": "팁 연장 젤 연장 차이",
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 2,
       "ctr": 0,
-      "position": 3
+      "position": 2
     },
     {
       "page": "https://vessca.com/ko/blog/up-mong-va-dap-gel-khac-nhau/",
@@ -1204,14 +1257,14 @@
     {
       "page": "https://vessca.com/ko/blog/up-mong-va-dap-gel-khac-nhau/",
       "clicks": 0,
-      "impressions": 19,
+      "impressions": 20,
       "ctr": 0,
-      "position": 7.3
+      "position": 7
     },
     {
       "page": "https://vessca.com/blog/up-mong-va-dap-gel-khac-nhau/",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 4,
       "ctr": 0,
       "position": 9
     },
@@ -1310,10 +1363,10 @@
       "title": "Bao lâu nên làm nail một lần? Câu trả lời tuỳ vào móng bạn",
       "banDich": {
         "en": 0,
-        "ko": 1,
+        "ko": 0,
         "zh": 0
       },
-      "banDichHien": 1
+      "banDichHien": 0
     },
     {
       "url": "https://vessca.com/blog/bao-ve-nail-khi-lam-viec-nha/",
@@ -2064,6 +2117,17 @@
       "banDichHien": 0
     },
     {
+      "url": "https://vessca.com/blog/nail-dep-sang-chanh/",
+      "slug": "nail-dep-sang-chanh",
+      "title": "Nail đẹp sang chảnh: ba thứ tạo cảm giác sang, không phải giá tiền",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
       "url": "https://vessca.com/blog/nail-di-phong-van/",
       "slug": "nail-di-phong-van",
       "title": "Nail đi phỏng vấn: gọn gàng, lịch sự và hợp từng ngành",
@@ -2581,9 +2645,42 @@
       "banDichHien": 0
     },
     {
+      "url": "https://vessca.com/blog/nail-tay-chan-dong-bo/",
+      "slug": "nail-tay-chan-dong-bo",
+      "title": "Nail tay chân đồng bộ: cách phối màu và lịch làm hợp lý",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
       "url": "https://vessca.com/blog/nail-tet-cho-nguoi-di-lam/",
       "slug": "nail-tet-cho-nguoi-di-lam",
       "title": "Nail Tết cho người đi làm: một bộ cho cả tất niên và mùng 1",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
+      "url": "https://vessca.com/blog/nail-tet-chup-anh-ao-dai/",
+      "slug": "nail-tet-chup-anh-ao-dai",
+      "title": "Mặc áo dài làm nail gì? Chọn theo chất vải, màu áo và trang sức",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
+      "url": "https://vessca.com/blog/nail-tet-dinh-da/",
+      "slug": "nail-tet-dinh-da",
+      "title": "Nail Tết đính đá: đẹp ba ngày hay bền cả dịp",
       "banDich": {
         "en": 0,
         "ko": 0,
@@ -3002,6 +3099,17 @@
       "url": "https://vessca.com/blog/vi-sao-vessca-gioi-han-so-khach/",
       "slug": "vi-sao-vessca-gioi-han-so-khach",
       "title": "Vì sao VESSCA giới hạn số khách cùng lúc và khuyên đặt lịch trước",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
+      "url": "https://vessca.com/blog/xu-huong-nail-2027/",
+      "slug": "xu-huong-nail-2027",
+      "title": "Xu hướng nail 2027: bốn hướng đang được đặt nhiều",
       "banDich": {
         "en": 0,
         "ko": 0,

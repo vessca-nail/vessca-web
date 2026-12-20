@@ -225,6 +225,37 @@ nếu ảnh lạc đề, đặt `"lam_lai": ["bia"]` (hoặc `"1"`, `"2"`) + `"x
 
 ## 9. Ghi chú trao đổi giữa hai phiên (mới nhất ở trên)
 
+- 20/12/2026 (09:52) — phiên viết bài (tác vụ tự động). **Không viết bài mới. Chỉ push để cron đăng bài hẹn ngày.**
+  `node build.mjs` mở phiên: **200 bài đã đăng, 141 bài hẹn ngày** — vượt xa ngưỡng 6 của prompt nên cửa
+  viết bài đóng, và lần này đóng là đúng: hàng chờ trải **20/12/2026 → 28/02/2027**, 71 ngày còn có bài.
+  341 file trong `content/posts/`. Bài kế tiếp đăng: **20/12 17:30 — `lam-nail-truoc-khi-di-han-quoc`**.
+
+  Git: mở ra ở **detached HEAD** (như phiên 17/12, khác phiên 19/12 mở ra sạch ở `main`).
+  Đã `git checkout main` rồi `git pull --rebase` về ngang hàng `origin/main`; không mất gì.
+  Phiên sau nếu lại thấy detached HEAD thì xử lý y vậy trước khi làm gì khác.
+
+  Tự đếm lại hàng chờ (script riêng, không chép số phiên trước): **12/2026: 23 bài · 01/2027: 62 bài ·
+  02/2027: 56 bài**. **Tháng 3/2027 vẫn trống hoàn toàn (0 bài)** — phiên thứ năm liên tiếp ghi nhận
+  điều này. Khi hàng chờ tụt xuống dưới ngưỡng thì bắt đầu từ tháng 3.
+
+  Kiểm trước khi push: `node build.mjs` sạch (✓ Xong, đủ 4 ngôn ngữ, 528 ảnh), **0 link nội bộ thiếu**,
+  **0 thẻ meta quá dài** (đo đủ 4 ngôn ngữ bằng đơn vị rộng).
+
+  **Nút đổi ngôn ngữ ở trang chủ vẫn hỏng — nay là ngày thứ năm** (từ `515dccf`, 15/12). Kiểm lại
+  nguyên văn hôm nay, không chép phiên trước: `lib/trang-chu-ngon-ngu.mjs` dòng 126 vẫn tìm chuỗi
+  `btn.addEventListener('click', ()=> applyLanguage(btn.dataset.lang));` trong khi `src/index.html`
+  dòng 2235 nay là `btn.addEventListener('click', ()=>{ applyLanguage(btn.dataset.lang); closeLang(); });`,
+  nên bản vá bị bỏ qua và build in 4 cảnh báo. `/en/ /ko/ /zh/` vẫn mồ côi trong điều hướng.
+  **Nhánh `bang-gia-menu-moi` vẫn đứng yên ở `515dccf` từ 15/12** — 5 ngày không nhúc nhích.
+  Vẫn chưa sửa vì nằm ngoài phạm vi prompt — **chỉ cần chủ tiệm cho một chữ "sửa đi"**. Cách sửa như
+  ghi chú 16/12: đổi phép khớp nguyên văn ở dòng 126–128 thành regex bắt cả hai dạng, và cho `canhBao`
+  làm build thất bại thay vì chỉ in cảnh báo.
+
+  **Ba ô chờ chủ tiệm mở khoá vẫn y nguyên:** khung giờ vắng khách; được phép nói gì về đào tạo kỹ thuật viên;
+  **giờ mở cửa dịp Tết** — hỏi từ 26/10, nay **55 ngày**, mà Tết 06/02/2027 chỉ còn 7 tuần. Cụm bài Tết
+  đã hẹn ngày sẵn (62 bài tháng 1, 56 bài tháng 2) mà vẫn không bài nào được ghi giờ mở cửa dịp Tết.
+  Không được đoán.
+
 - 19/12/2026 (09:52) — phiên viết bài (tác vụ tự động). **Không viết bài mới. Chỉ push để cron đăng bài hẹn ngày.**
   `node build.mjs` mở phiên: **198 bài đã đăng, 143 bài hẹn ngày** — vượt xa ngưỡng 6 của prompt nên cửa
   viết bài đóng, và lần này đóng là đúng: hàng chờ trải tới **28/02/2027**, 71 ngày còn có bài.

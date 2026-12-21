@@ -46,10 +46,7 @@
       }
     },
     "trong_bai": [],
-    "thu": 1,
-    "lam_lai": [
-      "bia"
-    ]
+    "xong": "2026-12-21T06:31:15.222Z"
   },
   "content": "<p>Khi muốn móng dài hơn hoặc muốn nhanh chóng có bộ nail hoàn chỉnh, bạn sẽ gặp hai lựa chọn phổ biến: móng giả dán (press-on) và Gel X. Chúng đều mang lại độ dài nhưng khác nhau về độ bền, cách gắn và trải nghiệm.</p>\n\n<h2>Móng giả dán (press-on)</h2>\n<ul>\n<li>Là bộ móng làm sẵn, dán lên móng thật bằng keo hoặc miếng dán.</li>\n<li>Nhanh, tiện, có thể tự dán tại nhà.</li>\n<li>Độ bền ngắn hơn, thích hợp cho dịp ngắn ngày như sự kiện, chụp ảnh.</li>\n<li>Dễ tháo nhưng keo có thể ảnh hưởng móng nếu bóc mạnh.</li>\n</ul>\n\n<h2>Gel X</h2>\n<ul>\n<li>Là phần móng mềm (soft gel tip) gắn lên móng thật bằng gel, sau đó hơ đèn và hoàn thiện form, màu.</li>\n<li>Bám chắc và bền hơn, dùng được vài tuần giống bộ gel thường.</li>\n<li>Tháo bằng cách phá gel tại tiệm.</li>\n<li>Phù hợp khi bạn muốn móng dài hơn trong thời gian dài hơn.</li>\n</ul>\n<p>Xem thêm <a href=\"/blog/gel-x-dual-form-dap-bot/\">Gel X, dual form, đắp bột</a>.</p>\n\n<h2>Bảng so sánh</h2>\n<table>\n<thead><tr><th>Tiêu chí</th><th>Móng giả dán</th><th>Gel X</th></tr></thead>\n<tbody>\n<tr><td>Cách gắn</td><td>Keo, miếng dán</td><td>Gel, hơ đèn</td></tr>\n<tr><td>Độ bền</td><td>Ngắn, vài ngày</td><td>Vài tuần</td></tr>\n<tr><td>Thời gian</td><td>Nhanh</td><td>Lâu hơn, cần làm tại tiệm</td></tr>\n<tr><td>Tháo</td><td>Bóc, ngâm</td><td>Phá gel tại tiệm</td></tr>\n<tr><td>Phù hợp</td><td>Dịp ngắn, thử mẫu</td><td>Dùng lâu dài</td></tr>\n</tbody>\n</table>\n\n<h2>Giá tham khảo tại VESSCA</h2>\n<ul>\n<li>Úp móng: 130.000₫.</li>\n<li>Gel X: 190.000₫.</li>\n<li>Đắp gel: 250.000₫ đến 300.000₫; dual form: 350.000₫ đến 400.000₫.</li>\n<li>Phá gel: 30.000₫ đến 60.000₫.</li>\n</ul>\n<p>Giá chỉ là phần tạo form và chưa gồm phần sơn màu. Xem <a href=\"/blog/nail-mau-gi-hop-tong-da/\">chọn màu</a> và <a href=\"/blog/doc-bang-gia-nail-thong-minh-nam-cau-hoi/\">đọc bảng giá nail thông minh</a>.</p>\n\n<h2>Khi nào nên chọn gì</h2>\n<ul>\n<li>Cần nhanh, chỉ vài ngày: móng giả dán.</li>\n<li>Muốn móng dài bền nhiều tuần: Gel X hoặc dual form.</li>\n<li>Móng thật yếu, hay gãy: hỏi kỹ thuật viên về tạo cầu móng hoặc đắp gel. Xem <a href=\"/blog/tao-cau-mong-la-gi/\">tạo cầu móng là gì</a>.</li>\n</ul>\n\n<h2>Lưu ý chung</h2>\n<p>Dù chọn cách nào, đừng bóc hay cậy mạnh khi tháo. Khi nghi ngờ, hãy để kỹ thuật viên xử lý. Xem <a href=\"/blog/pha-gel-thao-gel-gia-bao-nhieu-tai-tiem/\">phá gel giá bao nhiêu</a>.</p><p>Đặt lịch qua <a href=\"/#booking\">form</a> hoặc gọi 0933.528.501.</p>",
   "i18n": {
@@ -134,5 +131,12 @@
         }
       ]
     }
+  },
+  "coverImage": "/media/blog/keo-dan-mong-gia-khac-gel-x-the-nao.jpg",
+  "coverCredit": {
+    "ten": "MariaGodfrida",
+    "link": "https://pixabay.com/photos/feather-kudos-hand-girl-1079258/",
+    "nguon": "Pixabay",
+    "id": "pb-1079258"
   }
 }

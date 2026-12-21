@@ -177,10 +177,18 @@
   }
   .hero-content h1 em{font-style:italic;font-weight:400;}
   .hero-sub{max-width:280px;font-size:14px;color:#E0E0E0;text-align:right;}
+  /* Hai lối đi ở đầu trang chủ. Thêm 21/12/2026: suốt 28 ngày có 40 trong 69
+     lượt bấm là đi tìm bảng giá, mà đầu trang trước đó chỉ có nút "Đặt lịch".
+     Khách phải mở menu hoặc cuộn xuống mới thấy giá. */
+  .hero-acts{
+    display:flex;gap:20px;align-items:center;margin-top:16px;
+    justify-content:flex-end;flex-wrap:wrap;
+  }
   .hero-sub .cta{
-    display:inline-block;margin-top:16px;font-size:13px;letter-spacing:0.06em;
+    display:inline-block;font-size:13px;letter-spacing:0.06em;
     border-bottom:1px solid #E0E0E0;padding-bottom:4px;
   }
+  .hero-sub .cta-gia{border-bottom-color:var(--gold-light);color:#FFFFFF;}
 
   /* ---------- SECTION SHELL ---------- */
   section{padding:140px 0;}
@@ -464,6 +472,12 @@
     background:var(--gold);color:var(--ink);padding:11px 22px;font-size:13px;letter-spacing:0.03em;
     text-decoration:none;white-space:nowrap;
   }
+  /* Thêm 21/12/2026 cùng lý do với .hero-acts: bảng giá là thứ khách bấm
+     nhiều nhất, thanh dính đáy màn hình trước đó chỉ có nút đặt lịch. */
+  .sticky-cta .sc-acts{display:flex;gap:10px;align-items:center;}
+  .sticky-cta .sc-gia{
+    background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,.55);padding:10px 16px;
+  }
 
   /* ---------- FOOTER ---------- */
   footer{padding:100px 0 50px;}
@@ -500,6 +514,7 @@
     .nav .mark .mark-tag,.nav .mark .mark-name{white-space:nowrap;}
     .hero-content{flex-direction:column;align-items:flex-start;gap:22px;left:24px;right:24px;bottom:44px;}
     .hero-sub{text-align:left;max-width:100%;}
+    .hero-acts{justify-content:flex-start;gap:18px;}
     section{padding:88px 0;}
     .head-row{grid-template-columns:1fr;gap:20px;}
     .head-row p{justify-self:start;text-align:left;}
@@ -544,6 +559,10 @@
   @media(max-width:480px){
     /* điện thoại: nút Đặt lịch đã có ở thanh dính đáy màn hình → ẩn trên nav để logo không bị đè */
     .nav-cta .nav-book-link{display:none;}
+    /* thanh dính nay có hai nút → giấu tên tiệm cho đủ chỗ (tên đã có ở nav) */
+    .sticky-cta > span{display:none;}
+    .sticky-cta{justify-content:center;}
+    .sticky-cta .sc-acts{width:100%;justify-content:center;}
   }
   @media(max-width:350px){
     .nav .mark .mark-tag{display:none;}
@@ -820,7 +839,10 @@
     </div>
     <div class="hero-sub">
       <span data-i18n="hero.sub">Không gian riêng tư, kỹ thuật viên tay nghề cao, trải nghiệm như một khách mời — không phải một lượt khách.</span>
-      <a href="#booking" class="cta" data-i18n="hero.cta">Đặt lịch của bạn</a>
+      <span class="hero-acts">
+        <a href="/bang-gia/" class="cta cta-gia" data-cm-link data-tk="Ảnh đầu: xem bảng giá" data-i18n="hero.ctaGia">Xem bảng giá</a>
+        <a href="#booking" class="cta" data-i18n="hero.cta">Đặt lịch của bạn</a>
+      </span>
     </div>
   </div>
 </section>
@@ -1332,7 +1354,10 @@
 <!-- ---------- STICKY MOBILE CTA ---------- -->
 <div class="sticky-cta" id="stickyCta">
   <span>VESSCA Korean Nail Lounge</span>
-  <a href="#booking" data-i18n="nav.booking">Đặt lịch</a>
+  <span class="sc-acts">
+    <a class="sc-gia" href="/bang-gia/" data-tk="Thanh dính: bảng giá" data-i18n="nav.prices">Bảng giá</a>
+    <a href="#booking" data-i18n="nav.booking">Đặt lịch</a>
+  </span>
 </div>
 
 <script>
@@ -1364,6 +1389,7 @@
     "hero.title": "Chăm chút từng<br><em>đường nét</em>, chuẩn mực Hàn Quốc.",
     "hero.sub": "Không gian riêng tư, kỹ thuật viên tay nghề cao, trải nghiệm như một khách mời — không phải một lượt khách.",
     "hero.cta": "Đặt lịch của bạn",
+    "hero.ctaGia": "Xem bảng giá",
     "stats.1": "Đánh giá trên Google",
     "stats.2b": "Hàn Quốc",
     "stats.2": "Kỹ thuật và chứng chỉ nail Hàn",
@@ -1565,6 +1591,7 @@
     "hero.title": "Every <em>line</em> considered,<br>Korean standards throughout.",
     "hero.sub": "A private space, skilled technicians, an experience built around you as a guest — not just another appointment.",
     "hero.cta": "Book your visit",
+    "hero.ctaGia": "See prices",
     "stats.1": "Google rating",
     "stats.2b": "Korea",
     "stats.2": "Korean nail technique & certification",
@@ -1766,6 +1793,7 @@
     "hero.title": "모든 <em>라인</em>을 섬세하게,<br>한국식 기준 그대로.",
     "hero.sub": "프라이빗한 공간, 숙련된 디자이너, 한 분 한 분을 위한 시간 — 예약 목록의 한 명이 아니라 손님으로 모십니다.",
     "hero.cta": "예약하기",
+    "hero.ctaGia": "가격표 보기",
     "stats.1": "구글 평점",
     "stats.2b": "한국",
     "stats.2": "한국 네일 기술·자격증",
@@ -1967,6 +1995,7 @@
     "hero.title": "精雕細琢每一處<em>線條</em>，<br>韓式美甲標準。",
     "hero.sub": "私密空間，資深技師，把每一位客人當作貴賓對待——而不只是排隊中的一位。",
     "hero.cta": "立即預約",
+    "hero.ctaGia": "查看價目表",
     "stats.1": "Google 評分",
     "stats.2b": "韓國",
     "stats.2": "韓式美甲技術與證書",

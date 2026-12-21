@@ -758,15 +758,35 @@ export function thongKePage(tk) {
     if (/^\/(en|ko|zh)\/?$/.test(p)) return `Trang chủ (${p.replace(/\//g, '').toUpperCase()})`;
     return p;
   };
-  const bang = (tieuDe, rows, nhan = (k) => k, cotKhach = true, rong = '') => {
+  // `cotThem` là cột phụ không bắt buộc, trả về HTML cho từng dòng (hoặc chuỗi
+  // rỗng). Thêm 21/12/2026 để bảng "Khách đến từ đâu" nói được độ sâu, xem
+  // chú thích ở `doSau` bên dưới.
+  const bang = (tieuDe, rows, nhan = (k) => k, cotKhach = true, rong = '', cotThem = null) => {
+    // Thiếu bảng nào thì hiện "chưa có dữ liệu", đừng để vỡ cả trang. Sửa
+    // 21/12/2026: `functions/admin/[[path]].js` dòng 128 truyền một đối tượng
+    // chỉ có {soNgay,tu,tong} khi thiếu binding BOOKINGS, và trang vỡ ở đây.
+    rows = Array.isArray(rows) ? rows : [];
     const max = Math.max(1, ...rows.map((r) => r.n));
     return `<div class="card tk-c${rong}"><h2>${tieuDe}</h2>${
       rows.length
         ? `<table class="tk-t">${rows
-            .map((r) => `<tr><td class="tk-k">${esc(nhan(r.k))}<span class="tk-b" style="width:${Math.round((r.n / max) * 100)}%"></span></td><td class="tk-n">${so(r.n)}</td>${cotKhach ? `<td class="tk-n muted">${so(r.kh)} người</td>` : ''}</tr>`)
+            .map((r) => `<tr><td class="tk-k">${esc(nhan(r.k))}<span class="tk-b" style="width:${Math.round((r.n / max) * 100)}%"></span></td><td class="tk-n">${so(r.n)}</td>${cotKhach ? `<td class="tk-n muted">${so(r.kh)} người</td>` : ''}${cotThem ? `<td class="tk-n muted">${cotThem(r)}</td>` : ''}</tr>`)
             .join('')}</table>`
         : '<p class="muted">Chưa có dữ liệu.</p>'
     }</div>`;
+  };
+  // Số trang một người xem trung bình, tính cho từng nguồn khách.
+  //
+  // Vì sao cần: ngày 20–21/12/2026 web nhận 238 lượt xem của 224 người — đông
+  // hơn cả 26 ngày trước đó cộng lại — nhưng chỉ có 5 lượt bấm nút, trong khi
+  // 351 lượt xem của những ngày còn lại cho 64 lượt bấm. Nhìn hai cột "lượt
+  // xem" và "người" thì đợt đó trông như một thắng lợi lớn. Chia ra mới thấy
+  // mỗi người xem đúng 1 trang rồi đi. Cột này để lần sau nhìn là biết ngay.
+  const doSau = (r) => {
+    if (!r.kh || !r.n) return '';
+    const x = r.n / r.kh;
+    const s = `${x.toFixed(1).replace('.', ',')} trang/người`;
+    return x < 1.2 ? `<b style="color:#B4662F">${s}</b>` : s;
   };
   const t = tk.tong || {};
   const nut = Object.fromEntries((tk.nut || []).map((r) => [r.k, r.n]));
@@ -1027,7 +1047,7 @@ ${bang(im, false)}` : ''}</div>`;
 <div class="card" style="margin-bottom:14px"><h2>Lượt xem theo ngày</h2>${ngay.length ? `<div class="tk-chart">${cot}</div>` : '<p class="muted">Chưa có dữ liệu.</p>'}</div>
 <div class="tk-g2">
   ${bang('Thiết bị', tk.thietBi)}
-  ${bang('Khách đến từ đâu', tk.nguon)}
+  ${bang('Khách đến từ đâu', tk.nguon, (k) => k, true, ' tk-w', doSau)}
   ${bang('Nút được bấm', tk.nut, (k) => k, true)}
   ${bang('Trang được xem nhiều', tk.trang, tenTrang)}
   ${bang('Quốc gia', tk.quocGia, (k) => QG[k] || k)}
@@ -1036,6 +1056,15 @@ ${bang(im, false)}` : ''}</div>`;
   ${bang('Trình duyệt / ứng dụng', tk.trinhDuyet)}
 </div>
 <div class="card" style="margin-top:14px"><h2>Đọc bảng "Khách đến từ đâu" cho đúng</h2>
+  <p><b>Cột "trang/người" (thêm 21/12/2026) quan trọng hơn cột số người.</b> Nó là số
+    trang trung bình một người xem trước khi rời web. <b>Khoảng 1,0 trang/người nghĩa là
+    họ mở trang chủ, nhìn một cái rồi đi</b> — nguồn đó đang đưa sang người bấm cho biết,
+    không phải người đi tìm tiệm nail. Từ 1,5 trở lên là có người thật sự xem. Số bị
+    <b style="color:#B4662F">tô màu</b> khi dưới 1,2.</p>
+  <p class="muted">Vì sao thêm: hai ngày 20–21/12/2026 web nhận 238 lượt xem của 224 người,
+    đông hơn cả 26 ngày trước đó cộng lại, nhưng chỉ có 5 lượt bấm nút — còn 351 lượt xem
+    của những ngày còn lại cho tới 64 lượt bấm. Nhìn riêng cột lượt xem thì đợt đó trông
+    như thắng lớn.</p>
   <p>Từ 30/11/2026 bảng này tách <b>Google Tìm kiếm</b> và <b>Google Maps</b> ra làm hai dòng (trước đó gộp chung một chữ "Google", nên không biết bản đồ đưa sang bao nhiêu người). Số của những ngày trước 30/11 vẫn nằm ở dòng "Google" cũ.</p>
   <p><b>Dòng "Vào thẳng" rất có thể phần lớn là khách từ Google Maps.</b> Ứng dụng bản đồ trên điện thoại mở link mà không nói cho web biết khách đến từ đâu, nên những lượt đó rơi vào "Vào thẳng" chứ không vào dòng Google Maps.</p>
   <p>Muốn biết chắc bản đồ đưa sang bao nhiêu khách thì <b>sửa link website trong hồ sơ Google Business</b> thành <code>https://vessca.com/?nguon=ban-do</code>. Từ lúc đó mọi khách bấm từ bản đồ sẽ hiện thành dòng <b>"Google Maps (hồ sơ tiệm)"</b>. Đây là việc trên tài khoản Google nên phải chủ tiệm tự làm.</p>

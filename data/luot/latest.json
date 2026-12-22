@@ -1,52 +1,52 @@
 {
- "dungLuc": "2026-12-21T00:31:14.376Z",
+ "dungLuc": "2026-12-22T00:31:14.465Z",
  "cuaSo": {
   "soNgay": 28,
-  "tu": "2026-11-24",
-  "den": "2026-12-21"
+  "tu": "2026-11-25",
+  "den": "2026-12-22"
  },
  "tong": {
-  "xem": 589,
-  "khach": 382,
-  "bam": 69
+  "xem": 792,
+  "khach": 572,
+  "bam": 77
  },
  "saiGon": {
-  "xem": 383,
-  "khach": 227,
-  "bam": 60
+  "xem": 493,
+  "khach": 327,
+  "bam": 66
  },
  "don": {
-  "trongKy": 15,
+  "trongKy": 14,
   "tatCa": 20,
   "coDauVet": 4,
   "saiGon": 4,
-  "khongDauVet": 11
+  "khongDauVet": 10
  },
  "nguon": [
   {
    "k": "Thẻ: fb",
-   "n": 192,
-   "kh": 189
+   "n": 359,
+   "kh": 353
   },
   {
    "k": "Vào thẳng",
-   "n": 130,
-   "kh": 77
-  },
-  {
-   "k": "Facebook",
-   "n": 62,
-   "kh": 35
+   "n": 141,
+   "kh": 84
   },
   {
    "k": "Thẻ: ig",
-   "n": 46,
-   "kh": 40
+   "n": 64,
+   "kh": 55
+  },
+  {
+   "k": "Facebook",
+   "n": 64,
+   "kh": 37
   },
   {
    "k": "Instagram",
-   "n": 24,
-   "kh": 13
+   "n": 25,
+   "kh": 14
   },
   {
    "k": "Google Tìm kiếm",
@@ -70,13 +70,13 @@
   },
   {
    "k": "Thẻ: zalo",
-   "n": 2,
-   "kh": 2
+   "n": 3,
+   "kh": 3
   },
   {
    "k": "Công cụ tìm kiếm khác",
-   "n": 2,
-   "kh": 2
+   "n": 3,
+   "kh": 3
   },
   {
    "k": "teams.public.onecdn.static.microsoft",
@@ -87,13 +87,13 @@
  "trang": [
   {
    "k": "/",
-   "n": 353,
-   "kh": 301
+   "n": 547,
+   "kh": 486
   },
   {
    "k": "/bang-gia/",
-   "n": 119,
-   "kh": 60
+   "n": 125,
+   "kh": 64
   },
   {
    "k": "/en/bang-gia/",
@@ -122,6 +122,11 @@
   },
   {
    "k": "/zh/bang-gia/",
+   "n": 2,
+   "kh": 2
+  },
+  {
+   "k": "/blog/nail-noel-di-lam-don-gian/",
    "n": 2,
    "kh": 2
   },
@@ -204,18 +209,18 @@
    "k": "/ko/blog/",
    "n": 1,
    "kh": 1
-  },
-  {
-   "k": "/en/goi-dau/",
-   "n": 1,
-   "kh": 1
   }
  ],
  "nut": [
   {
    "k": "Menu: Bảng giá",
-   "n": 20,
-   "kh": 18
+   "n": 21,
+   "kh": 19
+  },
+  {
+   "k": "Nút đặt lịch",
+   "n": 9,
+   "kh": 8
   },
   {
    "k": "Mở trang bảng giá",
@@ -223,14 +228,19 @@
    "kh": 8
   },
   {
-   "k": "Nút đặt lịch",
-   "n": 8,
-   "kh": 7
-  },
-  {
    "k": "Bảng giá: Đặt lịch",
    "n": 7,
    "kh": 7
+  },
+  {
+   "k": "Đổi ngôn ngữ: ko",
+   "n": 4,
+   "kh": 3
+  },
+  {
+   "k": "Đầu trang: Instagram",
+   "n": 4,
+   "kh": 4
   },
   {
    "k": "Gửi đặt lịch",
@@ -248,11 +258,6 @@
    "kh": 2
   },
   {
-   "k": "Đầu trang: Instagram",
-   "n": 3,
-   "kh": 3
-  },
-  {
    "k": "Đầu trang: Facebook",
    "n": 2,
    "kh": 2
@@ -263,7 +268,12 @@
    "kh": 2
   },
   {
-   "k": "Đổi ngôn ngữ: ko",
+   "k": "Ảnh đầu: xem bảng giá",
+   "n": 1,
+   "kh": 1
+  },
+  {
+   "k": "Thanh dính: bảng giá",
    "n": 1,
    "kh": 1
   },
@@ -301,8 +311,8 @@
  "nutSaiGon": [
   {
    "k": "Menu: Bảng giá",
-   "n": 17,
-   "kh": 17
+   "n": 18,
+   "kh": 18
   },
   {
    "k": "Mở trang bảng giá",
@@ -325,9 +335,19 @@
    "kh": 4
   },
   {
+   "k": "Đổi ngôn ngữ: ko",
+   "n": 3,
+   "kh": 2
+  },
+  {
    "k": "Đổi ngôn ngữ: en",
    "n": 3,
    "kh": 2
+  },
+  {
+   "k": "Đầu trang: Instagram",
+   "n": 3,
+   "kh": 3
   },
   {
    "k": "Chuẩn mực: mở bảng giá",
@@ -335,9 +355,9 @@
    "kh": 2
   },
   {
-   "k": "Đầu trang: Instagram",
-   "n": 2,
-   "kh": 2
+   "k": "Ảnh đầu: xem bảng giá",
+   "n": 1,
+   "kh": 1
   },
   {
    "k": "Đầu trang: Facebook",
@@ -378,8 +398,8 @@
  "thanhPho": [
   {
    "k": "Ho Chi Minh City",
-   "n": 383,
-   "kh": 227
+   "n": 493,
+   "kh": 327
   },
   {
    "k": "Miami",
@@ -393,8 +413,13 @@
   },
   {
    "k": "Biên Hòa",
-   "n": 12,
-   "kh": 10
+   "n": 15,
+   "kh": 13
+  },
+  {
+   "k": "Hanoi",
+   "n": 13,
+   "kh": 9
   },
   {
    "k": "Beijing",
@@ -402,8 +427,18 @@
    "kh": 12
   },
   {
-   "k": "Hanoi",
-   "n": 10,
+   "k": "Thủ Đức",
+   "n": 11,
+   "kh": 9
+  },
+  {
+   "k": "Gò Vấp",
+   "n": 8,
+   "kh": 6
+  },
+  {
+   "k": "Củ Chi",
+   "n": 7,
    "kh": 6
   },
   {
@@ -413,65 +448,50 @@
   },
   {
    "k": "Mỹ Tho",
+   "n": 6,
+   "kh": 6
+  },
+  {
+   "k": "Glenview",
+   "n": 6,
+   "kh": 6
+  },
+  {
+   "k": "Xuân Lộc",
    "n": 5,
    "kh": 5
   },
   {
-   "k": "Xuân Lộc",
-   "n": 4,
-   "kh": 4
-  },
-  {
-   "k": "Thủ Đức",
-   "n": 4,
-   "kh": 2
-  },
-  {
    "k": "Quận Bốn",
-   "n": 4,
+   "n": 5,
+   "kh": 5
+  },
+  {
+   "k": "Quận Bảy",
+   "n": 5,
    "kh": 4
-  },
-  {
-   "k": "Phan Thiết",
-   "n": 4,
-   "kh": 4
-  },
-  {
-   "k": "Gò Vấp",
-   "n": 4,
-   "kh": 3
-  },
-  {
-   "k": "Glenview",
-   "n": 4,
-   "kh": 4
-  },
-  {
-   "k": "Fort Worth",
-   "n": 4,
-   "kh": 3
   }
  ],
  "quocGia": [
   {
    "k": "VN",
-   "n": 507,
-   "kh": 326
+   "n": 703,
+   "kh": 509
   },
   {
    "k": "US",
-   "n": 53,
-   "kh": 28
+   "n": 57,
+   "kh": 32
   },
   {
    "k": "CN",
-   "n": 16,
-   "kh": 16
+   "n": 17,
+   "kh": 17
   },
   {
    "k": "IE",
-   "n": 4,
-   "kh": 4
+   "n": 5,
+   "kh": 5
   },
   {
    "k": "SE",
@@ -480,6 +500,11 @@
   },
   {
    "k": "KR",
+   "n": 1,
+   "kh": 1
+  },
+  {
+   "k": "JP",
    "n": 1,
    "kh": 1
   },
@@ -517,18 +542,18 @@
  "thietBi": [
   {
    "k": "Điện thoại",
-   "n": 460,
-   "kh": 327
+   "n": 651,
+   "kh": 508
   },
   {
    "k": "Máy tính",
-   "n": 88,
-   "kh": 43
+   "n": 91,
+   "kh": 46
   },
   {
    "k": "Máy tính bảng",
-   "n": 41,
-   "kh": 14
+   "n": 50,
+   "kh": 20
   }
  ],
  "theoNgay": [
@@ -864,8 +889,14 @@
   },
   {
    "ngay": "2026-12-21",
-   "xem": 59,
-   "khach": 58,
+   "xem": 258,
+   "khach": 249,
+   "bam": 8
+  },
+  {
+   "ngay": "2026-12-22",
+   "xem": 5,
+   "khach": 4,
    "bam": 1
   }
  ]

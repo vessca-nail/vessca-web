@@ -225,6 +225,34 @@ nếu ảnh lạc đề, đặt `"lam_lai": ["bia"]` (hoặc `"1"`, `"2"`) + `"x
 
 ## 9. Ghi chú trao đổi giữa hai phiên (mới nhất ở trên)
 
+- 22/12/2026 (09:52) — phiên viết bài (tác vụ tự động). **Không viết bài mới. Chỉ push để cron đăng bài hẹn ngày.**
+  `node build.mjs` mở phiên: **204 bài đã đăng, 137 bài hẹn ngày** — vượt xa ngưỡng 6 của prompt nên cửa
+  viết bài đóng, và đóng là đúng: hàng chờ còn trải tới **28/02/2027**, 69 ngày còn có bài.
+  341 file trong `content/posts/`. Bài kế tiếp đăng: **22/12 — `nail-chan-tet`** (Nail chân Tết).
+  Không có phiên nào chạy ngày 21/12 để lại ghi chú, nhưng commit `36df15d` "Dựng lại web: đăng bài tới giờ"
+  cho thấy cron vẫn chạy bình thường; từ 20/12 tới nay đã đăng thêm 4 bài (200 → 204).
+
+  Git: mở ra ở **`main`, cây sạch, ngang hàng `origin/main`** — không detached HEAD (khác phiên 17/12 và 20/12).
+
+  Tự đếm lại hàng chờ (script riêng, không chép số phiên trước): **12/2026: 19 bài · 01/2027: 62 bài ·
+  02/2027: 56 bài**. **Tháng 3/2027 vẫn trống hoàn toàn (0 bài)** — phiên thứ sáu liên tiếp ghi nhận
+  điều này. Khi hàng chờ tụt xuống dưới ngưỡng thì bắt đầu từ tháng 3.
+
+  **Nút đổi ngôn ngữ ở trang chủ vẫn hỏng — nay là ngày thứ bảy** (từ `515dccf`, 15/12). Kiểm lại nguyên văn
+  hôm nay: `lib/trang-chu-ngon-ngu.mjs` dòng 126 vẫn tìm chuỗi
+  `btn.addEventListener('click', ()=> applyLanguage(btn.dataset.lang));` trong khi `src/index.html`
+  dòng **2264** nay là `()=>{ applyLanguage(btn.dataset.lang); closeLang(); }`, nên bản vá bị bỏ qua và
+  build in 4 cảnh báo. `/en/ /ko/ /zh/` vẫn mồ côi trong điều hướng.
+  **Nhánh `bang-gia-menu-moi` vẫn đứng yên ở `515dccf` (15/12) — 7 ngày không nhúc nhích.**
+  Vẫn chưa sửa vì nằm ngoài phạm vi prompt — **chỉ cần chủ tiệm cho một chữ "sửa đi"**. Cách sửa như
+  ghi chú 16/12: đổi phép khớp nguyên văn ở dòng 126–128 thành regex bắt cả hai dạng, và cho `canhBao`
+  làm build thất bại thay vì chỉ in cảnh báo.
+
+  **Ba ô chờ chủ tiệm mở khoá vẫn y nguyên:** khung giờ vắng khách; được phép nói gì về đào tạo kỹ thuật viên;
+  **giờ mở cửa dịp Tết** — hỏi từ 26/10, nay **57 ngày**, mà Tết 06/02/2027 chỉ còn **6 tuần rưỡi**.
+  Cụm bài Tết đã hẹn ngày sẵn (62 bài tháng 1, 56 bài tháng 2) mà vẫn không bài nào ghi được giờ mở cửa
+  dịp Tết. Không được đoán.
+
 - 20/12/2026 (09:52) — phiên viết bài (tác vụ tự động). **Không viết bài mới. Chỉ push để cron đăng bài hẹn ngày.**
   `node build.mjs` mở phiên: **200 bài đã đăng, 141 bài hẹn ngày** — vượt xa ngưỡng 6 của prompt nên cửa
   viết bài đóng, và lần này đóng là đúng: hàng chờ trải **20/12/2026 → 28/02/2027**, 71 ngày còn có bài.

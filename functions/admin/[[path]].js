@@ -15,7 +15,7 @@ import { isLoggedIn, createSession, clearSession, checkPassword, missingConfig, 
 import * as gh from '../_lib/github.js';
 import { chayDinhKy } from '../_lib/anh-blog.js';
 import { layThongKe } from '../_lib/thong-ke.js';
-import { loginPage, listPage, editorPage, designPage, mediaPage, statusPage, bookingsPage, thongKePage } from '../_lib/pages.js';
+import { loginPage, listPage, editorPage, designPage, mediaPage, statusPage, bookingsPage, thongKePage, quangCaoPage } from '../_lib/pages.js';
 import { EDITOR_JS } from '../_lib/editor-js.js';
 import { slugify, sanitizeHtml } from '../../lib/utils.mjs';
 
@@ -129,6 +129,10 @@ export async function onRequest(context) {
         const n = [1, 7, 30, 90, 365].includes(Number(url.searchParams.get('ngay'))) ? Number(url.searchParams.get('ngay')) : 7;
         return html(thongKePage(await layThongKe(env, n)));
       }
+
+      // ---------- Quảng cáo Google (chỉ xem) ----------
+      case path === 'quang-cao':
+        return html(quangCaoPage());
 
       // ---------- Đơn đặt lịch từ website ----------
       case path === 'bookings': {

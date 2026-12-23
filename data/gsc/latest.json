@@ -1,9 +1,9 @@
 {
   "site": "sc-domain:vessca.com",
-  "fetchedAt": "2026-12-22T05:29:21.072Z",
+  "fetchedAt": "2026-12-23T04:44:02.276Z",
   "range": {
-    "startDate": "2026-11-23",
-    "endDate": "2026-12-20"
+    "startDate": "2026-11-24",
+    "endDate": "2026-12-21"
   },
   "totals": {
     "clicks": 9,
@@ -20,9 +20,9 @@
     {
       "query": "2026聖誕美甲",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 35.5
+      "position": 42
     },
     {
       "query": "aesthetic korean minimalist nail art",
@@ -125,7 +125,7 @@
     {
       "query": "nail gần đây",
       "clicks": 0,
-      "impressions": 6,
+      "impressions": 7,
       "ctr": 0,
       "position": 4
     },
@@ -134,7 +134,7 @@
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 3
+      "position": 1
     },
     {
       "query": "nail korean style",
@@ -282,6 +282,13 @@
       "impressions": 1,
       "ctr": 0,
       "position": 71
+    },
+    {
+      "query": "大地色美甲",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 87
     },
     {
       "query": "大理石 美甲",
@@ -734,11 +741,18 @@
       "position": 87
     },
     {
+      "page": "https://vessca.com/zh/blog/nail-mua-thu-tong-dat/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 87
+    },
+    {
       "page": "https://vessca.com/zh/blog/nail-noel-2026/",
       "clicks": 0,
-      "impressions": 9,
+      "impressions": 8,
       "ctr": 0,
-      "position": 46.4
+      "position": 48.6
     },
     {
       "page": "https://vessca.com/zh/blog/nail-van-da-marble/",
@@ -847,7 +861,7 @@
       "page": "https://vessca.com/",
       "query": "nail gần đây",
       "clicks": 0,
-      "impressions": 6,
+      "impressions": 7,
       "ctr": 0,
       "position": 4
     },
@@ -857,7 +871,7 @@
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 3
+      "position": 1
     },
     {
       "page": "https://vessca.com/",
@@ -1236,12 +1250,20 @@
       "position": 87
     },
     {
+      "page": "https://vessca.com/zh/blog/nail-mua-thu-tong-dat/",
+      "query": "大地色美甲",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 87
+    },
+    {
       "page": "https://vessca.com/zh/blog/nail-noel-2026/",
       "query": "2026聖誕美甲",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 35.5
+      "position": 42
     },
     {
       "page": "https://vessca.com/zh/blog/nail-noel-2026/",
@@ -2007,6 +2029,17 @@
       "banDichHien": 0
     },
     {
+      "url": "https://vessca.com/blog/nail-cho-da-ngam/",
+      "slug": "nail-cho-da-ngam",
+      "title": "Nail cho da ngăm: màu nào nổi, màu nào nên cân nhắc",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
       "url": "https://vessca.com/blog/nail-cho-me-co-dau/",
       "slug": "nail-cho-me-co-dau",
       "title": "Nail cho mẹ cô dâu, mẹ chú rể: mẫu trang nhã và dễ sinh hoạt",
@@ -2431,9 +2464,9 @@
       "banDich": {
         "en": 0,
         "ko": 0,
-        "zh": 0
+        "zh": 1
       },
-      "banDichHien": 0
+      "banDichHien": 1
     },
     {
       "url": "https://vessca.com/blog/nail-nhu-aurora-han-quoc/",
@@ -2464,9 +2497,9 @@
       "banDich": {
         "en": 0,
         "ko": 1,
-        "zh": 9
+        "zh": 8
       },
-      "banDichHien": 10
+      "banDichHien": 9
     },
     {
       "url": "https://vessca.com/blog/nail-noel-chan/",

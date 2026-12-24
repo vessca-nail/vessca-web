@@ -113,7 +113,7 @@ async function goi(env, path, body) {
   }
   return d;
 }
-const gaql = async (env, query) => (await goi(env, '/googleAds:search', { query, pageSize: 1000 })).results || [];
+const gaql = async (env, query) => (await goi(env, '/googleAds:search', { query })).results || [];
 const vnd = (micros) => Math.round(Number(micros || 0) / 1e6);
 const micros = (d) => String(Math.round(Number(d)) * 1000000);
 
@@ -155,10 +155,14 @@ export async function docSoLieu(env, tuKhoaHoi = TU_KHOA_GOI_Y) {
       tu: r.smartCampaignSearchTermView.searchTerm, bam: Number(r.metrics.clicks || 0), hienRa: Number(r.metrics.impressions || 0),
     }))),
     thu('gt', async () => {
-      const d = await goi(env, ':generateKeywordIdeas', {
+      let d;
+      try { d = await goi(env, ':generateKeywordIdeas', {
         language: 'languageConstants/1040', geoTargetConstants: ['geoTargetConstants/1028581'],
         keywordPlanNetwork: 'GOOGLE_SEARCH', keywordSeed: { keywords: tuKhoaHoi }, pageSize: 50,
-      });
+      }); } catch (e) {
+        if (/ 403:/.test(e.message)) return { loi: 'Mức truy cập Explorer của Google chưa cho xem giá thầu ước tính. Muốn xem, mở Công cụ lập kế hoạch từ khoá trong Google Ads, hoặc nâng mức truy cập API lên Cơ bản.' };
+        throw e;
+      }
       return (d.results || []).map((x) => ({
         tu: x.text, luotTimThang: Number(x.keywordIdeaMetrics?.avgMonthlySearches || 0), canhTranh: x.keywordIdeaMetrics?.competition || null,
         thauThap: vnd(x.keywordIdeaMetrics?.lowTopOfPageBidMicros), thauCao: vnd(x.keywordIdeaMetrics?.highTopOfPageBidMicros),

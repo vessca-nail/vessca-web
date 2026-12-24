@@ -16,6 +16,8 @@ import * as gh from '../_lib/github.js';
 import { chayDinhKy } from '../_lib/anh-blog.js';
 import { layThongKe } from '../_lib/thong-ke.js';
 import { loginPage, listPage, editorPage, designPage, mediaPage, statusPage, bookingsPage, thongKePage } from '../_lib/pages.js';
+import * as ads from '../_lib/ads.js';
+import { trangQuangCao, trangXacNhan } from '../_lib/quang-cao-page.js';
 import { EDITOR_JS } from '../_lib/editor-js.js';
 import { slugify, sanitizeHtml } from '../../lib/utils.mjs';
 
@@ -84,6 +86,17 @@ export async function onRequest(context) {
         });
 
       // ---------- Danh sách bài viết ----------
+      case path === '' && url.searchParams.has('code') && url.searchParams.has('state'): {
+        // Google chuyển khách về đây sau khi bấm "Kết nối Google Ads"
+        if (!(await ads.kiemTraState(url.searchParams.get('state'), env))) return redirect(`/admin/quang-cao?loi=${encodeURIComponent('Phiên kết nối đã hết hạn, bấm Kết nối lại.')}`);
+        try {
+          await ads.doiMaLayToken(env, url.searchParams.get('code'));
+          return redirect(`/admin/quang-cao?msg=${encodeURIComponent('Đã kết nối Google Ads.')}`);
+        } catch (e) {
+          return redirect(`/admin/quang-cao?loi=${encodeURIComponent(String(e.message).slice(0, 300))}`);
+        }
+      }
+
       case path === '':
         return html(listPage({ posts: await loadPosts(env), flash: url.searchParams.get('msg') }));
 
@@ -128,6 +141,39 @@ export async function onRequest(context) {
         if (!env.BOOKINGS) return html(thongKePage({ soNgay: 7, tu: '', tong: {} }));
         const n = [1, 7, 30, 90, 365].includes(Number(url.searchParams.get('ngay'))) ? Number(url.searchParams.get('ngay')) : 7;
         return html(thongKePage(await layThongKe(env, n)));
+      }
+
+      // ---------- Quảng cáo Google (chỉ xem) ----------
+      case path === 'quang-cao': {
+        const thieu = ads.thieuBien(env);
+        if (thieu.length) return html(trangQuangCao({ tinhTrang: 'thieuBien', thieu }));
+        const flash = { msg: url.searchParams.get('msg'), loiMsg: url.searchParams.get('loi') };
+        const tkHoi = (url.searchParams.get('tk') || '').split(/\r?\n/).map((x) => x.trim()).filter(Boolean).slice(0, 10);
+        try {
+          const data = await ads.docSoLieu(env, tkHoi.length ? tkHoi : undefined);
+          return html(trangQuangCao({ tinhTrang: 'ok', data, tuKhoaHoi: tkHoi, ...flash }));
+        } catch (e) {
+          if (e.chuaKetNoi) return html(trangQuangCao({ tinhTrang: 'chuaKetNoi', ...flash }));
+          return html(trangQuangCao({ tinhTrang: 'loi', loiMsg: String(e.message) }));
+        }
+      }
+
+      case path === 'quang-cao/ket-noi': {
+        if (ads.thieuBien(env).length) return redirect('/admin/quang-cao');
+        return redirect(await ads.urlKetNoi(env));
+      }
+
+      case path === 'quang-cao/lam' && method === 'POST': {
+        const f = Object.fromEntries([...(await request.formData()).entries()].map(([k, v]) => [k, String(v)]));
+        const kq = ads.chuanHoa(f, env);
+        if (kq.loi) return redirect(`/admin/quang-cao?loi=${encodeURIComponent(kq.loi)}`);
+        if (f.xacNhan !== '1') return html(trangXacNhan({ f, kq }));
+        try {
+          await kq.chay(env);
+          return redirect(`/admin/quang-cao?msg=${encodeURIComponent('Đã thực hiện: ' + kq.tomTat[0])}`);
+        } catch (e) {
+          return redirect(`/admin/quang-cao?loi=${encodeURIComponent(String(e.message).slice(0, 500))}`);
+        }
       }
 
       // ---------- Đơn đặt lịch từ website ----------

@@ -158,6 +158,7 @@ export function shell({ title, body, active = '', wide = false }) {
       <a href="/admin/media" class="${active === 'media' ? 'on' : ''}">Ảnh</a>
       <a href="/admin/bookings" class="${active === 'bookings' ? 'on' : ''}">Đặt lịch</a>
       <a href="/admin/thong-ke" class="${active === 'thongke' ? 'on' : ''}">Thống kê</a>
+      <a href="/admin/quang-cao" class="${active === 'quangcao' ? 'on' : ''}">Quảng cáo</a>
       <a href="/admin/status" class="${active === 'status' ? 'on' : ''}">Hệ thống</a>
       <a href="/admin/logout">Thoát</a>
     </nav>
@@ -1076,3 +1077,4 @@ ${gscHtml}
 <p class="muted" style="margin-top:14px">Dữ liệu truy cập được giữ 400 ngày. Phần Google ở trên lấy từ Search Console, cập nhật mỗi sáng.</p>`,
   });
 }
+

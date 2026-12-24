@@ -1,13 +1,13 @@
 {
   "site": "sc-domain:vessca.com",
-  "fetchedAt": "2026-12-23T04:44:02.276Z",
+  "fetchedAt": "2026-12-24T04:49:57.399Z",
   "range": {
-    "startDate": "2026-11-24",
-    "endDate": "2026-12-21"
+    "startDate": "2026-11-25",
+    "endDate": "2026-12-22"
   },
   "totals": {
     "clicks": 9,
-    "impressions": 275
+    "impressions": 266
   },
   "queries": [
     {
@@ -72,13 +72,6 @@
       "impressions": 1,
       "ctr": 0,
       "position": 8
-    },
-    {
-      "query": "korean nail",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 2
     },
     {
       "query": "korean nail salon near me",
@@ -247,13 +240,6 @@
       "impressions": 2,
       "ctr": 0,
       "position": 10
-    },
-    {
-      "query": "virtual nail salon",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
     },
     {
       "query": "warwick nail",
@@ -428,9 +414,9 @@
     {
       "page": "https://vessca.com/",
       "clicks": 7,
-      "impressions": 141,
-      "ctr": 4.96,
-      "position": 5
+      "impressions": 142,
+      "ctr": 4.93,
+      "position": 5.1
     },
     {
       "page": "https://vessca.com/en/",
@@ -456,9 +442,9 @@
     {
       "page": "https://vessca.com/blog/",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 4
+      "position": 7
     },
     {
       "page": "https://vessca.com/blog/cat-da-kieu-han/",
@@ -489,13 +475,6 @@
       "position": 10
     },
     {
-      "page": "https://vessca.com/blog/hand-ritual-foot-ritual-vessca/",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 5
-    },
-    {
       "page": "https://vessca.com/blog/mong-yeu-co-lam-gel-duoc-khong/",
       "clicks": 0,
       "impressions": 2,
@@ -510,48 +489,6 @@
       "position": 6
     },
     {
-      "page": "https://vessca.com/blog/nail-dinh-da-kieu-han/",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 7
-    },
-    {
-      "page": "https://vessca.com/blog/nail-mau-dam-cuoi-nam/",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "page": "https://vessca.com/blog/nail-mau-do-kieu-han/",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 9
-    },
-    {
-      "page": "https://vessca.com/blog/nail-ombre-kieu-han/",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 3
-    },
-    {
-      "page": "https://vessca.com/blog/nail-trang-guong/",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 2
-    },
-    {
-      "page": "https://vessca.com/blog/nail-xa-cu-anh-trai/",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 6
-    },
-    {
       "page": "https://vessca.com/blog/up-mong-va-dap-gel-khac-nhau/",
       "clicks": 0,
       "impressions": 5,
@@ -559,18 +496,11 @@
       "position": 9.2
     },
     {
-      "page": "https://vessca.com/blog/ve-nail-tay-hay-sticker/",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 8
-    },
-    {
       "page": "https://vessca.com/blog/xuoc-mang-ro-quanh-mong/",
       "clicks": 0,
-      "impressions": 4,
+      "impressions": 3,
       "ctr": 0,
-      "position": 64.3
+      "position": 82.3
     },
     {
       "page": "https://vessca.com/en/blog/",
@@ -803,14 +733,6 @@
     },
     {
       "page": "https://vessca.com/",
-      "query": "korean nail",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 2
-    },
-    {
-      "page": "https://vessca.com/",
       "query": "korean nail salon near me",
       "clicks": 0,
       "impressions": 1,
@@ -1000,14 +922,6 @@
       "impressions": 2,
       "ctr": 0,
       "position": 10
-    },
-    {
-      "page": "https://vessca.com/",
-      "query": "virtual nail salon",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
     },
     {
       "page": "https://vessca.com/",
@@ -1864,6 +1778,17 @@
       "banDichHien": 0
     },
     {
+      "url": "https://vessca.com/blog/hand-ritual-foot-ritual-vessca/",
+      "slug": "hand-ritual-foot-ritual-vessca",
+      "title": "Hand Ritual, Foot Ritual, Full Ritual: chăm sóc tay chân thư giãn tại VESSCA",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
       "url": "https://vessca.com/blog/hay-can-mong-tay-lam-nail-duoc-khong/",
       "slug": "hay-can-mong-tay-lam-nail-duoc-khong",
       "title": "Hay cắn móng tay có làm nail được không? Cách làm và giữ bộ móng",
@@ -2194,6 +2119,17 @@
       "banDichHien": 0
     },
     {
+      "url": "https://vessca.com/blog/nail-dinh-da-kieu-han/",
+      "slug": "nail-dinh-da-kieu-han",
+      "title": "Nail đính đá kiểu Hàn: đính ít mà đẹp, không rơi đá",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
       "url": "https://vessca.com/blog/nail-french-kieu-han/",
       "slug": "nail-french-kieu-han",
       "title": "Nail French kiểu Hàn: viền mảnh, nền thạch và các biến thể",
@@ -2285,6 +2221,28 @@
       "url": "https://vessca.com/blog/nail-mau-cam-sua/",
       "slug": "nail-mau-cam-sua",
       "title": "Nail màu cam sữa: cam pha sữa nên không bị chói",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
+      "url": "https://vessca.com/blog/nail-mau-dam-cuoi-nam/",
+      "slug": "nail-mau-dam-cuoi-nam",
+      "title": "Nail màu đậm cuối năm: đỏ rượu, navy, xanh rêu, socola",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
+      "url": "https://vessca.com/blog/nail-mau-do-kieu-han/",
+      "slug": "nail-mau-do-kieu-han",
+      "title": "Nail màu đỏ kiểu Hàn: chọn sắc đỏ hợp tông da và dịp",
       "banDich": {
         "en": 0,
         "ko": 0,
@@ -2645,6 +2603,17 @@
       "banDichHien": 0
     },
     {
+      "url": "https://vessca.com/blog/nail-ombre-kieu-han/",
+      "slug": "nail-ombre-kieu-han",
+      "title": "Nail ombre kiểu Hàn: các kiểu chuyển màu mềm và màu hợp",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
       "url": "https://vessca.com/blog/nail-pastel-kieu-han/",
       "slug": "nail-pastel-kieu-han",
       "title": "Nail pastel kiểu Hàn: chọn màu hợp da, cách phối và giữ màu",
@@ -2832,6 +2801,17 @@
       "banDichHien": 0
     },
     {
+      "url": "https://vessca.com/blog/nail-trang-guong/",
+      "slug": "nail-trang-guong",
+      "title": "Nail tráng gương: cách làm, màu hợp và giữ được bao lâu",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
       "url": "https://vessca.com/blog/nail-va-goi-dau-cung-mot-buoi/",
       "slug": "nail-va-goi-dau-cung-mot-buoi",
       "title": "Làm nail và gội đầu cùng một buổi: cách đặt lịch và chi phí",
@@ -2887,6 +2867,17 @@
       "banDichHien": 0
     },
     {
+      "url": "https://vessca.com/blog/nail-xa-cu-anh-trai/",
+      "slug": "nail-xa-cu-anh-trai",
+      "title": "Nail xà cừ ánh trai: khác nhũ thế nào, màu nền hợp và giá",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
       "url": "https://vessca.com/blog/nam-gioi-cham-soc-mong/",
       "slug": "nam-gioi-cham-soc-mong",
       "title": "Nam giới chăm sóc móng: một buổi gồm gì, mất bao lâu, bao nhiêu tiền",
@@ -2912,6 +2903,17 @@
       "url": "https://vessca.com/blog/phuong-gia-dinh-o-dau/",
       "slug": "phuong-gia-dinh-o-dau",
       "title": "Phường Gia Định ở đâu, gồm những phường cũ nào của Bình Thạnh",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
+      "url": "https://vessca.com/blog/qua-noel-cham-soc-tay-chan/",
+      "slug": "qua-noel-cham-soc-tay-chan",
+      "title": "Tặng một buổi chăm sóc tay chân dịp Noel: đặt thế nào",
       "banDich": {
         "en": 0,
         "ko": 0,
@@ -3143,6 +3145,17 @@
       "url": "https://vessca.com/blog/up-mong-son-thach/",
       "slug": "up-mong-son-thach",
       "title": "Úp móng sơn thạch: điều cần biết trước khi chọn",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
+      "url": "https://vessca.com/blog/ve-nail-tay-hay-sticker/",
+      "slug": "ve-nail-tay-hay-sticker",
+      "title": "Vẽ nail tay hay dán sticker: khác nhau thế nào về giá và độ bền",
       "banDich": {
         "en": 0,
         "ko": 0,

@@ -18,6 +18,8 @@ import { layThongKe } from '../_lib/thong-ke.js';
 import { loginPage, listPage, editorPage, designPage, mediaPage, statusPage, bookingsPage, thongKePage } from '../_lib/pages.js';
 import * as ads from '../_lib/ads.js';
 import { trangQuangCao, trangXacNhan } from '../_lib/quang-cao-page.js';
+import * as xh from '../_lib/xep-hang.js';
+import { trangXepHang } from '../_lib/xep-hang-page.js';
 import { EDITOR_JS } from '../_lib/editor-js.js';
 import { slugify, sanitizeHtml } from '../../lib/utils.mjs';
 
@@ -141,6 +143,26 @@ export async function onRequest(context) {
         if (!env.BOOKINGS) return html(thongKePage({ soNgay: 7, tu: '', tong: {} }));
         const n = [1, 7, 30, 90, 365].includes(Number(url.searchParams.get('ngay'))) ? Number(url.searchParams.get('ngay')) : 7;
         return html(thongKePage(await layThongKe(env, n)));
+      }
+
+      // ---------- Xếp hạng Google Maps theo khu vực ----------
+      case path === 'xep-hang':
+        return html(trangXepHang({ thieu: xh.thieuBien(env) }));
+
+      case path === 'xep-hang/tiem': {
+        if (xh.thieuBien(env).length) return json({ loi: 'Chưa có PLACES_API_KEY' }, 400);
+        try { return json({ placeId: await xh.layPlaceId(env) }); }
+        catch (e) { return json({ loi: String(e.message).slice(0, 300) }, 502); }
+      }
+
+      case path === 'xep-hang/o': {
+        if (xh.thieuBien(env).length) return json({ loi: 'Chưa có PLACES_API_KEY' }, 400);
+        const p = url.searchParams, num = (k) => Number(p.get(k));
+        const q = (p.get('q') || '').slice(0, 80).trim(), lat = num('lat'), lng = num('lng'), banKinh = Math.min(50000, Math.max(100, num('r')));
+        const placeId = (p.get('pid') || '').slice(0, 200);
+        if (!q || !placeId || !Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return json({ loi: 'Thiếu thông tin' }, 400);
+        try { return json(await xh.hangTaiDiem(env, { q, lat, lng, banKinh, placeId })); }
+        catch (e) { return json({ loi: String(e.message).slice(0, 300) }, 502); }
       }
 
       // ---------- Quảng cáo Google (chỉ xem) ----------

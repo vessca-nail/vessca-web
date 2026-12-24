@@ -86,8 +86,7 @@ Xem chi tiêu, từ khoá, giá thầu ước tính và thao tác (đổi ngân 
 ghi rõ số tiền; chiến dịch mới tạo ở trạng thái tạm dừng; có trần ngân sách
 (200.000đ/ngày) và giá thầu (30.000đ/lượt) trong `functions/_lib/ads.js`.
 
-Biến trên Cloudflare: `ADS_DEVELOPER_TOKEN`, `ADS_CLIENT_ID`, `ADS_CLIENT_SECRET`,
-`ADS_CUSTOMER_ID`, và `ADS_LOGIN_CUSTOMER_ID` (mã MCC, nếu có). Redirect URI của OAuth
+Biến trên Cloudflare: `ADS_CLIENT_ID`, `ADS_CLIENT_SECRET`, `ADS_CUSTOMER_ID`, và `ADS_LOGIN_CUSTOMER_ID` (mã MCC, nếu có); `ADS_DEVELOPER_TOKEN` không bắt buộc (từ 9/2026 Google tính quyền theo Cloud project). Redirect URI của OAuth
 client phải là `https://vessca.com/admin/`. Vào trang rồi bấm **Kết nối Google Ads**;
 refresh token được lưu trong D1 (bảng `ads_cfg`), không nằm trong kho mã.
 

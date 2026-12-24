@@ -1100,8 +1100,8 @@ export function quangCaoPage() {
 <p>Trang này sẽ cho thấy: đã chi bao nhiêu (từng ngày, từng chiến dịch), từ khoá nào tốn tiền, quảng cáo hiện ở đầu trang bao nhiêu phần trăm, hạng tự nhiên trên Google, và giá thầu ước tính để lên đầu trang. Phần này chỉ ĐỌC số liệu, không đổi gì và không tiêu thêm tiền.</p>
 <p class="muted" style="margin-bottom:8px">Cần làm một lần (khoảng 20 phút, phần xin quyền của Google có thể mất vài ngày):</p>
 <ol class="muted" style="margin-left:20px;line-height:1.8">
-<li>Xin <b>mã nhà phát triển (developer token)</b> trong tài khoản quản lý Google Ads (MCC) → Công cụ → Trung tâm API. Chọn quyền "Truy cập cơ bản" (Basic).</li>
-<li>Trong Google Cloud, bật <b>Google Ads API</b>, tạo OAuth client và lấy <b>refresh token</b> bằng chính tài khoản Google đang quản lý Ads.</li>
+<li>Lấy <b>mã nhà phát triển (developer token)</b> trong tài khoản quản lý Google Ads (MCC) → Công cụ → Trung tâm API. Mức <b>Explorer</b> hoặc <b>Cơ bản</b> đều đủ để xem số liệu.</li>
+<li>Trong Google Cloud, bật <b>Google Ads API</b>, tạo OAuth client (Web) rồi lấy <b>refresh token</b> bằng chính tài khoản Google đang quản lý Ads. Địa chỉ chuyển hướng (redirect URI) của client phải trùng với nơi dùng để lấy token, ví dụ <code>https://developers.google.com/oauthplayground</code> nếu dùng OAuth Playground.</li>
 <li>Vào GitHub của kho → Settings → Secrets → Actions, thêm: <code>ADS_DEVELOPER_TOKEN</code>, <code>ADS_CLIENT_ID</code>, <code>ADS_CLIENT_SECRET</code>, <code>ADS_REFRESH_TOKEN</code>, <code>ADS_CUSTOMER_ID</code> (10 số, không gạch).</li>
 <li>Vào tab Actions → "Số liệu Google Ads" → Run workflow. Vài phút sau trang này có số.</li>
 </ol></div>`,

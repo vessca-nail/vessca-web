@@ -1,0 +1,201 @@
+{
+  "ngay": "2026-12-24",
+  "nguon": "Công cụ lập kế hoạch từ khóa của Google Ads, khu vực Việt Nam, tiếng Việt, số liệu 12/2025–11/2026",
+  "ghiChu": "Giá là 'giá thầu lên đầu trang' (thấp – cao) Google ước tính cho mỗi lượt bấm, đơn vị đồng. Lượt tìm là cả Việt Nam, không riêng TP.HCM.",
+  "nen": [
+    {
+      "tu": "nail gần đây",
+      "luotTim": "10N–100N",
+      "thau": [
+        6800,
+        25600
+      ],
+      "lyDo": "Khách đang cần tìm tiệm ngay, lượt tìm lớn nhất"
+    },
+    {
+      "tu": "tiệm nail gần đây",
+      "luotTim": "10N–100N",
+      "thau": [
+        6200,
+        22400
+      ],
+      "lyDo": "Ý định đặt lịch rõ"
+    },
+    {
+      "tu": "làm nail gần đây",
+      "luotTim": "1N–10N",
+      "thau": [
+        7100,
+        25700
+      ],
+      "lyDo": "Đang tăng mạnh so với năm trước"
+    },
+    {
+      "tu": "tiệm làm nail gần đây",
+      "luotTim": "100–1N",
+      "thau": [
+        5300,
+        23800
+      ],
+      "lyDo": "Cạnh tranh thấp"
+    },
+    {
+      "tu": "tiệm nail bình thạnh",
+      "luotTim": "100–1N",
+      "thau": [
+        5100,
+        16000
+      ],
+      "lyDo": "Đúng khu vực của tiệm, giá thầu thấp"
+    },
+    {
+      "tu": "nail bình thạnh",
+      "luotTim": "1N–10N",
+      "thau": [
+        6400,
+        18600
+      ],
+      "lyDo": "Đúng khu vực của tiệm"
+    },
+    {
+      "tu": "tiệm nail rẻ gần đây",
+      "luotTim": "100–1N",
+      "thau": [
+        5700,
+        25400
+      ],
+      "lyDo": "Khách so giá, hợp nếu có ưu đãi"
+    }
+  ],
+  "chonLoc": [
+    {
+      "tu": "nail cô dâu",
+      "luotTim": "1N–10N",
+      "thau": [
+        1000,
+        5100
+      ],
+      "lyDo": "Rẻ, khách cưới chi nhiều. Nên có trang riêng cho dịch vụ này"
+    },
+    {
+      "tu": "làm móng tay",
+      "luotTim": "1N–10N",
+      "thau": [
+        4800,
+        22300
+      ],
+      "lyDo": "Lượt tìm nhiều nhưng khách ở khắp nơi"
+    },
+    {
+      "tu": "làm móng",
+      "luotTim": "1N–10N",
+      "thau": [
+        5800,
+        29500
+      ],
+      "lyDo": "Lượt tìm nhiều nhưng khách ở khắp nơi"
+    }
+  ],
+  "khongNen": [
+    {
+      "tu": "nail quận 1",
+      "thau": [
+        12100,
+        33000
+      ],
+      "lyDo": "Tiệm ở Bình Thạnh, khách quận 1 ít sang, giá thầu cao"
+    },
+    {
+      "tu": "tiệm nail quận 1",
+      "thau": [
+        10200,
+        32800
+      ],
+      "lyDo": "Như trên"
+    },
+    {
+      "tu": "làm nail tại nhà",
+      "thau": [
+        2100,
+        21700
+      ],
+      "lyDo": "Khách muốn tự làm"
+    },
+    {
+      "tu": "dụng cụ làm nail",
+      "thau": [
+        600,
+        3500
+      ],
+      "lyDo": "Khách muốn mua đồ"
+    },
+    {
+      "tu": "phụ kiện nail gần đây",
+      "thau": [
+        1900,
+        15100
+      ],
+      "lyDo": "Khách muốn mua đồ"
+    },
+    {
+      "tu": "sơn gel",
+      "thau": [
+        2200,
+        12800
+      ],
+      "lyDo": "Nhiều người chỉ đi mua sơn"
+    }
+  ],
+  "loaiTru": [
+    "tại nhà",
+    "dụng cụ",
+    "khoá học",
+    "học nail",
+    "bao tay",
+    "phụ kiện",
+    "đèn hơ",
+    "tuyển",
+    "quận 1"
+  ],
+  "chienDichMau": {
+    "ten": "Nail Bình Thạnh – tìm tiệm gần đây",
+    "nganSach": 50000,
+    "giaThau": 9000,
+    "tieuDe": [
+      "VESSCA Korean Nail Lounge",
+      "Nail Hàn Quốc Bình Thạnh",
+      "Tiệm Nail Gần Đây",
+      "Đặt Lịch Nail Online",
+      "Sơn Gel, Nối Móng, Vẽ Móng",
+      "Làm Nail Đẹp Giá Tốt",
+      "Nail Bình Thạnh Uy Tín"
+    ],
+    "moTa": [
+      "Tiệm nail phong cách Hàn Quốc tại Bình Thạnh. Đặt lịch online nhanh chóng.",
+      "Sơn gel, nối móng, vẽ móng, chăm sóc da tay. Xem bảng giá trên website."
+    ],
+    "url": "https://vessca.com/"
+  },
+  "chienLuoc": {
+    "diemManh": [
+      "Phong cách Hàn Quốc, nhấn trong tiêu đề và mô tả (đã có trong bản nháp)",
+      "Mỗi khách một kỹ thuật viên riêng, kỹ thuật viên đào tạo bài bản",
+      "Sản phẩm nhập khẩu chính hãng",
+      "Đặt lịch online trên website, mở cửa 9:00 – 20:30 cả tuần",
+      "Có thêm gội đầu dưỡng sinh: chỉ ít tiệm nail có, dùng làm điểm khác biệt"
+    ],
+    "viecNenLam": [
+      "Chạy cụm 'gần đây' và 'Bình Thạnh' trước, giữ ngân sách nhỏ khoảng 2 tuần rồi mới tăng",
+      "Chỉ hiện trong bán kính vài km quanh tiệm (Bình Thạnh, Phú Nhuận, Gò Vấp) thay vì cả TP.HCM, vì khách tìm 'gần đây' sẽ không đi xa",
+      "Thêm phần mở rộng cuộc gọi (093 352 8501) và địa chỉ Google Maps của tiệm để khách bấm gọi hoặc chỉ đường ngay",
+      "Trang đích nên là trang đặt lịch hoặc bảng giá, không phải trang chủ, để khách đặt lịch ngay",
+      "Đặt từ khoá loại trừ từ đầu (đã có trong bản nháp) để không tốn tiền bấm sai",
+      "Tách 'nail cô dâu' thành chiến dịch riêng khi có trang dịch vụ cô dâu"
+    ],
+    "gioNgay": {
+      "goiY": "Bắt đầu chạy cả ngày trong giờ tiệm mở (9:00 – 20:30), sau 2 tuần xem giờ và ngày nào có nhiều lượt bấm hoặc cuộc gọi rồi mới tăng giá thầu vào khung đó. Dự đoán của mình: khách thường tìm nail buổi chiều tối và cuối tuần, nhưng đây là giả định chưa có số liệu của tiệm.",
+      "lyDo": "Chiến dịch Thông minh hiện tại không cho xem theo giờ/ngày. Chiến dịch Tìm kiếm tạo từ bản nháp sẽ cho xem được."
+    },
+    "doiThu": "Thông tin phiên đấu giá (tiệm nào cùng hiện trên một từ khoá, tỷ lệ hiện trên họ) chỉ có sau khi chiến dịch Tìm kiếm đã chạy vài ngày, và chiến dịch Thông minh hiện tại không có mục này. Chưa có dữ liệu đối thủ thật nên mình không liệt kê tên. Sau khi chạy khoảng 1–2 tuần, trong Google Ads vào Chiến dịch, Thông tin chi tiết, Thông tin phiên đấu giá để xem."
+  }
+}

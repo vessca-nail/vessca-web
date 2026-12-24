@@ -79,6 +79,20 @@ Thiếu biến nào, trang admin sẽ báo rõ tên biến đó khi bạn mở l
 
 ---
 
+## Quảng cáo Google (/admin/quang-cao)
+
+Xem chi tiêu, từ khoá, giá thầu ước tính và thao tác (đổi ngân sách, bật/tạm dừng,
+đổi giá thầu, tạo chiến dịch Tìm kiếm). Mọi thao tác ghi đều qua màn hình xác nhận
+ghi rõ số tiền; chiến dịch mới tạo ở trạng thái tạm dừng; có trần ngân sách
+(200.000đ/ngày) và giá thầu (30.000đ/lượt) trong `functions/_lib/ads.js`.
+
+Biến trên Cloudflare: `ADS_DEVELOPER_TOKEN`, `ADS_CLIENT_ID`, `ADS_CLIENT_SECRET`,
+`ADS_CUSTOMER_ID`, và `ADS_LOGIN_CUSTOMER_ID` (mã MCC, nếu có). Redirect URI của OAuth
+client phải là `https://vessca.com/admin/`. Vào trang rồi bấm **Kết nối Google Ads**;
+refresh token được lưu trong D1 (bảng `ads_cfg`), không nằm trong kho mã.
+
+---
+
 ## Đặt lịch từ website
 
 Khách điền form ở cuối trang chủ → đơn chạy về `/api/booking` của chính

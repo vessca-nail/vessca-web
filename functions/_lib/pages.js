@@ -6,7 +6,6 @@ import { keywordLibrary, categories } from '../../site.config.mjs';
 import gsc from '../../data/gsc/latest.json' with { type: 'json' };
 import gscLichSu from '../../data/gsc/lich-su.json' with { type: 'json' };
 import gscChiMuc from '../../data/gsc/index-status.json' with { type: 'json' };
-import ads from '../../data/ads/latest.json' with { type: 'json' };
 
 const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -1079,89 +1078,3 @@ ${gscHtml}
   });
 }
 
-
-/* ============================================================
- *  QUẢNG CÁO GOOGLE — chỉ xem số liệu
- *  Dữ liệu: data/ads/latest.json (GitHub Actions lấy mỗi sáng, chỉ đọc).
- *  Hạng tự nhiên: data/gsc/latest.json (Search Console).
- * ============================================================ */
-export function quangCaoPage() {
-  const so = (n) => Number(n || 0).toLocaleString('vi-VN');
-  const d = (n) => `${so(n)}đ`;
-  const pct = (x) => (x == null ? '—' : `${Math.round(x * 100)}%`);
-  const loi = (x) => (x && x.loi ? `<p class="muted">Không lấy được phần này: ${esc(x.loi)}</p>` : '');
-  const ok = (x) => Array.isArray(x) && x.length;
-
-  if (!ads || !ads.ketNoi) {
-    return shell({
-      title: 'Quảng cáo', active: 'quangcao',
-      body: `<h1 style="margin-bottom:14px">Quảng cáo Google</h1>
-<div class="card"><h2>Chưa nối với tài khoản Google Ads</h2>
-<p>Trang này sẽ cho thấy: đã chi bao nhiêu (từng ngày, từng chiến dịch), từ khoá nào tốn tiền, quảng cáo hiện ở đầu trang bao nhiêu phần trăm, hạng tự nhiên trên Google, và giá thầu ước tính để lên đầu trang. Phần này chỉ ĐỌC số liệu, không đổi gì và không tiêu thêm tiền.</p>
-<p class="muted" style="margin-bottom:8px">Cần làm một lần (khoảng 20 phút, phần xin quyền của Google có thể mất vài ngày):</p>
-<ol class="muted" style="margin-left:20px;line-height:1.8">
-<li>Lấy <b>mã nhà phát triển (developer token)</b> trong tài khoản quản lý Google Ads (MCC) → Công cụ → Trung tâm API. Mức <b>Explorer</b> hoặc <b>Cơ bản</b> đều đủ để xem số liệu.</li>
-<li>Trong Google Cloud, bật <b>Google Ads API</b>, tạo OAuth client (Web) rồi lấy <b>refresh token</b> bằng chính tài khoản Google đang quản lý Ads. Địa chỉ chuyển hướng (redirect URI) của client phải trùng với nơi dùng để lấy token, ví dụ <code>https://developers.google.com/oauthplayground</code> nếu dùng OAuth Playground.</li>
-<li>Vào GitHub của kho → Settings → Secrets → Actions, thêm: <code>ADS_DEVELOPER_TOKEN</code>, <code>ADS_CLIENT_ID</code>, <code>ADS_CLIENT_SECRET</code>, <code>ADS_REFRESH_TOKEN</code>, <code>ADS_CUSTOMER_ID</code> (10 số, không gạch).</li>
-<li>Vào tab Actions → "Số liệu Google Ads" → Run workflow. Vài phút sau trang này có số.</li>
-</ol></div>`,
-    });
-  }
-
-  const ngay = ok(ads.theoNgay) ? ads.theoNgay : [];
-  const tongChi = ngay.reduce((a, r) => a + r.chi, 0);
-  const tongBam = ngay.reduce((a, r) => a + r.bam, 0);
-  const tongHien = ngay.reduce((a, r) => a + r.hienRa, 0);
-  const maxChi = Math.max(1, ...ngay.map((r) => r.chi));
-  const o = (n, g, p = '') => `<div class="card tk-o"><div class="muted">${n}</div><div class="tk-big">${g}</div>${p ? `<div class="muted">${p}</div>` : ''}</div>`;
-
-  const bangNgay = ngay.length
-    ? `<table class="tk-t"><tr><th class="tk-k">Ngày</th><th class="tk-n">Chi</th><th class="tk-n">Bấm</th><th class="tk-n">Hiện ra</th></tr>${[...ngay].reverse().map((r) =>
-        `<tr><td class="tk-k">${esc(r.ngay.split('-').reverse().join('/'))}<span class="tk-b" style="width:${Math.round((r.chi / maxChi) * 100)}%"></span></td><td class="tk-n">${d(r.chi)}</td><td class="tk-n">${so(r.bam)}</td><td class="tk-n">${so(r.hienRa)}</td></tr>`).join('')}</table>`
-    : '<p class="muted">Chưa có dữ liệu.</p>';
-
-  const bangCD = ok(ads.chienDich)
-    ? `<table class="tk-t"><tr><th class="tk-k">Chiến dịch</th><th class="tk-n">Ngân sách/ngày</th><th class="tk-n">Chi 30 ngày</th><th class="tk-n">Bấm</th><th class="tk-n">Giá mỗi bấm</th></tr>${ads.chienDich.map((r) =>
-        `<tr><td class="tk-k">${esc(r.ten)} <span class="muted">· ${esc(r.trangThai)}</span></td><td class="tk-n">${d(r.nganSachNgay)}</td><td class="tk-n">${d(r.chi)}</td><td class="tk-n">${so(r.bam)}</td><td class="tk-n">${d(r.cpcTb)}</td></tr>`).join('')}</table>`
-    : loi(ads.chienDich) || '<p class="muted">Chưa có chiến dịch.</p>';
-
-  // Hạng tự nhiên theo từ khoá: lấy từ Search Console
-  const hang = new Map((gsc.queries || []).map((r) => [String(r.query).toLowerCase(), r.position]));
-
-  const bangTK = ok(ads.tuKhoa)
-    ? `<table class="tk-t"><tr><th class="tk-k">Từ khoá</th><th class="tk-n">Chi</th><th class="tk-n">Bấm</th><th class="tk-n">Giá/bấm</th><th class="tk-n">Hiện ở đầu trang</th><th class="tk-n">Hiện ở vị trí 1</th><th class="tk-n">Hạng tự nhiên</th></tr>${ads.tuKhoa.map((r) => {
-        const h = hang.get(String(r.tu).toLowerCase());
-        return `<tr><td class="tk-k">${esc(r.tu)}</td><td class="tk-n">${d(r.chi)}</td><td class="tk-n">${so(r.bam)}</td><td class="tk-n">${d(r.cpcTb)}</td><td class="tk-n">${pct(r.dauTrang)}</td><td class="tk-n">${pct(r.dauTrangTuyetDoi)}</td><td class="tk-n">${h ? String(h).replace('.', ',') : '—'}</td></tr>`;
-      }).join('')}</table>`
-    : ok(ads.cumTu)
-      ? `<p class="muted" style="margin-bottom:8px">Chiến dịch Thông minh của Google không cho xem từng từ khoá, chỉ cho xem khách đã gõ gì.</p><table class="tk-t"><tr><th class="tk-k">Khách gõ</th><th class="tk-n">Bấm</th><th class="tk-n">Hiện ra</th><th class="tk-n">Hạng tự nhiên</th></tr>${ads.cumTu.map((r) => {
-          const h = hang.get(String(r.tu).toLowerCase());
-          return `<tr><td class="tk-k">${esc(r.tu)}</td><td class="tk-n">${so(r.bam)}</td><td class="tk-n">${so(r.hienRa)}</td><td class="tk-n">${h ? String(h).replace('.', ',') : '—'}</td></tr>`;
-        }).join('')}</table>`
-      : (loi(ads.tuKhoa) || loi(ads.cumTu) || '<p class="muted">Chưa có dữ liệu.</p>');
-
-  const bangGia = ok(ads.giaThau)
-    ? `<table class="tk-t"><tr><th class="tk-k">Từ khoá</th><th class="tk-n">Lượt tìm/tháng</th><th class="tk-n">Cạnh tranh</th><th class="tk-n">Giá thầu lên đầu trang</th></tr>${ads.giaThau.map((r) =>
-        `<tr><td class="tk-k">${esc(r.tu)}</td><td class="tk-n">${so(r.luotTimThang)}</td><td class="tk-n">${esc(r.canhTranh || '—')}</td><td class="tk-n">${d(r.thauThap)} – ${d(r.thauCao)}</td></tr>`).join('')}</table>
-<p class="muted" style="margin-top:8px">Giá thầu là mức Google ước tính cho mỗi lượt bấm (thấp – cao). Giá thật mỗi lượt thường thấp hơn giá thầu.</p>`
-    : loi(ads.giaThau) || '<p class="muted">Chưa có dữ liệu.</p>';
-
-  return shell({
-    title: 'Quảng cáo', active: 'quangcao', wide: true,
-    body: `<style>
-.tk-o{padding:16px 18px}.tk-big{font-size:30px;font-weight:700;line-height:1.2;margin:4px 0}
-.tk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.tk-grid .card{margin:0!important}
-.tk-t{width:100%;border-collapse:collapse}.tk-t th{font-size:12.5px;color:var(--soft);font-weight:500;text-align:right;padding:4px}.tk-t th.tk-k{text-align:left}
-.tk-t td{padding:6px 4px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}
-.tk-k{position:relative;word-break:break-word}.tk-b{display:block;height:4px;background:#111;border-radius:2px;margin-top:4px;opacity:.75}
-.tk-n{text-align:right;white-space:nowrap;padding-left:12px!important}
-</style>
-<h1 style="margin-bottom:6px">Quảng cáo Google</h1>
-<p class="muted" style="margin-bottom:14px">Cập nhật ${esc(new Date(ads.capNhat).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }))}. Chỉ xem, không đổi gì trong tài khoản Ads.</p>
-<div class="tk-grid">${o('Đã chi (30 ngày)', d(tongChi))}${o('Lượt bấm', so(tongBam), tongBam ? `${d(Math.round(tongChi / tongBam))} mỗi lượt` : '')}${o('Hiện ra', so(tongHien))}</div>
-<div class="card" style="margin-top:18px"><h2>Chi từng ngày</h2>${bangNgay}</div>
-<div class="card"><h2>Chiến dịch</h2>${bangCD}</div>
-<div class="card"><h2>Từ khoá: tốn bao nhiêu, đứng đâu</h2>${bangTK}</div>
-<div class="card"><h2>Mua từ khoá này cần bao nhiêu tiền</h2>${bangGia}</div>`,
-  });
-}

@@ -165,3 +165,10 @@ npx wrangler pages dev dist   # mở http://localhost:8788
 
 Muốn thử cả trang admin ở máy: tạo file `.dev.vars` với 5 biến ở bảng trên.
 File này đã được loại khỏi git nên không bị lộ.
+
+## Xếp hạng Google Maps theo khu vực (/admin/xep-hang)
+
+Bản đồ lưới: đứng ở từng điểm quanh tiệm (bán kính 1–10 km) gõ một từ khoá thì tiệm đứng thứ mấy
+(top 20). Dùng Places API (New) Text Search chỉ xin `places.id` nên thuộc SKU "Essentials (IDs Only)",
+không giới hạn và không tính tiền. Biến trên Cloudflare: `PLACES_API_KEY` (bắt buộc, dạng Secret),
+`PLACES_PLACE_ID` (tuỳ chọn; không điền thì tự tìm tiệm theo tên + toạ độ). Mã: `functions/_lib/xep-hang*.js`.

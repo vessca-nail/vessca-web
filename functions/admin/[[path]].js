@@ -151,7 +151,7 @@ export async function onRequest(context) {
         const tkHoi = (url.searchParams.get('tk') || '').split(/\r?\n/).map((x) => x.trim()).filter(Boolean).slice(0, 10);
         try {
           const data = await ads.docSoLieu(env, tkHoi.length ? tkHoi : undefined);
-          return html(trangQuangCao({ tinhTrang: 'ok', data, tuKhoaHoi: tkHoi, ...flash }));
+          return html(trangQuangCao({ tinhTrang: 'ok', data, tuKhoaHoi: tkHoi, che: url.searchParams.get('che'), ...flash }));
         } catch (e) {
           if (e.chuaKetNoi) return html(trangQuangCao({ tinhTrang: 'chuaKetNoi', ...flash }));
           return html(trangQuangCao({ tinhTrang: 'loi', loiMsg: String(e.message) }));

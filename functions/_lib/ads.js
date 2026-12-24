@@ -246,12 +246,14 @@ function chuanHoaTao(f, kh) {
   const ns = nguyen(f.nganSach), thau = nguyen(f.giaThau);
   const tuKhoa = [...new Set(dong(f.tuKhoa).map((x) => x.toLowerCase()))];
   const tieuDe = dong(f.tieuDe), moTa = dong(f.moTa);
+  const loaiTru = [...new Set(dong(f.loaiTru).map((x) => x.toLowerCase()))];
   const url = String(f.url || '').trim();
   if (!ten || ten.length > 100) return { loi: 'Cần tên chiến dịch (tối đa 100 ký tự).' };
   if (ns < 10000 || ns > TRAN_NGAN_SACH) return { loi: `Ngân sách mỗi ngày từ 10.000đ đến ${so(TRAN_NGAN_SACH)}đ.` };
   if (thau < 500 || thau > TRAN_GIA_THAU) return { loi: `Giá thầu mỗi lượt bấm từ 500đ đến ${so(TRAN_GIA_THAU)}đ.` };
   if (!tuKhoa.length || tuKhoa.length > 20) return { loi: 'Cần từ 1 đến 20 từ khoá (mỗi dòng một từ).' };
   if (tuKhoa.some((k) => k.length > 80)) return { loi: 'Mỗi từ khoá tối đa 80 ký tự.' };
+  if (loaiTru.length > 30 || loaiTru.some((k) => k.length > 80)) return { loi: 'Từ khoá loại trừ tối đa 30 từ, mỗi từ tối đa 80 ký tự.' };
   if (tieuDe.length < 3 || tieuDe.length > 15) return { loi: 'Cần từ 3 đến 15 tiêu đề (mỗi dòng một tiêu đề).' };
   if (tieuDe.some((t) => t.length > 30)) return { loi: `Tiêu đề tối đa 30 ký tự. Dòng quá dài: "${tieuDe.find((t) => t.length > 30)}"` };
   if (moTa.length < 2 || moTa.length > 4) return { loi: 'Cần từ 2 đến 4 mô tả (mỗi dòng một mô tả).' };
@@ -263,7 +265,8 @@ function chuanHoaTao(f, kh) {
     tomTat: [
       `Tạo chiến dịch Tìm kiếm: ${ten}`, `Ngân sách: ${so(ns)}đ mỗi ngày`, `Giá thầu tối đa: ${so(thau)}đ mỗi lượt bấm`,
       'Khu vực: TP. Hồ Chí Minh · Ngôn ngữ: Tiếng Việt · Chỉ mạng tìm kiếm Google',
-      `Từ khoá (khớp cụm từ): ${tuKhoa.join(', ')}`, `Tiêu đề: ${tieuDe.join(' | ')}`, `Mô tả: ${moTa.join(' | ')}`, `Trang đích: ${u.href}`,
+      `Từ khoá (khớp cụm từ): ${tuKhoa.join(', ')}`,
+      ...(loaiTru.length ? [`Từ khoá loại trừ (không hiện khi khách gõ): ${loaiTru.join(', ')}`] : []), `Tiêu đề: ${tieuDe.join(' | ')}`, `Mô tả: ${moTa.join(' | ')}`, `Trang đích: ${u.href}`,
       'Chiến dịch được tạo ở trạng thái TẠM DỪNG. Chưa tiêu đồng nào cho tới khi chị bấm Bật.',
     ],
     tien: `Tạo xong chưa tốn tiền. Khi bật, tối đa khoảng ${so(ns * 30)}đ mỗi tháng.`,
@@ -277,6 +280,7 @@ function chuanHoaTao(f, kh) {
       } } },
       { campaignCriterionOperation: { create: { campaign: `${kh}campaigns/-2`, location: { geoTargetConstant: 'geoTargetConstants/1028581' } } } },
       { campaignCriterionOperation: { create: { campaign: `${kh}campaigns/-2`, language: { languageConstant: 'languageConstants/1040' } } } },
+      ...loaiTru.map((k) => ({ campaignCriterionOperation: { create: { campaign: `${kh}campaigns/-2`, negative: true, keyword: { text: k, matchType: 'PHRASE' } } } })),
       { adGroupOperation: { create: { resourceName: `${kh}adGroups/-3`, name: `${ten} · nhóm 1`, campaign: `${kh}campaigns/-2`, status: 'ENABLED', type: 'SEARCH_STANDARD', cpcBidMicros: micros(thau) } } },
       ...tuKhoa.map((k) => ({ adGroupCriterionOperation: { create: { adGroup: `${kh}adGroups/-3`, status: 'ENABLED', keyword: { text: k, matchType: 'PHRASE' } } } })),
       { adGroupAdOperation: { create: { adGroup: `${kh}adGroups/-3`, status: 'ENABLED', ad: {

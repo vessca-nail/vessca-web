@@ -4,6 +4,7 @@
  */
 import { shell } from './pages.js';
 import { TRAN_NGAN_SACH, TRAN_GIA_THAU, BIEN_BAT_BUOC } from './ads.js';
+import goiY from '../../data/ads/tu-khoa-nghien-cuu.json' with { type: 'json' };
 import gsc from '../../data/gsc/latest.json' with { type: 'json' };
 
 const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -28,7 +29,7 @@ const CSS = `<style>
 .qc-ok{background:#e7f5ec;border-color:#bfe0cb}.qc-bad{background:#f6eaea;border-color:#e3c4c4}
 </style>`;
 
-export function trangQuangCao({ tinhTrang, thieu = [], data, tuKhoaHoi, msg, loiMsg }) {
+export function trangQuangCao({ tinhTrang, thieu = [], data, tuKhoaHoi, msg, loiMsg, che }) {
   const dau = `${CSS}<h1 style="margin-bottom:6px">Quảng cáo Google</h1>
 ${msg ? `<div class="qc-box qc-ok">${esc(msg)}</div>` : ''}${loiMsg ? `<div class="qc-box qc-bad">${esc(loiMsg)}</div>` : ''}`;
 
@@ -93,16 +94,41 @@ ${msg ? `<div class="qc-box qc-ok">${esc(msg)}</div>` : ''}${loiMsg ? `<div clas
   const formHoi = `<form method="get" action="/admin/quang-cao" style="margin-top:12px"><label class="muted" for="tk">Hỏi giá một từ khoá khác (mỗi dòng một từ, tối đa 10):</label>
 <textarea id="tk" name="tk" rows="3" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit">${esc((tuKhoaHoi || []).join('\n'))}</textarea><button class="btn ghost sm" style="margin-top:6px">Xem giá</button></form>`;
 
-  const formTao = `<details class="card"><summary style="cursor:pointer;font-weight:600;font-size:17px">Tạo chiến dịch Tìm kiếm mới</summary>
+  const gia = (t) => `${d(t[0])} – ${d(t[1])}`;
+  const khachGo = (tu) => (ok(data.cumTu) ? data.cumTu.filter((r) => r.tu.toLowerCase().includes(tu)).reduce((a, r) => a + r.bam, 0) : null);
+  const nhom = (ten, mau, ds, cot) => `<h3 style="margin:16px 0 6px;font-size:15px">${ten}</h3><table class="tk-t"><tr><th class="tk-k">Từ khoá</th>${cot ? '<th class="tk-n">Lượt tìm/tháng</th>' : ''}<th class="tk-n">Giá/lượt bấm</th><th class="tk-n">Khách đã gõ (30 ngày)</th><th class="tk-k">Vì sao</th></tr>${ds.map((r) => {
+    const k = khachGo(r.tu);
+    return `<tr><td class="tk-k"><b>${esc(r.tu)}</b></td>${cot ? `<td class="tk-n">${esc(r.luotTim || '')}</td>` : ''}<td class="tk-n">${gia(r.thau)}</td><td class="tk-n">${k == null ? '—' : `${so(k)} bấm`}</td><td class="tk-k muted">${esc(r.lyDo)}</td></tr>`;
+  }).join('')}</table>`;
+  const bangNC = che === 'nc' || che === 'goiy'
+    ? `<div class="qc-box" style="margin-top:14px"><div class="muted">Nghiên cứu ngày ${esc(goiY.ngay.split('-').reverse().join('/'))}. ${esc(goiY.nguon)}. ${esc(goiY.ghiChu)}</div>
+${nhom('Nên chạy trước (khách đang tìm tiệm, dễ ra đơn)', '', goiY.nen, true)}${nhom('Chọn lọc', '', goiY.chonLoc, true)}${nhom('Không nên chạy', '', goiY.khongNen, false)}
+<p class="muted" style="margin-top:12px">Ngân sách gợi ý: ${d(goiY.chienDichMau.nganSach)}/ngày (khoảng ${d(goiY.chienDichMau.nganSach * 30)}/tháng), giá thầu tối đa ${d(goiY.chienDichMau.giaThau)}/lượt. Giá thật mỗi lượt của tiệm 30 ngày qua khoảng ${tongBam ? d(Math.round(tongChi / tongBam)) : '—'}. Chưa có số liệu khách đặt lịch từ quảng cáo nên chưa tính được giá mỗi đơn.</p></div>
+<div class="qc-box"><b>Chiến lược để hơn đối thủ</b>
+<h3 style="margin:10px 0 4px;font-size:15px">Điểm mạnh nên nhấn trong quảng cáo</h3><ul style="margin-left:20px;line-height:1.7">${goiY.chienLuoc.diemManh.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+<h3 style="margin:10px 0 4px;font-size:15px">Nên làm gì</h3><ul style="margin-left:20px;line-height:1.7">${goiY.chienLuoc.viecNenLam.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+<h3 style="margin:10px 0 4px;font-size:15px">Giờ và ngày chạy</h3><p>${esc(goiY.chienLuoc.gioNgay.goiY)}</p><p class="muted">${esc(goiY.chienLuoc.gioNgay.lyDo)}</p>
+<h3 style="margin:10px 0 4px;font-size:15px">Đối thủ</h3><p>${esc(goiY.chienLuoc.doiThu)}</p></div>
+`
+    : '';
+  const cardGoiY = `<div class="card" id="nc"><h2>Từ khoá dễ ra đơn</h2>
+<p class="muted">Danh sách đã tra sẵn trong Công cụ lập kế hoạch từ khoá của Google Ads cho tiệm ở Bình Thạnh, kèm giá mỗi lượt bấm. Hai nút dưới chỉ xem và soạn nháp, không đổi gì trong tài khoản Ads, không tốn tiền.</p>
+<p style="margin-top:10px"><a class="btn ${che === 'nc' ? '' : 'ghost'}" href="/admin/quang-cao?che=nc#nc">Nghiên cứu từ khoá</a> <a class="btn" href="/admin/quang-cao?che=goiy#tao">Gợi ý chiến dịch</a></p>${bangNC}</div>`;
+  const m = che === 'goiy' ? goiY.chienDichMau : {};
+  const tkMau = che === 'goiy' ? goiY.nen.map((r) => r.tu).join('\n') : '';
+  const ltMau = che === 'goiy' ? goiY.loaiTru.join('\n') : '';
+  const formTao = `<details class="card" id="tao" ${che === 'goiy' ? 'open' : ''}><summary style="cursor:pointer;font-weight:600;font-size:17px">Tạo chiến dịch Tìm kiếm mới</summary>
 <p class="muted" style="margin-top:8px">Chiến dịch tạo ra ở trạng thái <b>tạm dừng</b>, chưa tốn tiền. Bật là bước riêng ở bảng Chiến dịch. Khu vực TP. Hồ Chí Minh, tiếng Việt, chỉ hiện trên Google Tìm kiếm.</p>
+${che === 'goiy' ? '<div class="qc-box qc-ok">Đây là bản nháp gợi ý từ nghiên cứu từ khoá. Chị đọc, sửa tuỳ ý, rồi bấm Xem lại. Chưa có gì được tạo.</div>' : ''}
 <form class="qc-tao" method="post" action="/admin/quang-cao/lam"><input type="hidden" name="hanhDong" value="tao-chien-dich">
-<label>Tên chiến dịch</label><input type="text" name="ten" placeholder="Nail Bình Thạnh">
-<label>Ngân sách mỗi ngày (đồng, tối đa ${so(TRAN_NGAN_SACH)})</label><input type="text" name="nganSach" inputmode="numeric" placeholder="30000">
-<label>Giá thầu tối đa mỗi lượt bấm (đồng, tối đa ${so(TRAN_GIA_THAU)})</label><input type="text" name="giaThau" inputmode="numeric" placeholder="3000">
-<label>Từ khoá (mỗi dòng một từ, khớp cụm từ)</label><textarea name="tuKhoa" placeholder="tiệm nail bình thạnh&#10;nail hàn quốc bình thạnh"></textarea>
-<label>Tiêu đề quảng cáo (mỗi dòng một tiêu đề, 3 đến 15 dòng, mỗi dòng tối đa 30 ký tự)</label><textarea name="tieuDe" placeholder="VESSCA Korean Nail Lounge&#10;Nail Hàn Quốc Bình Thạnh&#10;Đặt lịch nail dễ dàng"></textarea>
-<label>Mô tả (mỗi dòng một mô tả, 2 đến 4 dòng, mỗi dòng tối đa 90 ký tự)</label><textarea name="moTa" placeholder="Tiệm nail phong cách Hàn Quốc tại Bình Thạnh. Đặt lịch online nhanh chóng.&#10;Sơn gel, nối móng, gội đầu dưỡng sinh. Xem bảng giá trên website."></textarea>
-<label>Trang đích (trang trên vessca.com)</label><input type="text" name="url" value="https://vessca.com/" style="width:100%">
+<label>Tên chiến dịch</label><input type="text" name="ten" placeholder="Nail Bình Thạnh" value="${esc(m.ten)}">
+<label>Ngân sách mỗi ngày (đồng, tối đa ${so(TRAN_NGAN_SACH)})</label><input type="text" name="nganSach" inputmode="numeric" placeholder="30000" value="${esc(m.nganSach)}">
+<label>Giá thầu tối đa mỗi lượt bấm (đồng, tối đa ${so(TRAN_GIA_THAU)})</label><input type="text" name="giaThau" inputmode="numeric" placeholder="3000" value="${esc(m.giaThau)}">
+<label>Từ khoá (mỗi dòng một từ, khớp cụm từ)</label><textarea name="tuKhoa" placeholder="tiệm nail bình thạnh&#10;nail hàn quốc bình thạnh">${esc(tkMau)}</textarea>
+<label>Từ khoá loại trừ (không muốn hiện khi khách gõ, mỗi dòng một từ, không bắt buộc)</label><textarea name="loaiTru" placeholder="tại nhà&#10;dụng cụ">${esc(ltMau)}</textarea>
+<label>Tiêu đề quảng cáo (mỗi dòng một tiêu đề, 3 đến 15 dòng, mỗi dòng tối đa 30 ký tự)</label><textarea name="tieuDe" placeholder="VESSCA Korean Nail Lounge&#10;Nail Hàn Quốc Bình Thạnh&#10;Đặt lịch nail dễ dàng">${esc((m.tieuDe || []).join("\n"))}</textarea>
+<label>Mô tả (mỗi dòng một mô tả, 2 đến 4 dòng, mỗi dòng tối đa 90 ký tự)</label><textarea name="moTa" placeholder="Tiệm nail phong cách Hàn Quốc tại Bình Thạnh. Đặt lịch online nhanh chóng.&#10;Sơn gel, nối móng, gội đầu dưỡng sinh. Xem bảng giá trên website.">${esc((m.moTa || []).join("\n"))}</textarea>
+<label>Trang đích (trang trên vessca.com)</label><input type="text" name="url" value="${esc(m.url || 'https://vessca.com/')}" style="width:100%">
 <p style="margin-top:12px"><button class="btn">Xem lại trước khi tạo</button></p></form></details>`;
 
   return shell({
@@ -114,6 +140,7 @@ ${msg ? `<div class="qc-box qc-ok">${esc(msg)}</div>` : ''}${loiMsg ? `<div clas
 <div class="card"><h2>Chi từng ngày</h2>${bangNgay}</div>
 <div class="card"><h2>Từ khoá: tốn bao nhiêu, đứng đâu</h2>${bangTK}</div>
 <div class="card"><h2>Mua từ khoá này cần bao nhiêu tiền</h2>${bangGia}${formHoi}</div>
+${cardGoiY}
 ${formTao}`,
   });
 }

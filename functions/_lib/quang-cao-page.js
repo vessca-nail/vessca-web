@@ -37,7 +37,7 @@ ${msg ? `<div class="qc-box qc-ok">${esc(msg)}</div>` : ''}${loiMsg ? `<div clas
 <div class="card"><h2>Còn thiếu cấu hình trên Cloudflare</h2>
 <p>Vào Cloudflare → Workers &amp; Pages → vessca-web → Settings → Variables and Secrets, thêm các biến sau rồi tải lại trang:</p>
 <ul style="margin-left:20px;line-height:1.8">${thieu.map((k) => `<li><code>${esc(k)}</code></li>`).join('')}</ul>
-<p class="muted">Cần: ${BIEN_BAT_BUOC.join(', ')}. Nếu truy cập qua tài khoản quản lý thì thêm <code>ADS_LOGIN_CUSTOMER_ID</code> (mã MCC, 10 số). Mã nhập không có dấu gạch.</p></div>` });
+<p class="muted">Cần: ${BIEN_BAT_BUOC.join(', ')}. Mã developer token không còn bắt buộc (Google đã chuyển sang tính quyền theo Cloud project). Nếu truy cập qua tài khoản quản lý thì thêm <code>ADS_LOGIN_CUSTOMER_ID</code> (mã MCC, 10 số). Mã nhập không có dấu gạch.</p></div>` });
   }
   if (tinhTrang === 'chuaKetNoi') {
     return shell({ title: 'Quảng cáo', active: 'quangcao', body: `${dau}
@@ -47,7 +47,7 @@ ${msg ? `<div class="qc-box qc-ok">${esc(msg)}</div>` : ''}${loiMsg ? `<div clas
   }
   if (tinhTrang === 'loi') {
     return shell({ title: 'Quảng cáo', active: 'quangcao', body: `${dau}<div class="card"><h2>Không đọc được số liệu</h2><p>${esc(loiMsg || '')}</p>
-<p class="muted">Nếu lỗi nhắc developer token, nghĩa là Google chưa duyệt mã đó. Lỗi khác thì thử bấm Kết nối lại.</p>
+<p class="muted">Nếu lỗi nhắc Cloud project chưa được duyệt, cần xin quyền Explorer cho Cloud project của OAuth client. Lỗi khác thì thử bấm Kết nối lại.</p>
 <a class="btn ghost" href="/admin/quang-cao/ket-noi">Kết nối lại</a></div>` });
   }
 

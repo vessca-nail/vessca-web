@@ -3,7 +3,8 @@
  *  GOOGLE ADS — xem số liệu và thao tác ngay trong admin
  * ============================================================
  *  Biến cấu hình trên Cloudflare (Variables and Secrets):
- *    ADS_DEVELOPER_TOKEN    mã nhà phát triển
+ *    ADS_DEVELOPER_TOKEN    (tuỳ chọn) mã nhà phát triển. Từ 9/2026 Google tính quyền theo
+ *                           Cloud project của OAuth client và bỏ qua mã này.
  *    ADS_CLIENT_ID          OAuth client id
  *    ADS_CLIENT_SECRET      OAuth client secret
  *    ADS_CUSTOMER_ID        mã tài khoản Ads chạy quảng cáo (10 số)
@@ -26,7 +27,7 @@ export const TRAN_NGAN_SACH = 200000; // đ/ngày
 export const TRAN_GIA_THAU = 30000; // đ/lượt bấm
 const SCOPE = 'https://www.googleapis.com/auth/adwords';
 
-export const BIEN_BAT_BUOC = ['ADS_DEVELOPER_TOKEN', 'ADS_CLIENT_ID', 'ADS_CLIENT_SECRET', 'ADS_CUSTOMER_ID'];
+export const BIEN_BAT_BUOC = ['ADS_CLIENT_ID', 'ADS_CLIENT_SECRET', 'ADS_CUSTOMER_ID'];
 export const thieuBien = (env) => BIEN_BAT_BUOC.filter((k) => !env[k]);
 const api = (env) => `https://googleads.googleapis.com/${env.ADS_API_VERSION || 'v25'}`;
 const khId = (env) => String(env.ADS_CUSTOMER_ID).replace(/\D/g, '');
@@ -99,7 +100,8 @@ async function goi(env, path, body) {
   const r = await fetch(`${api(env)}/customers/${khId(env)}${path}`, {
     method: 'POST',
     headers: {
-      Authorization: `Bearer ${at}`, 'developer-token': env.ADS_DEVELOPER_TOKEN, 'Content-Type': 'application/json',
+      Authorization: `Bearer ${at}`, 'Content-Type': 'application/json',
+      ...(env.ADS_DEVELOPER_TOKEN ? { 'developer-token': env.ADS_DEVELOPER_TOKEN } : {}),
       ...(env.ADS_LOGIN_CUSTOMER_ID ? { 'login-customer-id': String(env.ADS_LOGIN_CUSTOMER_ID).replace(/\D/g, '') } : {}),
     },
     body: JSON.stringify(body),

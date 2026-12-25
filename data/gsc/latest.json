@@ -1,9 +1,9 @@
 {
   "site": "sc-domain:vessca.com",
-  "fetchedAt": "2026-12-24T04:49:57.399Z",
+  "fetchedAt": "2026-12-25T04:34:47.644Z",
   "range": {
-    "startDate": "2026-11-25",
-    "endDate": "2026-12-22"
+    "startDate": "2026-11-26",
+    "endDate": "2026-12-23"
   },
   "totals": {
     "clicks": 9,
@@ -32,13 +32,6 @@
       "position": 8
     },
     {
-      "query": "base nails",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 6
-    },
-    {
       "query": "builder gel",
       "clicks": 0,
       "impressions": 1,
@@ -53,18 +46,18 @@
       "position": 51
     },
     {
+      "query": "chà gót chân gần đây",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
       "query": "form móng almond",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
       "position": 37
-    },
-    {
-      "query": "form móng oval",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 89
     },
     {
       "query": "korean lounge",
@@ -137,6 +130,13 @@
       "position": 8
     },
     {
+      "query": "nail lounge",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
       "query": "nail salon in korean",
       "clicks": 0,
       "impressions": 1,
@@ -200,13 +200,6 @@
       "position": 20
     },
     {
-      "query": "tiệm nail",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 1
-    },
-    {
       "query": "tiệm nail gần đây",
       "clicks": 0,
       "impressions": 3,
@@ -240,13 +233,6 @@
       "impressions": 2,
       "ctr": 0,
       "position": 10
-    },
-    {
-      "query": "warwick nail",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 8
     },
     {
       "query": "what is ceaseless nail",
@@ -356,9 +342,9 @@
     {
       "query": "젤 연장 팁 연장 차이",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 2.5
+      "position": 3
     },
     {
       "query": "젤네일 알러지",
@@ -370,9 +356,9 @@
     {
       "query": "젤연장 팁연장 차이",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 1.5
+      "position": 1
     },
     {
       "query": "짧은손톱 쉐입",
@@ -435,9 +421,9 @@
     {
       "page": "https://vessca.com/bang-gia/",
       "clicks": 0,
-      "impressions": 20,
+      "impressions": 21,
       "ctr": 0,
-      "position": 3.9
+      "position": 4.3
     },
     {
       "page": "https://vessca.com/blog/",
@@ -454,11 +440,18 @@
       "position": 5
     },
     {
+      "page": "https://vessca.com/blog/chu-tiem-dao-tao-tai-han-quoc/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
       "page": "https://vessca.com/blog/form-mong-oval-vuong-almond/",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 63
+      "position": 37
     },
     {
       "page": "https://vessca.com/blog/gel-builder-lam-cung-mong/",
@@ -638,9 +631,9 @@
     {
       "page": "https://vessca.com/ko/blog/up-mong-va-dap-gel-khac-nhau/",
       "clicks": 0,
-      "impressions": 20,
+      "impressions": 18,
       "ctr": 0,
-      "position": 7
+      "position": 7.6
     },
     {
       "page": "https://vessca.com/zh/",
@@ -652,9 +645,9 @@
     {
       "page": "https://vessca.com/zh/blog/base-coat-top-coat-la-gi/",
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 2,
       "ctr": 0,
-      "position": 29
+      "position": 22
     },
     {
       "page": "https://vessca.com/zh/blog/cat-mong-tay-dung-cach/",
@@ -717,11 +710,11 @@
     },
     {
       "page": "https://vessca.com/",
-      "query": "base nails",
+      "query": "chà gót chân gần đây",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 6
+      "position": 10
     },
     {
       "page": "https://vessca.com/",
@@ -805,6 +798,14 @@
     },
     {
       "page": "https://vessca.com/",
+      "query": "nail lounge",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "page": "https://vessca.com/",
       "query": "nail salon in korean",
       "clicks": 0,
       "impressions": 1,
@@ -877,14 +878,6 @@
     },
     {
       "page": "https://vessca.com/",
-      "query": "tiệm nail",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 1
-    },
-    {
-      "page": "https://vessca.com/",
       "query": "tiệm nail gần đây",
       "clicks": 0,
       "impressions": 3,
@@ -925,14 +918,6 @@
     },
     {
       "page": "https://vessca.com/",
-      "query": "warwick nail",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "page": "https://vessca.com/",
       "query": "what is ceaseless nail",
       "clicks": 0,
       "impressions": 1,
@@ -962,14 +947,6 @@
       "impressions": 1,
       "ctr": 0,
       "position": 37
-    },
-    {
-      "page": "https://vessca.com/blog/form-mong-oval-vuong-almond/",
-      "query": "form móng oval",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 89
     },
     {
       "page": "https://vessca.com/blog/gel-builder-lam-cung-mong/",
@@ -1087,17 +1064,17 @@
       "page": "https://vessca.com/ko/blog/up-mong-va-dap-gel-khac-nhau/",
       "query": "젤 연장 팁 연장 차이",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 2.5
+      "position": 3
     },
     {
       "page": "https://vessca.com/ko/blog/up-mong-va-dap-gel-khac-nhau/",
       "query": "젤연장 팁연장 차이",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 1.5
+      "position": 1
     },
     {
       "page": "https://vessca.com/ko/blog/up-mong-va-dap-gel-khac-nhau/",
@@ -1200,9 +1177,9 @@
     {
       "page": "https://vessca.com/ko/blog/up-mong-va-dap-gel-khac-nhau/",
       "clicks": 0,
-      "impressions": 20,
+      "impressions": 18,
       "ctr": 0,
-      "position": 7
+      "position": 7.6
     },
     {
       "page": "https://vessca.com/blog/up-mong-va-dap-gel-khac-nhau/",
@@ -1322,9 +1299,9 @@
       "banDich": {
         "en": 0,
         "ko": 0,
-        "zh": 1
+        "zh": 2
       },
-      "banDichHien": 1
+      "banDichHien": 2
     },
     {
       "url": "https://vessca.com/blog/bo-suu-tap-son-han-quoc-tai-vessca/",
@@ -1396,17 +1373,6 @@
       "url": "https://vessca.com/blog/chon-tiem-nail-uy-tin-binh-thanh/",
       "slug": "chon-tiem-nail-uy-tin-binh-thanh",
       "title": "Chọn tiệm nail uy tín ở Bình Thạnh: 7 dấu hiệu nên biết",
-      "banDich": {
-        "en": 0,
-        "ko": 0,
-        "zh": 0
-      },
-      "banDichHien": 0
-    },
-    {
-      "url": "https://vessca.com/blog/chu-tiem-dao-tao-tai-han-quoc/",
-      "slug": "chu-tiem-dao-tao-tai-han-quoc",
-      "title": "Chủ tiệm học nail tại Hàn Quốc: chứng chỉ ấy đổi gì trên bộ móng của bạn",
       "banDich": {
         "en": 0,
         "ko": 0,
@@ -1495,6 +1461,17 @@
       "url": "https://vessca.com/blog/dung-cu-nail-han-quoc/",
       "slug": "dung-cu-nail-han-quoc",
       "title": "Dụng cụ nail chuẩn Hàn Quốc: một tiệm làm đúng cần có những gì",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
+      "url": "https://vessca.com/blog/duong-dua-ao-dai-tet/",
+      "slug": "duong-dua-ao-dai-tet",
+      "title": "Gia nhập đường đua áo dài Tết: chụp ở đâu, chuẩn bị gì, lịch từng ngày",
       "banDich": {
         "en": 0,
         "ko": 0,
@@ -1968,6 +1945,17 @@
       "url": "https://vessca.com/blog/nail-cho-me-co-dau/",
       "slug": "nail-cho-me-co-dau",
       "title": "Nail cho mẹ cô dâu, mẹ chú rể: mẫu trang nhã và dễ sinh hoạt",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
+      "url": "https://vessca.com/blog/nail-cho-ngon-tay-ngan/",
+      "slug": "nail-cho-ngon-tay-ngan",
+      "title": "Nail cho ngón tay ngắn: form, độ dài và màu nào tôn tay",
       "banDich": {
         "en": 0,
         "ko": 0,

@@ -1,13 +1,13 @@
 {
   "site": "sc-domain:vessca.com",
-  "fetchedAt": "2026-12-25T04:34:47.644Z",
+  "fetchedAt": "2026-12-26T04:31:27.639Z",
   "range": {
-    "startDate": "2026-11-26",
-    "endDate": "2026-12-23"
+    "startDate": "2026-11-27",
+    "endDate": "2026-12-24"
   },
   "totals": {
     "clicks": 9,
-    "impressions": 266
+    "impressions": 265
   },
   "queries": [
     {
@@ -125,14 +125,14 @@
     {
       "query": "nail korean style",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 8
+      "position": 9
     },
     {
       "query": "nail lounge",
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 3,
       "ctr": 0,
       "position": 1
     },
@@ -146,9 +146,9 @@
     {
       "query": "nail salon near me",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 8
+      "position": 6
     },
     {
       "query": "nails salon",
@@ -204,7 +204,7 @@
       "clicks": 0,
       "impressions": 3,
       "ctr": 0,
-      "position": 9.3
+      "position": 6.3
     },
     {
       "query": "vanessa nail",
@@ -270,6 +270,13 @@
       "position": 78
     },
     {
+      "query": "怎麼剪指甲",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 68
+    },
+    {
       "query": "指甲怎麼剪",
       "clicks": 0,
       "impressions": 1,
@@ -293,9 +300,9 @@
     {
       "query": "聖誕美甲2026",
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 4,
       "ctr": 0,
-      "position": 47.8
+      "position": 55.5
     },
     {
       "query": "네일 들뜸",
@@ -402,7 +409,7 @@
       "clicks": 7,
       "impressions": 142,
       "ctr": 4.93,
-      "position": 5.1
+      "position": 4.8
     },
     {
       "page": "https://vessca.com/en/",
@@ -473,13 +480,6 @@
       "impressions": 2,
       "ctr": 0,
       "position": 51
-    },
-    {
-      "page": "https://vessca.com/blog/nail-20-11-cho-thay-co/",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 6
     },
     {
       "page": "https://vessca.com/blog/up-mong-va-dap-gel-khac-nhau/",
@@ -652,9 +652,9 @@
     {
       "page": "https://vessca.com/zh/blog/cat-mong-tay-dung-cach/",
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 6,
       "ctr": 0,
-      "position": 43.4
+      "position": 47.5
     },
     {
       "page": "https://vessca.com/zh/blog/den-uv-led-lam-nail-co-hai-khong/",
@@ -673,9 +673,9 @@
     {
       "page": "https://vessca.com/zh/blog/nail-noel-2026/",
       "clicks": 0,
-      "impressions": 8,
+      "impressions": 7,
       "ctr": 0,
-      "position": 48.6
+      "position": 53.1
     },
     {
       "page": "https://vessca.com/zh/blog/nail-van-da-marble/",
@@ -792,15 +792,15 @@
       "page": "https://vessca.com/",
       "query": "nail korean style",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 8
+      "position": 9
     },
     {
       "page": "https://vessca.com/",
       "query": "nail lounge",
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 3,
       "ctr": 0,
       "position": 1
     },
@@ -816,9 +816,9 @@
       "page": "https://vessca.com/",
       "query": "nail salon near me",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 8
+      "position": 6
     },
     {
       "page": "https://vessca.com/",
@@ -882,7 +882,7 @@
       "clicks": 0,
       "impressions": 3,
       "ctr": 0,
-      "position": 9.3
+      "position": 6.3
     },
     {
       "page": "https://vessca.com/",
@@ -1118,6 +1118,14 @@
     },
     {
       "page": "https://vessca.com/zh/blog/cat-mong-tay-dung-cach/",
+      "query": "怎麼剪指甲",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 68
+    },
+    {
+      "page": "https://vessca.com/zh/blog/cat-mong-tay-dung-cach/",
       "query": "指甲怎麼剪",
       "clicks": 0,
       "impressions": 1,
@@ -1160,9 +1168,9 @@
       "page": "https://vessca.com/zh/blog/nail-noel-2026/",
       "query": "聖誕美甲2026",
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 4,
       "ctr": 0,
-      "position": 47.8
+      "position": 55.5
     },
     {
       "page": "https://vessca.com/zh/blog/nail-van-da-marble/",
@@ -1194,23 +1202,7 @@
       "clicks": 0,
       "impressions": 3,
       "ctr": 0,
-      "position": 9.3
-    },
-    {
-      "page": "https://vessca.com/",
-      "query": "nail korean style",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "page": "https://vessca.com/",
-      "query": "nail salon near me",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 8
+      "position": 6.3
     },
     {
       "page": "https://vessca.com/",
@@ -1332,9 +1324,9 @@
       "banDich": {
         "en": 0,
         "ko": 0,
-        "zh": 5
+        "zh": 6
       },
-      "banDichHien": 5
+      "banDichHien": 6
     },
     {
       "url": "https://vessca.com/blog/cau-hoi-thuong-gap-vessca/",
@@ -1909,6 +1901,28 @@
       "banDichHien": 0
     },
     {
+      "url": "https://vessca.com/blog/nail-20-11-cho-thay-co/",
+      "slug": "nail-20-11-cho-thay-co",
+      "title": "Nail 20/11 cho thầy cô: gọn gàng khi đứng lớp, đẹp trong ngày lễ",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
+      "url": "https://vessca.com/blog/nail-3d-nan-hoat-hinh/",
+      "slug": "nail-3d-nan-hoat-hinh",
+      "title": "Nail nặn 3D và bột 3D: cách làm, độ bền và nên nặn mấy ngón",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
       "url": "https://vessca.com/blog/nail-basic-han-quoc/",
       "slug": "nail-basic-han-quoc",
       "title": "Nail basic Hàn Quốc: bộ nền ai cũng nên làm một lần",
@@ -2443,9 +2457,9 @@
       "banDich": {
         "en": 0,
         "ko": 1,
-        "zh": 8
+        "zh": 7
       },
-      "banDichHien": 9
+      "banDichHien": 8
     },
     {
       "url": "https://vessca.com/blog/nail-noel-chan/",

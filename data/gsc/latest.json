@@ -1,13 +1,13 @@
 {
   "site": "sc-domain:vessca.com",
-  "fetchedAt": "2026-12-27T04:13:47.008Z",
+  "fetchedAt": "2026-12-28T04:42:51.900Z",
   "range": {
-    "startDate": "2026-11-28",
-    "endDate": "2026-12-25"
+    "startDate": "2026-11-29",
+    "endDate": "2026-12-26"
   },
   "totals": {
     "clicks": 9,
-    "impressions": 254
+    "impressions": 256
   },
   "queries": [
     {
@@ -104,9 +104,9 @@
     {
       "query": "nail gần đây",
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 4,
       "ctr": 0,
-      "position": 2.4
+      "position": 2.3
     },
     {
       "query": "nail korean",
@@ -223,9 +223,9 @@
     {
       "query": "vessca",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 3,
       "ctr": 0,
-      "position": 4
+      "position": 3.3
     },
     {
       "query": "virginia nails",
@@ -282,6 +282,13 @@
       "impressions": 1,
       "ctr": 0,
       "position": 73
+    },
+    {
+      "query": "指甲應該怎麼剪",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
     },
     {
       "query": "正確剪指甲",
@@ -407,9 +414,9 @@
     {
       "page": "https://vessca.com/",
       "clicks": 7,
-      "impressions": 139,
-      "ctr": 5.04,
-      "position": 4.9
+      "impressions": 140,
+      "ctr": 5,
+      "position": 4.8
     },
     {
       "page": "https://vessca.com/en/",
@@ -645,9 +652,9 @@
     {
       "page": "https://vessca.com/zh/blog/cat-mong-tay-dung-cach/",
       "clicks": 0,
-      "impressions": 6,
+      "impressions": 7,
       "ctr": 0,
-      "position": 47.5
+      "position": 40.9
     },
     {
       "page": "https://vessca.com/zh/blog/den-uv-led-lam-nail-co-hai-khong/",
@@ -769,9 +776,9 @@
       "page": "https://vessca.com/",
       "query": "nail gần đây",
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 4,
       "ctr": 0,
-      "position": 2.4
+      "position": 2.3
     },
     {
       "page": "https://vessca.com/",
@@ -905,9 +912,9 @@
       "page": "https://vessca.com/",
       "query": "vessca",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 3,
       "ctr": 0,
-      "position": 4
+      "position": 3.3
     },
     {
       "page": "https://vessca.com/",
@@ -1119,6 +1126,14 @@
     },
     {
       "page": "https://vessca.com/zh/blog/cat-mong-tay-dung-cach/",
+      "query": "指甲應該怎麼剪",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "page": "https://vessca.com/zh/blog/cat-mong-tay-dung-cach/",
       "query": "正確剪指甲",
       "clicks": 0,
       "impressions": 2,
@@ -1309,9 +1324,9 @@
       "banDich": {
         "en": 0,
         "ko": 0,
-        "zh": 6
+        "zh": 7
       },
-      "banDichHien": 6
+      "banDichHien": 7
     },
     {
       "url": "https://vessca.com/blog/cau-hoi-thuong-gap-vessca/",
@@ -2186,6 +2201,17 @@
       "url": "https://vessca.com/blog/nail-hoa-cuc-g-dragon/",
       "slug": "nail-hoa-cuc-g-dragon",
       "title": "Nail dành cho fan G-Dragon: hoa cúc, vương miện và phím đàn",
+      "banDich": {
+        "en": 0,
+        "ko": 0,
+        "zh": 0
+      },
+      "banDichHien": 0
+    },
+    {
+      "url": "https://vessca.com/blog/nail-hoa-nhi-ve-tay/",
+      "slug": "nail-hoa-nhi-ve-tay",
+      "title": "Nail hoa nhí vẽ tay: kỹ thuật, cỡ hoa theo độ dài móng và cách phối nền",
       "banDich": {
         "en": 0,
         "ko": 0,

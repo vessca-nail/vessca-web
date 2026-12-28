@@ -89,7 +89,8 @@ ${msg ? `<div class="qc-box qc-ok">${esc(msg)}</div>` : ''}${loiMsg ? `<div clas
     ? `<table class="tk-t"><tr><th class="tk-k">Từ khoá</th><th class="tk-n">Lượt tìm/tháng</th><th class="tk-n">Cạnh tranh</th><th class="tk-n">Giá thầu lên đầu trang</th></tr>${data.giaThau.map((r) =>
       `<tr><td class="tk-k">${esc(r.tu)}</td><td class="tk-n">${so(r.luotTimThang)}</td><td class="tk-n">${esc(r.canhTranh || '—')}</td><td class="tk-n">${d(r.thauThap)} – ${d(r.thauCao)}</td></tr>`).join('')}</table>
 <p class="muted" style="margin-top:8px">Giá thầu là mức Google ước tính cho mỗi lượt bấm (thấp – cao). Giá thật mỗi lượt thường thấp hơn.</p>`
-    : loi(data.giaThau) || '<p class="muted">Chưa có dữ liệu.</p>';
+    : `${loi(data.giaThau)}<p class="muted" style="margin:8px 0">Trong lúc Google chưa cho xem trực tiếp, đây là giá đã tra sẵn ngày ${esc(goiY.ngay.split('-').reverse().join('/'))} (mỗi lượt bấm, thấp – cao):</p>
+<table class="tk-t"><tr><th class="tk-k">Từ khoá</th><th class="tk-n">Lượt tìm/tháng</th><th class="tk-n">Giá thầu lên đầu trang</th></tr>${goiY.nen.map((r) => `<tr><td class="tk-k">${esc(r.tu)}</td><td class="tk-n">${esc(r.luotTim)}</td><td class="tk-n">${d(r.thau[0])} – ${d(r.thau[1])}</td></tr>`).join('')}</table>`;
 
   const formHoi = `<form method="get" action="/admin/quang-cao" style="margin-top:12px"><label class="muted" for="tk">Hỏi giá một từ khoá khác (mỗi dòng một từ, tối đa 10):</label>
 <textarea id="tk" name="tk" rows="3" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit">${esc((tuKhoaHoi || []).join('\n'))}</textarea><button class="btn ghost sm" style="margin-top:6px">Xem giá</button></form>`;
@@ -136,11 +137,11 @@ ${che === 'goiy' ? '<div class="qc-box qc-ok">Đây là bản nháp gợi ý t�
     body: `${dau}
 <p class="muted" style="margin-bottom:14px">Cập nhật ${esc(new Date(data.capNhat).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }))} (số liệu 30 ngày gần nhất, Google có thể trễ vài giờ). <a href="/admin/quang-cao/ket-noi">Kết nối lại</a></p>
 <div class="tk-grid">${o('Đã chi (30 ngày)', d(tongChi))}${o('Lượt bấm', so(tongBam), tongBam ? `${d(Math.round(tongChi / tongBam))} mỗi lượt` : '')}${o('Hiện ra', so(tongHien))}</div>
-<div class="card" style="margin-top:18px"><h2>Chiến dịch</h2>${bangCD}</div>
+<div style="margin-top:18px"></div><div class="card"><h2>Mua từ khoá này cần bao nhiêu tiền</h2>${bangGia}${formHoi}</div>
+${cardGoiY}
+<div class="card"><h2>Chiến dịch</h2>${bangCD}</div>
 <div class="card"><h2>Chi từng ngày</h2>${bangNgay}</div>
 <div class="card"><h2>Từ khoá: tốn bao nhiêu, đứng đâu</h2>${bangTK}</div>
-<div class="card"><h2>Mua từ khoá này cần bao nhiêu tiền</h2>${bangGia}${formHoi}</div>
-${cardGoiY}
 ${formTao}`,
   });
 }

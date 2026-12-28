@@ -18,6 +18,7 @@ import { layThongKe } from '../_lib/thong-ke.js';
 import { loginPage, listPage, editorPage, designPage, mediaPage, statusPage, bookingsPage, thongKePage } from '../_lib/pages.js';
 import * as ads from '../_lib/ads.js';
 import { trangQuangCao, trangXacNhan } from '../_lib/quang-cao-page.js';
+import goiYTuKhoa from '../../data/ads/tu-khoa-nghien-cuu.json' with { type: 'json' };
 import * as xh from '../_lib/xep-hang.js';
 import { trangXepHang } from '../_lib/xep-hang-page.js';
 import { EDITOR_JS } from '../_lib/editor-js.js';
@@ -153,6 +154,14 @@ export async function onRequest(context) {
         if (xh.thieuBien(env).length) return json({ loi: 'Chưa có PLACES_API_KEY' }, 400);
         try { return json({ placeId: await xh.layPlaceId(env) }); }
         catch (e) { return json({ loi: String(e.message).slice(0, 300) }, 502); }
+      }
+
+      case path === 'xep-hang/tu-khoa': {
+        // Từ khoá đang mua trên Google Ads; chưa có thì dùng danh sách gợi ý đã nghiên cứu
+        let ds = [];
+        if (!ads.thieuBien(env).length) { try { ds = await ads.docTuKhoaDangMua(env); } catch { ds = []; } }
+        if (ds.length) return json({ nguon: 'ads', coPlaces: !xh.thieuBien(env).length, tuKhoa: ds });
+        return json({ nguon: 'goi-y', coPlaces: !xh.thieuBien(env).length, tuKhoa: goiYTuKhoa.nen.map((r) => ({ tu: r.tu, thau: r.thau, luotTim: r.luotTim })) });
       }
 
       case path === 'xep-hang/o': {

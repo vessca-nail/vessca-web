@@ -75,3 +75,38 @@ $('f').addEventListener('submit',async(e)=>{e.preventDefault();const my=++tok;
 </script>`,
   });
 }
+
+/** Thẻ "Từ khoá đang mua và hạng trong khu vực" gắn vào trang Thống kê */
+export function theTuKhoaVaHang() {
+  const { latitude: lat, longitude: lng } = site.address;
+  return `<div class="card" id="xhk" style="margin-top:18px"><h2>Từ khoá mua quảng cáo và hạng trong khu vực</h2>
+<p class="muted" id="xhk-m">Hạng là vị trí của tiệm trên Google Maps khi khách đứng quanh tiệm (trong 1,5 km) gõ từ khoá đó. Miễn phí.</p>
+<div id="xhk-b" class="muted" style="margin-top:8px">Đang tải từ khoá…</div>
+<p style="margin-top:10px"><button class="btn ghost sm" id="xhk-go" style="display:none">Kiểm tra hạng</button> <a href="/admin/xep-hang" class="muted">Xem bản đồ chi tiết</a></p>
+<style>.xhk-t{width:100%;border-collapse:collapse}.xhk-t th{font-size:12.5px;color:var(--soft);font-weight:500;text-align:right;padding:4px}.xhk-t th:first-child,.xhk-t td:first-child{text-align:left}.xhk-t td{padding:6px 4px;border-bottom:1px solid var(--line);font-size:14px;text-align:right}</style>
+<script>
+(()=>{const LAT=${lat},LNG=${lng},$=(i)=>document.getElementById(i),d=(n)=>Number(n||0).toLocaleString('vi-VN')+'đ';
+const esc=(s)=>String(s).replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let ds=[],coP=false,pid=null;
+function ve(){const ads=ds.nguon==='ads';
+ $('xhk-b').innerHTML='<table class="xhk-t"><tr><th>Từ khoá</th>'+(ads?'<th>Chi 30 ngày</th><th>Giá/bấm</th><th>Giá thầu tối đa</th>':'<th>Lượt tìm/tháng</th><th>Giá thầu ước tính</th>')+'<th>Hạng tại tiệm</th><th>Hạng trung bình</th><th>Top 3</th></tr>'+
+ ds.tuKhoa.map((r,i)=>'<tr><td>'+esc(r.tu)+'</td>'+(ads?'<td>'+d(r.chi)+'</td><td>'+d(r.cpc)+'</td><td>'+d(r.giaThau)+'</td>':'<td>'+esc(r.luotTim||'—')+'</td><td>'+d(r.thau[0])+' – '+d(r.thau[1])+'</td>')+'<td id="xh-a'+i+'">—</td><td id="xh-b'+i+'">—</td><td id="xh-c'+i+'">—</td></tr>').join('')+'</table>'+
+ (ads?'':'<p class="muted" style="margin-top:8px">Chưa có từ khoá nào đang mua, nên đây là danh sách gợi ý nên mua (giá thầu là mức Google ước tính).</p>');}
+async function load(){try{const r=await fetch('/admin/xep-hang/tu-khoa');ds=await r.json();coP=ds.coPlaces;ve();
+ if(coP)$('xhk-go').style.display='';else $('xhk-m').innerHTML+=' <b>Chưa có khoá Google Maps</b>, xem hướng dẫn ở <a href="/admin/xep-hang">Xếp hạng Maps</a>.';}
+ catch(e){$('xhk-b').textContent='Không tải được: '+e.message}}
+$('xhk-go').addEventListener('click',async()=>{const b=$('xhk-go');b.disabled=true;b.textContent='Đang kiểm tra…';
+ try{if(!pid){const r=await fetch('/admin/xep-hang/tiem');const j=await r.json();if(!r.ok)throw new Error(j.loi);pid=j.placeId}
+ const K=1.5,M=111320,pts=[[0,0],[K,0],[-K,0],[0,K],[0,-K]];
+ for(let i=0;i<ds.tuKhoa.length;i++){const q=ds.tuKhoa[i].tu,hs=[];
+  await Promise.all(pts.map(async([dx,dy])=>{const la=LAT+dy*1000/M,ln=LNG+dx*1000/(M*Math.cos(LAT*Math.PI/180));
+   const r=await fetch('/admin/xep-hang/o?'+new URLSearchParams({q,lat:la,lng:ln,r:1500,pid}));const j=await r.json();if(!r.ok)throw new Error(j.loi);hs.push(j.hang)}));
+  const co=hs.filter(h=>h!=null),c=pts.length;
+  const at=await fetch('/admin/xep-hang/o?'+new URLSearchParams({q,lat:LAT,lng:LNG,r:1500,pid})).then(r=>r.json());
+  $('xh-a'+i).textContent=at.hang==null?'20+':at.hang;
+  $('xh-b'+i).textContent=co.length?(co.reduce((a,b)=>a+b,0)/co.length).toFixed(1).replace('.',',')+' ('+co.length+'/'+c+' điểm)':'ngoài top 20';
+  $('xh-c'+i).textContent=Math.round(hs.filter(h=>h!=null&&h<=3).length/c*100)+'%';}
+ b.textContent='Kiểm tra lại'}catch(e){b.textContent='Lỗi: '+e.message}b.disabled=false});
+load();})();
+</script></div>`;
+}

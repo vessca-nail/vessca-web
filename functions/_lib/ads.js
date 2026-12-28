@@ -121,6 +121,23 @@ async function thu(ten, fn) {
   try { return await fn(); } catch (e) { if (e.chuaKetNoi) throw e; return { loi: String(e.message).slice(0, 400) }; }
 }
 
+/* ---------- Từ khoá đang mua (nhẹ, dùng cho trang Thống kê) ---------- */
+export async function docTuKhoaDangMua(env) {
+  await accessToken(env);
+  const rows = await gaql(env, `SELECT ad_group_criterion.keyword.text, ad_group_criterion.cpc_bid_micros,
+      metrics.cost_micros, metrics.clicks, metrics.average_cpc
+      FROM keyword_view WHERE segments.date DURING LAST_30_DAYS AND ad_group_criterion.status = 'ENABLED'
+      ORDER BY metrics.cost_micros DESC LIMIT 30`);
+  const m = new Map();
+  for (const r of rows) {
+    const tu = r.adGroupCriterion.keyword.text;
+    const a = m.get(tu) || { tu, giaThau: vnd(r.adGroupCriterion.cpcBidMicros), chi: 0, bam: 0 };
+    a.chi += vnd(r.metrics.costMicros); a.bam += Number(r.metrics.clicks || 0);
+    m.set(tu, a);
+  }
+  return [...m.values()].map((a) => ({ ...a, cpc: a.bam ? Math.round(a.chi / a.bam) : 0 }));
+}
+
 /* ---------- Đọc số liệu (30 ngày) ---------- */
 const TU_KHOA_GOI_Y = ['tiệm nail gần đây', 'tiệm nail bình thạnh', 'làm nail bình thạnh', 'nail hàn quốc', 'gội đầu dưỡng sinh bình thạnh'];
 

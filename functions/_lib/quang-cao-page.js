@@ -140,8 +140,8 @@ ${che === 'goiy' ? '<div class="qc-box qc-ok">Đây là bản nháp gợi ý t�
 <div style="margin-top:18px"></div><div class="card"><h2>Mua từ khoá này cần bao nhiêu tiền</h2>${bangGia}${formHoi}</div>
 ${cardGoiY}
 <div class="card"><h2>Chiến dịch</h2>${bangCD}</div>
-<div class="card"><h2>Chi từng ngày</h2>${bangNgay}</div>
-<div class="card"><h2>Từ khoá: tốn bao nhiêu, đứng đâu</h2>${bangTK}</div>
+<details class="card"><summary style="cursor:pointer;font-weight:600;font-size:17px">Chi từng ngày (bấm để mở)</summary><div style="margin-top:10px">${bangNgay}</div></details>
+<details class="card"><summary style="cursor:pointer;font-weight:600;font-size:17px">Từ khoá: tốn bao nhiêu, đứng đâu (bấm để mở)</summary><div style="margin-top:10px">${bangTK}</div></details>
 ${formTao}`,
   });
 }

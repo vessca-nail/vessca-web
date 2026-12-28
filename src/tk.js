@@ -50,6 +50,50 @@
 
     gui({ t: 'xem', r: document.referrer || '', g: the, nw: moi });
 
+    /* ---- Khách ở lại bao lâu và cuộn tới đâu (thêm 28/12/2026) ----
+       Vì sao cần. Tuần 21–28/12 có ~950 người vào qua link gắn thẻ `fb`, mỗi
+       người đúng 1 lượt xem rồi đi. Nhưng "1 lượt xem" KHÔNG phân biệt được
+       hai chuyện trái ngược hẳn nhau:
+         (a) bấm nhầm, 2 giây rồi thoát — thì tiền quảng cáo đang phí;
+         (b) cuộn hết trang chủ, đọc tới bảng giá ở giữa trang rồi đi — thì
+             trang đang làm đúng việc, thiếu là lời mời đặt lịch ở cuối.
+       Hai chuyện đó đòi hai cách xử lý ngược nhau, nên suốt tuần không quyết
+       được. Đây là số liệu để tuần sau quyết. Gửi đúng một lần mỗi lượt xem,
+       lúc khách rời trang. */
+    var sauNhat = 0, batDau = Date.now(), daGuiRoi = 0;
+    var doSau = function () {
+      var tl = document.documentElement, b = document.body;
+      var cao = Math.max(tl.scrollHeight || 0, b ? b.scrollHeight || 0 : 0);
+      if (!cao) return;
+      var nhin = (window.scrollY || tl.scrollTop || 0) + (window.innerHeight || 0);
+      var pt = Math.round(nhin / cao * 100);
+      if (pt > 100) pt = 100;
+      if (pt > sauNhat) sauNhat = pt;
+    };
+    doSau();
+    var cho = 0;
+    window.addEventListener('scroll', function () {
+      if (cho) return;
+      cho = setTimeout(function () { cho = 0; doSau(); }, 250);
+    }, { passive: true });
+
+    var guiRoi = function () {
+      if (daGuiRoi) return;
+      daGuiRoi = 1;
+      doSau();
+      var giay = Math.round((Date.now() - batDau) / 1000);
+      if (giay > 1800) giay = 1800;        // tab mở quên đóng thì không tính nữa
+      /* Gửi lại referrer và thẻ nguồn để bên máy chủ xếp được theo nguồn —
+         đây mới là câu hỏi chính: khách từ Facebook có đọc không. */
+      gui({ t: 'roi', d: sauNhat, gi: giay, r: document.referrer || '', g: the });
+    };
+    /* visibilitychange là cách duy nhất chạy đúng trên điện thoại: iOS/Android
+       thường không chạy unload khi khách chuyển ứng dụng hay đóng tab. */
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') guiRoi();
+    });
+    window.addEventListener('pagehide', guiRoi);
+
     var nhanCua = function (a) {
       if (a.dataset && a.dataset.tk) return a.dataset.tk;
       var h = a.getAttribute('href') || '';

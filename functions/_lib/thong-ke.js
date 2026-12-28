@@ -25,8 +25,9 @@ async function taoBang(db) {
       quoc_gia TEXT, thanh_pho TEXT, ngon_ngu TEXT, khach TEXT)`),
     db.prepare(`CREATE INDEX IF NOT EXISTS tk_ngay ON tk_luot(ngay)`),
   ]);
-  // Đợt sau: mã ẩn danh của trình duyệt (vid) và phiên (phien)
-  for (const c of ['vid TEXT', 'phien TEXT']) {
+  // Đợt sau: mã ẩn danh của trình duyệt (vid) và phiên (phien);
+  // từ 28/12/2026 thêm độ sâu cuộn (sau, 0–100%) và số giây ở lại (giay)
+  for (const c of ['vid TEXT', 'phien TEXT', 'sau INTEGER', 'giay INTEGER']) {
     try { await db.prepare(`ALTER TABLE tk_luot ADD COLUMN ${c}`).run(); } catch {}
   }
   try { await db.prepare(`CREATE INDEX IF NOT EXISTS tk_vid ON tk_luot(vid)`).run(); } catch {}
@@ -140,7 +141,9 @@ export async function ghiLuot(request, env) {
   if (!ua || BOT.test(ua)) return new Response(null, { status: 204 });
   let d;
   try { d = JSON.parse((await request.text()).slice(0, 2000)); } catch { return new Response(null, { status: 204 }); }
-  const loai = d.t === 'bam' ? 'bam' : 'xem';
+  /* 'roi' = khách rời trang: mang theo độ sâu cuộn và số giây ở lại.
+     Thêm 28/12/2026 — xem chú thích trong src/tk.js. */
+  const loai = d.t === 'bam' ? 'bam' : d.t === 'roi' ? 'roi' : 'xem';
   const trang = String(d.p || '/').slice(0, 200);
   if (trang.startsWith('/admin')) return new Response(null, { status: 204 });
 
@@ -148,18 +151,25 @@ export async function ghiLuot(request, env) {
   const cf = request.cf || {};
   const db = env.BOOKINGS;
   await taoBang(db);
+  const so = (x, tran) => {
+    const n = Math.round(Number(x));
+    return Number.isFinite(n) && n >= 0 ? Math.min(n, tran) : null;
+  };
   await db.prepare(
-    `INSERT INTO tk_luot (ts, ngay, gio, loai, trang, nguon, nhan, thiet_bi, hdh, trinh_duyet, quoc_gia, thanh_pho, ngon_ngu, khach, vid, phien)
-     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`
+    `INSERT INTO tk_luot (ts, ngay, gio, loai, trang, nguon, nhan, thiet_bi, hdh, trinh_duyet, quoc_gia, thanh_pho, ngon_ngu, khach, vid, phien, sau, giay)
+     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`
   ).bind(
     new Date().toISOString(), ngay, gio, loai, trang,
-    loai === 'xem' ? nguon(String(d.r || ''), ua, sachThe(d.g)) : null,
+    // 'roi' cũng ghi nguồn: câu hỏi chính là khách từ Facebook có đọc không
+    loai === 'bam' ? null : nguon(String(d.r || ''), ua, sachThe(d.g)),
     loai === 'bam' ? String(d.n || '').slice(0, 60) : null,
     thietBi(ua, Number(d.m) || 0), hdh(ua), trinhDuyet(ua),
     String(cf.country || '').slice(0, 4), String(cf.city || '').slice(0, 60),
     String(d.l || '').slice(0, 8),
     await maKhach(request, ngay, env),
-    sach(d.v), sach(d.s)
+    sach(d.v), sach(d.s),
+    loai === 'roi' ? so(d.d, 100) : null,
+    loai === 'roi' ? so(d.gi, 1800) : null
   ).run();
   return new Response(null, { status: 204 });
 }
@@ -187,7 +197,15 @@ export async function layThongKe(env, soNgay) {
          FROM tk_luot WHERE ngay >= ? AND loai = ? AND ${cot} IS NOT NULL AND ${cot} != ''${cot === 'nguon' ? ` AND nguon != 'Trong web'` : ''}
         GROUP BY ${cot} ORDER BY n DESC LIMIT ${lim}`, loai);
 
-  const [tong, theoNgay, thietBi, nguon, trang, nut, quocGia, thanhPho, ngonNgu, trinhDuyet, theoGio, don] =
+  /* Khách đọc hay bỏ đi, xếp theo nguồn — xem chú thích ở tongHopLuot(). */
+  const docHay = () => q(
+    `SELECT nguon AS k, COUNT(*) AS n, ROUND(AVG(sau)) AS sauTB, ROUND(AVG(giay)) AS giayTB,
+            SUM(sau < 25) AS nong, SUM(sau >= 60) AS sauThat, SUM(giay < 10) AS duoi10giay
+       FROM tk_luot WHERE ngay >= ? AND loai = 'roi' AND sau IS NOT NULL
+             AND nguon IS NOT NULL AND nguon != '' AND nguon != 'Trong web'
+      GROUP BY nguon ORDER BY n DESC LIMIT 12`);
+
+  const [tong, theoNgay, thietBi, nguon, trang, nut, quocGia, thanhPho, ngonNgu, trinhDuyet, theoGio, don, docTheoNguon] =
     await Promise.all([
       q(`SELECT SUM(loai='xem') AS xem, COUNT(DISTINCT CASE WHEN loai='xem' THEN COALESCE(vid, khach) END) AS khach,
                 SUM(loai='bam') AS bam FROM tk_luot WHERE ngay >= ?`),
@@ -197,6 +215,7 @@ export async function layThongKe(env, soNgay) {
       nhom('quoc_gia'), nhom('thanh_pho', 'xem', 10), nhom('ngon_ngu'), nhom('trinh_duyet'),
       q(`SELECT gio AS k, COUNT(*) AS n FROM tk_luot WHERE ngay >= ? AND loai='xem' GROUP BY gio ORDER BY gio`),
       demDon(db, tu),
+      docHay(),
     ]);
   // ---- Khách mới / quay lại (theo mã ẩn danh của trình duyệt) ----
   const [mq] = await q(
@@ -214,7 +233,7 @@ export async function layThongKe(env, soNgay) {
     const ds = gan.map((g) => g.vid);
     const dau = ds.map(() => '?').join(',');
     const ev = (await db.prepare(
-      `SELECT vid, ts, loai, trang, nhan, nguon, thiet_bi, thanh_pho, quoc_gia, phien FROM tk_luot
+      `SELECT vid, ts, loai, trang, nhan, nguon, thiet_bi, thanh_pho, quoc_gia, phien, sau, giay FROM tk_luot
         WHERE ngay >= ? AND vid IN (${dau}) ORDER BY ts`).bind(tu, ...ds).all()).results || [];
     let don = [];
     try {
@@ -231,12 +250,13 @@ export async function layThongKe(env, soNgay) {
         vid: g.vid, cuoi: g.cuoi, soLan: g.so_lan, ngayTruoc: truoc[g.vid] || 0,
         nguon: xem1.nguon, thietBi: xem1.thiet_bi, thanhPho: xem1.thanh_pho, quocGia: xem1.quoc_gia,
         don: don.filter((d) => d.vid === g.vid),
-        buoc: e.slice(-40).map((x) => ({ ts: x.ts, loai: x.loai, trang: x.trang, nhan: x.nhan, nguon: x.nguon, phien: x.phien })),
+        buoc: e.slice(-40).map((x) => ({ ts: x.ts, loai: x.loai, trang: x.trang, nhan: x.nhan, nguon: x.nguon, phien: x.phien, sau: x.sau, giay: x.giay })),
       };
     });
   }
 
   return { soNgay, tu, tong: tong[0] || {}, theoNgay, thietBi, nguon, trang, nut, quocGia, thanhPho, ngonNgu, trinhDuyet, theoGio,
+    docTheoNguon,
     donDatLich: don?.trongKy, don,
     khachMoi: mq?.moi || 0, khachQuayLai: mq?.quay_lai || 0, khachGan };
 }
@@ -327,7 +347,25 @@ export async function tongHopLuot(env, soNgay = 28) {
             ${cot === 'nguon' ? `AND nguon != 'Trong web'` : ''}${dieuKien ? ` AND ${dieuKien}` : ''}
       GROUP BY ${cot} ORDER BY n DESC LIMIT ${lim}`, tu, loai);
 
-  const [tong, tongSG, theoNgay, nguonCot, trang, nut, nutSG, thanhPho, quocGia, thietBi] =
+  /* Khách đọc hay bỏ đi — xếp theo nguồn (thêm 28/12/2026).
+     `sau` = cuộn được bao nhiêu phần trăm chiều cao trang, `giay` = ở lại bao
+     lâu. Chia thành nhóm thay vì chỉ lấy trung bình, vì trung bình bị một vài
+     tab mở quên đóng kéo lệch. Nhóm đáng nhìn nhất là `duoi10giay` và `nong`:
+     đó là người bấm vào rồi thoát ngay. */
+  const docHay = (cot, dieuKien) => q(
+    `SELECT ${cot} AS k, COUNT(*) AS n,
+            ROUND(AVG(sau)) AS sauTB, ROUND(AVG(giay)) AS giayTB,
+            SUM(sau < 25) AS nong, SUM(sau >= 25 AND sau < 60) AS vua,
+            SUM(sau >= 60) AS sauThat,
+            SUM(giay < 10) AS duoi10giay, SUM(giay >= 30) AS tren30giay
+       FROM tk_luot
+      WHERE ngay >= ? AND loai = 'roi' AND sau IS NOT NULL
+            AND ${cot} IS NOT NULL AND ${cot} != ''
+            ${cot === 'nguon' ? `AND nguon != 'Trong web'` : ''}${dieuKien ? ` AND ${dieuKien}` : ''}
+      GROUP BY ${cot} ORDER BY n DESC LIMIT 15`, tu);
+
+  const [tong, tongSG, theoNgay, nguonCot, trang, nut, nutSG, thanhPho, quocGia, thietBi,
+         docTheoNguon, docTheoTrang, trinhDuyet] =
     await Promise.all([
       q(dem(''), tu),
       q(dem(SAI_GON), tu),
@@ -342,6 +380,12 @@ export async function tongHopLuot(env, soNgay = 28) {
       nhom('thanh_pho', 'xem', 15),
       nhom('quoc_gia', 'xem', 15),
       nhom('thiet_bi', 'xem', 5),
+      docHay('nguon'),
+      docHay('trang'),
+      /* Trình duyệt: cần để biết 950 "người" từ Facebook là 950 người thật hay
+         ít người hơn nhưng trình duyệt trong ứng dụng Facebook xoá localStorage
+         mỗi lần mở, làm mỗi lượt vào thành một "khách mới". */
+      nhom('trinh_duyet', 'xem', 8),
     ]);
 
   // Đơn đặt lịch: chỉ đếm, không lấy tên hay số điện thoại. Xem demDon().
@@ -354,7 +398,8 @@ export async function tongHopLuot(env, soNgay = 28) {
     saiGon: tongSG[0] || {},   // khách Cloudflare thấy là ở TP.HCM
     don,
     nguon: nguonCot, trang, nut, nutSaiGon: nutSG,
-    thanhPho, quocGia, thietBi,
+    thanhPho, quocGia, thietBi, trinhDuyet,
+    docTheoNguon, docTheoTrang,   // khách đọc hay bỏ đi (từ 28/12/2026)
     theoNgay,                  // 90 ngày, để tuần sau so được
   };
 }

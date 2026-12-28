@@ -790,6 +790,41 @@ export function thongKePage(tk) {
     const s = `${x.toFixed(1).replace('.', ',')} trang/người`;
     return x < 1.2 ? `<b style="color:#B4662F">${s}</b>` : s;
   };
+  /* Bảng "Khách có đọc không" (thêm 28/12/2026).
+     Vì sao cần. Tuần 21–28/12 có ~950 người vào qua link gắn thẻ `fb`, mỗi
+     người đúng 1 lượt xem. Cột "trang/người" chỉ nói họ không mở trang thứ
+     hai — nó KHÔNG nói được họ bấm nhầm rồi thoát sau 2 giây, hay đã cuộn hết
+     trang chủ và đọc tới bảng giá ở giữa trang. Hai chuyện đó đòi hai cách xử
+     lý ngược nhau: một bên là sửa quảng cáo, một bên là sửa phần cuối trang.
+     Từ 28/12 mỗi lượt xem gửi thêm độ sâu cuộn và số giây ở lại (src/tk.js). */
+  const bangDoc = (rows) => {
+    rows = Array.isArray(rows) ? rows : [];
+    if (!rows.length) {
+      return `<div class="card" style="margin-top:14px"><h2>Khách có đọc không, hay bấm vào rồi thoát ngay?</h2>
+        <p class="muted">Chưa có dữ liệu — bắt đầu đo từ 28/12/2026, cần vài ngày mới đủ số.</p></div>`;
+    }
+    const pt = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+    return `<div class="card" style="margin-top:14px"><h2>Khách có đọc không, hay bấm vào rồi thoát ngay?</h2>
+      <table class="tk-t"><tr><th class="tk-k">Khách đến từ</th><th class="tk-n">Lượt đo</th><th class="tk-n">Ở lại</th><th class="tk-n">Cuộn tới</th><th class="tk-n">Thoát dưới 10 giây</th><th class="tk-n">Cuộn quá nửa trang</th></tr>${
+      rows.map((r) => {
+        const thoat = pt(r.duoi10giay, r.n);
+        const doc = pt(r.sauThat, r.n);
+        return `<tr><td class="tk-k">${esc(r.k)}</td><td class="tk-n">${so(r.n)}</td>`
+          + `<td class="tk-n">${so(r.giayTB)} giây</td><td class="tk-n">${so(r.sauTB)}%</td>`
+          + `<td class="tk-n">${thoat >= 60 ? `<b style="color:#B4662F">${thoat}%</b>` : `${thoat}%`}</td>`
+          + `<td class="tk-n">${doc}%</td></tr>`;
+      }).join('')}</table>
+      <p style="margin-top:10px"><b>Cách đọc.</b> <b>“Thoát dưới 10 giây” cao</b> (tô màu từ 60% trở lên)
+        nghĩa là nguồn đó đưa sang người bấm nhầm hoặc bấm cho biết — không phải
+        người đi tìm tiệm nail, và nếu đang trả tiền quảng cáo cho nguồn đó thì
+        tiền đang phí. <b>“Cuộn quá nửa trang” cao</b> nghĩa là người ta đọc
+        thật: họ đã đi qua phần bảng giá nằm giữa trang chủ, nên việc đáng sửa
+        nằm ở lời mời đặt lịch chứ không nằm ở quảng cáo.</p>
+      <p class="muted">Đo bằng chính trang web, không dùng dịch vụ ngoài: lúc khách rời trang,
+        trang gửi về hai con số — cuộn được bao nhiêu phần trăm chiều cao trang, và ở lại
+        bao nhiêu giây. Không lưu IP, không lần ngược được về ai.</p>
+    </div>`;
+  };
   const t = tk.tong || {};
   const nut = Object.fromEntries((tk.nut || []).map((r) => [r.k, r.n]));
   const dn = tk.don || {};   // đơn đặt lịch, đã tách theo dấu vết khách
@@ -825,7 +860,14 @@ ${tk.khachGan.map((k) => {
   let phienTruoc = '';
   const buoc = k.buoc.map((b) => {
     const moiPhien = b.phien !== phienTruoc; phienTruoc = b.phien;
-    const noi = b.loai === 'bam' ? `<b>Bấm: ${esc(b.nhan)}</b> <span class="muted">(${esc(tenTrang(b.trang))})</span>` : `Xem ${esc(tenTrang(b.trang))}${moiPhien && b.nguon && b.nguon !== 'Trong web' ? ` <span class="muted">· ${b.nguon === 'Vào thẳng' ? 'vào thẳng' : 'đến từ ' + esc(b.nguon)}</span>` : ''}`;
+    /* Bước 'roi' (từ 28/12/2026): khách rời trang, kèm độ sâu cuộn và số giây
+       ở lại. Không có nhánh riêng thì nó hiện thành một dòng "Xem …" thứ hai,
+       trông như khách mở trang hai lần. */
+    const noi = b.loai === 'bam'
+      ? `<b>Bấm: ${esc(b.nhan)}</b> <span class="muted">(${esc(tenTrang(b.trang))})</span>`
+      : b.loai === 'roi'
+        ? `<span class="muted">Rời ${esc(tenTrang(b.trang))} — cuộn ${so(b.sau)}% trang, ở lại ${so(b.giay)} giây</span>`
+        : `Xem ${esc(tenTrang(b.trang))}${moiPhien && b.nguon && b.nguon !== 'Trong web' ? ` <span class="muted">· ${b.nguon === 'Vào thẳng' ? 'vào thẳng' : 'đến từ ' + esc(b.nguon)}</span>` : ''}`;
     return `${moiPhien ? '<li class="tk-ph">Lượt vào mới</li>' : ''}<li><span class="muted tk-tm">${esc(tg(b.ts))}</span> ${noi}</li>`;
   }).join('');
   return `<details class="tk-kh"><summary><b>Khách #${esc(k.vid.slice(0, 6))}</b> · ${esc(k.thietBi || '')} · ${esc(k.nguon || '')} · ${esc(k.thanhPho || k.quocGia || '')} · ${tong > 1 ? `vào ${tong} lần` : 'lần đầu'} · <span class="muted">${esc(tg(k.cuoi))}</span> ${nhanDon}</summary><ul class="tk-hj">${buoc}</ul></details>`;
@@ -1057,6 +1099,7 @@ ${bang(im, false)}` : ''}</div>`;
   ${bang('Ngôn ngữ đang xem', tk.ngonNgu, (k) => NN[k] || k)}
   ${bang('Trình duyệt / ứng dụng', tk.trinhDuyet)}
 </div>
+${bangDoc(tk.docTheoNguon)}
 <div class="card" style="margin-top:14px"><h2>Đọc bảng "Khách đến từ đâu" cho đúng</h2>
   <p><b>Cột "trang/người" (thêm 21/12/2026) quan trọng hơn cột số người.</b> Nó là số
     trang trung bình một người xem trước khi rời web. <b>Khoảng 1,0 trang/người nghĩa là

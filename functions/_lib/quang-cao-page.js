@@ -86,7 +86,7 @@ ${msg ? `<div class="qc-box qc-ok">${esc(msg)}</div>` : ''}${loiMsg ? `<div clas
       : (loi(data.tuKhoa) || loi(data.cumTu) || '<p class="muted">Chưa có dữ liệu từ khoá.</p>');
 
   const bangGia = ok(data.giaThau)
-    ? `<table class="tk-t"><tr><th class="tk-k">Từ khoá</th><th class="tk-n">Lượt tìm/tháng</th><th class="tk-n">Cạnh tranh</th><th class="tk-n">Giá thầu lên đầu trang</th></tr>${data.giaThau.map((r) =>
+    ? `<table class="tk-t"><tr><th class="tk-k">Từ khoá</th><th class="tk-n">Lượt tìm/tháng</th><th class="tk-n">Cạnh tranh</th><th class="tk-n">Giá thầu lên đầu trang</th></tr>${data.giaThau.slice(0, 15).map((r) =>
       `<tr><td class="tk-k">${esc(r.tu)}</td><td class="tk-n">${so(r.luotTimThang)}</td><td class="tk-n">${esc(r.canhTranh || '—')}</td><td class="tk-n">${d(r.thauThap)} – ${d(r.thauCao)}</td></tr>`).join('')}</table>
 <p class="muted" style="margin-top:8px">Giá thầu là mức Google ước tính cho mỗi lượt bấm (thấp – cao). Giá thật mỗi lượt thường thấp hơn.</p>`
     : `${loi(data.giaThau)}<p class="muted" style="margin:8px 0">Trong lúc Google chưa cho xem trực tiếp, đây là giá đã tra sẵn ngày ${esc(goiY.ngay.split('-').reverse().join('/'))} (mỗi lượt bấm, thấp – cao):</p>
@@ -141,7 +141,8 @@ ${che === 'goiy' ? '<div class="qc-box qc-ok">Đây là bản nháp gợi ý t�
 ${cardGoiY}
 <div class="card"><h2>Chiến dịch</h2>${bangCD}</div>
 <details class="card"><summary style="cursor:pointer;font-weight:600;font-size:17px">Chi từng ngày (bấm để mở)</summary><div style="margin-top:10px">${bangNgay}</div></details>
-<details class="card"><summary style="cursor:pointer;font-weight:600;font-size:17px">Từ khoá: tốn bao nhiêu, đứng đâu (bấm để mở)</summary><div style="margin-top:10px">${bangTK}</div></details>
+<p class="muted" style="margin:6px 0 14px">Danh sách đầy đủ từ khoá đang mua, tốn bao nhiêu và đứng hạng mấy trong khu vực: xem ở <a href="/admin/thong-ke">Thống kê</a>.</p>
+<details class="card"><summary style="cursor:pointer;font-weight:600;font-size:17px">Chỉnh giá thầu từng từ khoá (bấm để mở)</summary><div style="margin-top:10px">${bangTK}</div></details>
 ${formTao}`,
   });
 }

@@ -127,7 +127,7 @@ export async function docTuKhoaDangMua(env) {
   const rows = await gaql(env, `SELECT ad_group_criterion.keyword.text, ad_group_criterion.cpc_bid_micros,
       metrics.cost_micros, metrics.clicks, metrics.average_cpc
       FROM keyword_view WHERE segments.date DURING LAST_30_DAYS AND ad_group_criterion.status = 'ENABLED'
-      ORDER BY metrics.cost_micros DESC LIMIT 30`);
+      ORDER BY metrics.cost_micros DESC LIMIT 40`);
   const m = new Map();
   for (const r of rows) {
     const tu = r.adGroupCriterion.keyword.text;
@@ -135,7 +135,7 @@ export async function docTuKhoaDangMua(env) {
     a.chi += vnd(r.metrics.costMicros); a.bam += Number(r.metrics.clicks || 0);
     m.set(tu, a);
   }
-  return [...m.values()].map((a) => ({ ...a, cpc: a.bam ? Math.round(a.chi / a.bam) : 0 }));
+  return [...m.values()].slice(0, 20).map((a) => ({ ...a, cpc: a.bam ? Math.round(a.chi / a.bam) : 0 }));
 }
 
 /* ---------- Đọc số liệu (30 ngày) ---------- */

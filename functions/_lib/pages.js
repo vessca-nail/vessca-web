@@ -3,6 +3,7 @@
 import { keywordLibrary, categories } from '../../site.config.mjs';
 // Số liệu Google Search Console. GitHub Action ghi đè file này mỗi sáng,
 // nên nó đi kèm bản deploy — không gọi API lúc khách xem trang.
+import { theTuKhoaVaHang } from './xep-hang-page.js';
 import gsc from '../../data/gsc/latest.json' with { type: 'json' };
 import gscLichSu from '../../data/gsc/lich-su.json' with { type: 'json' };
 import gscChiMuc from '../../data/gsc/index-status.json' with { type: 'json' };
@@ -1117,6 +1118,7 @@ ${bangDoc(tk.docTheoNguon)}
 </div>
 <div class="card" style="margin-top:14px"><h2>Giờ khách vào web (giờ Việt Nam)</h2><div class="tk-chart">${gio}</div></div>
 ${khachHtml}
+${theTuKhoaVaHang()}
 ${gscHtml}
 <p class="muted" style="margin-top:14px">Dữ liệu truy cập được giữ 400 ngày. Phần Google ở trên lấy từ Search Console, cập nhật mỗi sáng.</p>`,
   });

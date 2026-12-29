@@ -17,6 +17,8 @@ import { chayDinhKy } from '../_lib/anh-blog.js';
 import { layThongKe } from '../_lib/thong-ke.js';
 import { loginPage, listPage, editorPage, designPage, mediaPage, statusPage, bookingsPage, thongKePage } from '../_lib/pages.js';
 import * as ads from '../_lib/ads.js';
+import * as meta from '../_lib/meta-ads.js';
+import { trangMeta } from '../_lib/meta-page.js';
 import { trangQuangCao, trangXacNhan } from '../_lib/quang-cao-page.js';
 import goiYTuKhoa from '../../data/ads/tu-khoa-nghien-cuu.json' with { type: 'json' };
 import * as xh from '../_lib/xep-hang.js';
@@ -205,6 +207,27 @@ export async function onRequest(context) {
         } catch (e) {
           return redirect(`/admin/quang-cao?loi=${encodeURIComponent(String(e.message).slice(0, 500))}`);
         }
+      }
+
+      // ---------- Quảng cáo Meta (chi phí đã chạy) ----------
+      case path === 'meta': {
+        const flash = { msg: url.searchParams.get('msg'), loiMsg: url.searchParams.get('loi') };
+        const tay = await meta.docGhiTay(env);
+        let api = null, loiApi = '';
+        if (meta.coApi(env)) { try { api = await meta.docTuMeta(env); } catch (e) { loiApi = String(e.message); } }
+        const homNay = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+        return html(trangMeta({ coApi: meta.coApi(env), api, loiApi, tay, homNay, ...flash }));
+      }
+
+      case path === 'meta/them' && method === 'POST': {
+        const f = Object.fromEntries([...(await request.formData()).entries()].map(([k, v]) => [k, String(v)]));
+        const kq = await meta.themGhiTay(env, f);
+        return redirect(kq.loi ? `/admin/meta?loi=${encodeURIComponent(kq.loi)}` : `/admin/meta?msg=${encodeURIComponent('Đã lưu chi phí Meta.')}`);
+      }
+
+      case path === 'meta/xoa' && method === 'POST': {
+        await meta.xoaGhiTay(env, (await request.formData()).get('id'));
+        return redirect('/admin/meta?msg=' + encodeURIComponent('Đã xoá khoản này.'));
       }
 
       // ---------- Đơn đặt lịch từ website ----------

@@ -5,7 +5,8 @@
  *  Hai nguồn số liệu, cộng lại để xem trong /admin/meta:
  *   1. TỰ ĐỘNG từ Meta (nếu có đủ 2 biến trên Cloudflare):
  *        META_ACCESS_TOKEN    mã truy cập (System User token, quyền ads_read)
- *        META_AD_ACCOUNT_ID   mã tài khoản quảng cáo (chỉ số, có hoặc không có "act_")
+ *        META_AD_ACCOUNT_ID   mã tài khoản quảng cáo (chỉ số, có hoặc không có "act_"); nhiều tài khoản thì cách nhau dấu phẩy
+ *        META_USD_RATE        (tuỳ chọn) tỷ giá 1 USD ra đồng cho tài khoản tính bằng USD, mặc định 26000
  *        META_API_VERSION     (tuỳ chọn) mặc định v21.0
  *   2. GHI TAY: nhập số tiền đã chạy (ví dụ lấy từ Ads Manager) → lưu trong D1,
  *      bảng meta_chi. Dùng cho khoảng thời gian trước khi nối API.
@@ -13,7 +14,10 @@
  */
 
 export const coApi = (env) => !!(env.META_ACCESS_TOKEN && env.META_AD_ACCOUNT_ID);
-const taiKhoan = (env) => `act_${String(env.META_AD_ACCOUNT_ID).replace(/\D/g, '')}`;
+/** META_AD_ACCOUNT_ID có thể là nhiều mã, cách nhau bằng dấu phẩy */
+const dsTaiKhoan = (env) => String(env.META_AD_ACCOUNT_ID).split(/[,\s]+/).map((x) => x.replace(/\D/g, '')).filter(Boolean).map((x) => `act_${x}`);
+/** Tỷ giá ước tính để quy tài khoản tính bằng USD ra đồng (đặt META_USD_RATE nếu muốn đổi) */
+const tyGia = (env) => Number(env.META_USD_RATE) || 26000;
 
 async function taoBang(db) {
   await db.prepare(`CREATE TABLE IF NOT EXISTS meta_chi (
@@ -53,34 +57,27 @@ export async function xoaGhiTay(env, id) {
 /** Đọc chi phí 90 ngày gần nhất từ Meta, theo ngày × chiến dịch. Chỉ đọc. */
 export async function docTuMeta(env, tu = '') {
   const ver = env.META_API_VERSION || 'v21.0';
-  const q = new URLSearchParams({
-    level: 'campaign', time_increment: '1',
-    ...(tu ? { time_range: JSON.stringify({ since: tu, until: new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10) }) } : { date_preset: 'last_90d' }),
-    fields: 'campaign_name,spend,clicks,impressions,date_start', limit: '500', access_token: env.META_ACCESS_TOKEN,
-  });
-  let u = `https://graph.facebook.com/${ver}/${taiKhoan(env)}/insights?${q}`;
   const dong = [];
-  for (let i = 0; i < 6 && u; i++) {
-    const r = await fetch(u);
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(`Meta ${r.status}: ${String(d.error?.message || 'lỗi không rõ').slice(0, 300)}`);
-    for (const x of d.data || []) {
-      dong.push({ ngay: x.date_start, chienDich: x.campaign_name || '', chi: Math.round(Number(x.spend || 0)), bam: Number(x.clicks || 0), hienRa: Number(x.impressions || 0) });
+  for (const tk of dsTaiKhoan(env)) {
+    const q = new URLSearchParams({
+      level: 'campaign', time_increment: '1',
+      ...(tu ? { time_range: JSON.stringify({ since: tu, until: new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10) }) } : { date_preset: 'last_90d' }),
+      fields: 'campaign_name,spend,clicks,impressions,date_start,account_currency', limit: '500', access_token: env.META_ACCESS_TOKEN,
+    });
+    let u = `https://graph.facebook.com/${ver}/${tk}/insights?${q}`;
+    for (let i = 0; i < 6 && u; i++) {
+      const r = await fetch(u);
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(`Meta ${tk} ${r.status}: ${String(d.error?.message || 'lỗi không rõ').slice(0, 300)}`);
+      for (const x of d.data || []) {
+        const usd = x.account_currency === 'USD';
+        const chi = usd ? Math.round(Number(x.spend || 0) * tyGia(env)) : Math.round(Number(x.spend || 0));
+        dong.push({ ngay: x.date_start, chienDich: `${x.campaign_name || ''}${usd ? ' (USD, quy đổi)' : ''}`, chi, bam: Number(x.clicks || 0), hienRa: Number(x.impressions || 0) });
+      }
+      u = d.paging?.next || null;
     }
-    u = d.paging?.next || null;
   }
   return dong;
-}
-
-/** Chi tháng này (giờ VN): Meta tự động + nhập tay. Trả { api, tay, tong, loi } */
-export async function docChiThangNay(env, thang) {
-  const tay = (await docGhiTay(env)).filter((r) => r.ngay.startsWith(thang)).reduce((a, r) => a + r.so_tien, 0);
-  let api = 0, loi = '';
-  if (coApi(env)) {
-    try { api = (await docTuMeta(env)).filter((r) => r.ngay.startsWith(thang)).reduce((a, r) => a + r.chi, 0); }
-    catch (e) { loi = String(e.message); }
-  }
-  return { api, tay, tong: api + tay, loi };
 }
 
 /** Meta + nhập tay gom theo tháng từ ngày `tu`. Trả { 'YYYY-MM': {chi,bam,hienRa} } và loi */

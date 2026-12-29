@@ -41,23 +41,39 @@ const text = (msg, status = 400) =>
   new Response(msg, { status, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 
 const thangVN = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 7);
-async function theChi(env, thangChon) {
+async function theChi(env, kyChon) {
   const homNay = thangVN();
-  const thang = /^\d{4}-(0[1-9]|1[0-2])$/.test(thangChon || '') && thangChon <= homNay ? thangChon : homNay;
-  // 3 tháng: tháng đang chọn + 2 tháng trước đó
-  const [y, mo] = thang.split('-').map(Number);
-  const thangs = [0, 1, 2].map((i) => new Date(Date.UTC(y, mo - 1 - i, 1)).toISOString().slice(0, 7));
-  const tu = `${thangs[2]}-01`;
+  const nam = homNay.slice(0, 4);
+  const lui = (n) => new Date(Date.UTC(Number(nam), Number(homNay.slice(5)) - 1 - n, 1)).toISOString().slice(0, 7);
+  // Kỳ xem: 1 tháng cụ thể, "3t" = 3 tháng gần nhất, "nam" = cả năm nay
+  let ky = String(kyChon || '');
+  if (!(ky === '3t' || ky === 'nam' || (/^\d{4}-(0[1-9]|1[0-2])$/.test(ky) && ky <= homNay))) ky = homNay;
+  let cacThang, bangThang, nhan;
+  if (ky === '3t') { cacThang = [lui(0), lui(1), lui(2)]; bangThang = cacThang; nhan = '3 tháng gần nhất'; }
+  else if (ky === 'nam') {
+    cacThang = Array.from({ length: Number(homNay.slice(5)) }, (_, i) => `${nam}-${String(i + 1).padStart(2, '0')}`).reverse();
+    bangThang = cacThang; nhan = `Năm ${nam}`;
+  } else {
+    const [y, mo] = ky.split('-').map(Number);
+    cacThang = [ky];
+    bangThang = [0, 1, 2].map((i) => new Date(Date.UTC(y, mo - 1 - i, 1)).toISOString().slice(0, 7));
+    nhan = `Tháng ${mo}/${y}`;
+  }
+  const tu = `${bangThang[bangThang.length - 1]}-01`;
   let gTheo = null, loiGoogle = '';
   if (ads.thieuBien(env).length) loiGoogle = 'Chưa cấu hình';
   else { try { gTheo = await ads.docTheoThang(env, tu); } catch (e) { loiGoogle = e.chuaKetNoi ? 'Chưa kết nối' : String(e.message).slice(0, 120); } }
   const mTheo = await meta.docTheoThang(env, tu);
   let dt = { m: {}, capNhat: '' };
   try { dt = await docDoanhThuThang(env, tu); } catch { /* chưa có doanh thu */ }
-  // danh sách tháng để chọn: 12 tháng gần nhất
-  const ds = Array.from({ length: 12 }, (_, i) => new Date(Date.UTC(Number(homNay.slice(0, 4)), Number(homNay.slice(5)) - 1 - i, 1)).toISOString().slice(0, 7));
-  return theChiThang({ thang, dsThang: ds, google: gTheo ? (gTheo[thang]?.chi || 0) : null, meta: mTheo.loi ? null : (mTheo.m[thang]?.chi || 0), loiGoogle, loiMeta: mTheo.loi.slice(0, 120), doanhThu: dt.m[thang] || null, capNhatDT: dt.capNhat })
-    + bangTheoThang({ thangs, google: gTheo, meta: mTheo.m, doanhThu: dt.m, loiGoogle, loiMeta: mTheo.loi.slice(0, 120) });
+  const cong = (m, k) => cacThang.reduce((a, t) => a + (m?.[t]?.[k] || 0), 0);
+  const dtKy = cacThang.some((t) => dt.m[t]) ? { tong: cong(dt.m, 'tong'), don: cong(dt.m, 'don'), tip: cong(dt.m, 'tip') } : null;
+  const luaChon = [
+    ...Array.from({ length: Math.min(12, Number(homNay.slice(5)) + 11) }, (_, i) => { const t = lui(i); return { v: t, nhan: `Tháng ${Number(t.slice(5))}/${t.slice(0, 4)}` }; }),
+    { v: '3t', nhan: '3 tháng gần nhất' }, { v: 'nam', nhan: `Năm ${nam}` },
+  ];
+  return theChiThang({ nhan, ky, luaChon, google: gTheo ? cong(gTheo, 'chi') : null, meta: mTheo.loi ? null : cong(mTheo.m, 'chi'), loiGoogle, loiMeta: mTheo.loi.slice(0, 120), doanhThu: dtKy, capNhatDT: dt.capNhat })
+    + bangTheoThang({ thangs: bangThang, google: gTheo, meta: mTheo.m, doanhThu: dt.m, loiGoogle, loiMeta: mTheo.loi.slice(0, 120) });
 }
 
 const redirect = (to, headers = {}) =>
@@ -205,7 +221,7 @@ export async function onRequest(context) {
         const tkHoi = (url.searchParams.get('tk') || '').split(/\r?\n/).map((x) => x.trim()).filter(Boolean).slice(0, 10);
         try {
           const data = await ads.docSoLieu(env, tkHoi.length ? tkHoi : undefined);
-          return html(trangQuangCao({ tinhTrang: 'ok', data, tuKhoaHoi: tkHoi, che: url.searchParams.get('che'), the: await theChi(env, url.searchParams.get('thang')), ...flash }));
+          return html(trangQuangCao({ tinhTrang: 'ok', data, tuKhoaHoi: tkHoi, che: url.searchParams.get('che'), the: await theChi(env, url.searchParams.get('ky')), ...flash }));
         } catch (e) {
           if (e.chuaKetNoi) return html(trangQuangCao({ tinhTrang: 'chuaKetNoi', ...flash }));
           return html(trangQuangCao({ tinhTrang: 'loi', loiMsg: String(e.message) }));

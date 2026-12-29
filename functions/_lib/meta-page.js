@@ -5,16 +5,15 @@ const d = (n) => `${so(n)}đ`;
 const dmy = (s) => String(s).split('-').reverse().join('/');
 
 /** Thẻ tháng đang chọn: Google Ads | Meta | Tổng chi | Doanh thu. google, meta = số đồng hoặc null nếu không đọc được */
-export function theChiThang({ thang, dsThang = [], google, meta, loiGoogle = '', loiMeta = '', doanhThu = null, capNhatDT = '' }) {
-  const [y, mo] = thang.split('-');
+export function theChiThang({ nhan, ky, luaChon = [], google, meta, loiGoogle = '', loiMeta = '', doanhThu = null, capNhatDT = '' }) {
   const o = 'padding:0';
   const cot = (ten, v, loi) => `<div><div class="muted">${ten}</div><div style="font-size:26px;font-weight:700;margin:4px 0">${v == null ? '—' : d(v)}</div>${loi ? `<div class="muted" style="color:#a33">${esc(loi)}</div>` : ''}</div>`;
   const tong = (google || 0) + (meta || 0);
-  const chon = dsThang.length ? `<form method="get" action="/admin/quang-cao" style="margin:0"><label class="muted" for="thang">Tháng </label><select id="thang" name="thang" onchange="this.form.submit()" style="width:auto;display:inline-block">${dsThang.map((t) => `<option value="${t}"${t === thang ? ' selected' : ''}>${Number(t.slice(5))}/${t.slice(0, 4)}</option>`).join('')}</select></form>` : '';
+  const chon = luaChon.length ? `<form method="get" action="/admin/quang-cao" style="margin:0"><label class="muted" for="ky">Xem </label><select id="ky" name="ky" onchange="this.form.submit()" style="width:auto;display:inline-block">${luaChon.map((o) => `<option value="${o.v}"${o.v === ky ? ' selected' : ''}>${esc(o.nhan)}</option>`).join('')}</select></form>` : '';
   const dtCot = doanhThu
     ? `<div><div class="muted">Doanh thu (từ app tiệm)</div><div style="font-size:26px;font-weight:700;margin:4px 0">${d(doanhThu.tong)}</div><div class="muted" style="font-size:12.5px">${so(doanhThu.don)} đơn${doanhThu.tip ? ` · tip ${d(doanhThu.tip)}` : ''}${tong && doanhThu.tong ? ` · quảng cáo = ${(tong / doanhThu.tong * 100).toFixed(1).replace('.', ',')}% doanh thu` : ''}</div></div>`
-    : `<div><div class="muted">Doanh thu (từ app tiệm)</div><div style="font-size:26px;font-weight:700;margin:4px 0">—</div><div class="muted" style="font-size:12.5px">Chưa có số liệu tháng này${capNhatDT ? '' : ' (app chưa gửi lên)'}</div></div>`;
-  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">Chi quảng cáo tháng ${Number(mo)}/${y}</h2>${chon}</div>
+    : `<div><div class="muted">Doanh thu (từ app tiệm)</div><div style="font-size:26px;font-weight:700;margin:4px 0">—</div><div class="muted" style="font-size:12.5px">Chưa có số liệu kỳ này${capNhatDT ? '' : ' (app chưa gửi lên)'}</div></div>`;
+  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">Chi quảng cáo · ${esc(nhan)}</h2>${chon}</div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:10px">${cot('Google Ads', google, loiGoogle)}${cot('Meta (Facebook/Instagram)', meta, loiMeta)}<div><div class="muted">Tổng chi quảng cáo</div><div style="font-size:26px;font-weight:700;margin:4px 0">${d(tong)}</div>${google == null || meta == null ? '<div class="muted">Chưa gồm phần không đọc được</div>' : ''}</div>${dtCot}</div></div>`;
 }
 

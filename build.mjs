@@ -404,6 +404,18 @@ async function soNoiBo() {
 }
 
 // ============================================================
+/** Bài mỏng đã gộp vào bài trụ cột: link cũ chuyển hướng 301 sang bài mới, đủ 4 ngôn ngữ */
+async function bangChuyenHuong() {
+  const file = path.join(ROOT, 'content', 'redirects.json');
+  if (!(await exists(file))) return '';
+  const map = JSON.parse(await fs.readFile(file, 'utf8'));
+  const lines = [];
+  for (const [from, to] of Object.entries(map)) {
+    for (const l of langOrder) lines.push(`${blogPath(l)}/${from}/  ${blogPath(l)}/${to}/  301`);
+  }
+  return lines.join('\n') + '\n';
+}
+
 async function main() {
   const t0 = Date.now();
   console.log('\n▸ VESSCA — bắt đầu build\n');
@@ -552,7 +564,7 @@ async function main() {
     path.join(DIST, '_redirects'),
     `/blog.php   /blog/   301
 /post.php   /blog/   301
-`,
+${await bangChuyenHuong()}`,
     'utf8'
   );
 

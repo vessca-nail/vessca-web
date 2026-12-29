@@ -1,19 +1,19 @@
 {
- "dungLuc": "2026-12-28T00:31:13.505Z",
+ "dungLuc": "2026-12-29T00:31:14.309Z",
  "cuaSo": {
   "soNgay": 28,
-  "tu": "2026-12-01",
-  "den": "2026-12-28"
+  "tu": "2026-12-02",
+  "den": "2026-12-29"
  },
  "tong": {
-  "xem": 1529,
-  "khach": 1240,
-  "bam": 100
+  "xem": 1590,
+  "khach": 1297,
+  "bam": 104
  },
  "saiGon": {
-  "xem": 885,
-  "khach": 677,
-  "bam": 79
+  "xem": 914,
+  "khach": 704,
+  "bam": 82
  },
  "don": {
   "trongKy": 15,
@@ -25,18 +25,18 @@
  "nguon": [
   {
    "k": "Thẻ: fb",
-   "n": 994,
-   "kh": 952
+   "n": 1050,
+   "kh": 1001
   },
   {
    "k": "Vào thẳng",
-   "n": 161,
-   "kh": 103
+   "n": 164,
+   "kh": 106
   },
   {
    "k": "Thẻ: ig",
    "n": 115,
-   "kh": 92
+   "kh": 91
   },
   {
    "k": "Facebook",
@@ -45,13 +45,13 @@
   },
   {
    "k": "Instagram",
-   "n": 34,
-   "kh": 19
+   "n": 35,
+   "kh": 21
   },
   {
    "k": "Thẻ: chatgptcom",
-   "n": 16,
-   "kh": 6
+   "n": 19,
+   "kh": 9
   },
   {
    "k": "Google Tìm kiếm",
@@ -87,13 +87,13 @@
  "trang": [
   {
    "k": "/",
-   "n": 1255,
-   "kh": 1139
+   "n": 1313,
+   "kh": 1191
   },
   {
    "k": "/bang-gia/",
-   "n": 142,
-   "kh": 76
+   "n": 144,
+   "kh": 78
   },
   {
    "k": "/en/bang-gia/",
@@ -112,18 +112,23 @@
   },
   {
    "k": "/en/",
-   "n": 12,
-   "kh": 8
+   "n": 10,
+   "kh": 7
   },
   {
    "k": "/ko/bang-gia/",
-   "n": 4,
-   "kh": 3
+   "n": 5,
+   "kh": 4
   },
   {
    "k": "/en/goi-dau/",
    "n": 4,
    "kh": 4
+  },
+  {
+   "k": "/zh/goi-dau/",
+   "n": 2,
+   "kh": 2
   },
   {
    "k": "/zh/bang-gia/",
@@ -139,11 +144,6 @@
    "k": "/blog/nail-noel-di-lam-don-gian/",
    "n": 2,
    "kh": 2
-  },
-  {
-   "k": "/zh/goi-dau/",
-   "n": 1,
-   "kh": 1
   },
   {
    "k": "/zh/blog/nail-loang-galaxy/",
@@ -219,8 +219,8 @@
   },
   {
    "k": "Nút đặt lịch",
-   "n": 17,
-   "kh": 11
+   "n": 19,
+   "kh": 12
   },
   {
    "k": "Bảng giá: Đặt lịch",
@@ -233,9 +233,9 @@
    "kh": 6
   },
   {
-   "k": "Đổi ngôn ngữ: en",
+   "k": "Đổi ngôn ngữ: ko",
    "n": 6,
-   "kh": 5
+   "kh": 4
   },
   {
    "k": "Gửi đặt lịch",
@@ -243,9 +243,14 @@
    "kh": 6
   },
   {
-   "k": "Đổi ngôn ngữ: ko",
-   "n": 4,
-   "kh": 3
+   "k": "Đổi ngôn ngữ: en",
+   "n": 5,
+   "kh": 4
+  },
+  {
+   "k": "Chuẩn mực: mở bảng giá",
+   "n": 5,
+   "kh": 4
   },
   {
    "k": "Đầu trang: Instagram",
@@ -256,11 +261,6 @@
    "k": "Thanh dính: bảng giá",
    "n": 4,
    "kh": 4
-  },
-  {
-   "k": "Chuẩn mực: mở bảng giá",
-   "n": 4,
-   "kh": 3
   },
   {
    "k": "Ảnh đầu: xem bảng giá",
@@ -316,13 +316,13 @@
  "nutSaiGon": [
   {
    "k": "Menu: Bảng giá",
-   "n": 20,
-   "kh": 19
+   "n": 19,
+   "kh": 18
   },
   {
    "k": "Nút đặt lịch",
-   "n": 14,
-   "kh": 9
+   "n": 16,
+   "kh": 10
   },
   {
    "k": "Bảng giá: Đặt lịch",
@@ -335,12 +335,17 @@
    "kh": 6
   },
   {
+   "k": "Đổi ngôn ngữ: ko",
+   "n": 5,
+   "kh": 3
+  },
+  {
    "k": "Gửi đặt lịch",
    "n": 5,
    "kh": 5
   },
   {
-   "k": "Đổi ngôn ngữ: en",
+   "k": "Chuẩn mực: mở bảng giá",
    "n": 4,
    "kh": 3
   },
@@ -350,7 +355,7 @@
    "kh": 3
   },
   {
-   "k": "Đổi ngôn ngữ: ko",
+   "k": "Đổi ngôn ngữ: en",
    "n": 3,
    "kh": 2
   },
@@ -358,11 +363,6 @@
    "k": "Đầu trang: Instagram",
    "n": 3,
    "kh": 3
-  },
-  {
-   "k": "Chuẩn mực: mở bảng giá",
-   "n": 3,
-   "kh": 2
   },
   {
    "k": "Thanh dính: bảng giá",
@@ -403,8 +403,8 @@
  "thanhPho": [
   {
    "k": "Ho Chi Minh City",
-   "n": 885,
-   "kh": 677
+   "n": 914,
+   "kh": 704
   },
   {
    "k": "Biên Hòa",
@@ -423,18 +423,23 @@
   },
   {
    "k": "Thủ Đức",
-   "n": 18,
-   "kh": 15
+   "n": 19,
+   "kh": 16
   },
   {
    "k": "Mỹ Tho",
-   "n": 18,
-   "kh": 16
+   "n": 19,
+   "kh": 17
   },
   {
    "k": "Gò Vấp",
    "n": 17,
    "kh": 12
+  },
+  {
+   "k": "Vũng Tàu",
+   "n": 16,
+   "kh": 15
   },
   {
    "k": "Tân An",
@@ -444,11 +449,6 @@
   {
    "k": "Nha Trang",
    "n": 15,
-   "kh": 14
-  },
-  {
-   "k": "Vũng Tàu",
-   "n": 14,
    "kh": 14
   },
   {
@@ -468,25 +468,25 @@
   },
   {
    "k": "Council Bluffs",
-   "n": 11,
-   "kh": 11
+   "n": 12,
+   "kh": 12
   },
   {
    "k": "Bến Tre",
-   "n": 11,
-   "kh": 10
+   "n": 12,
+   "kh": 11
   }
  ],
  "quocGia": [
   {
    "k": "VN",
-   "n": 1417,
-   "kh": 1155
+   "n": 1472,
+   "kh": 1206
   },
   {
    "k": "US",
-   "n": 74,
-   "kh": 49
+   "n": 78,
+   "kh": 53
   },
   {
    "k": "CN",
@@ -499,14 +499,14 @@
    "kh": 5
   },
   {
-   "k": "GB",
+   "k": "SG",
    "n": 3,
    "kh": 3
   },
   {
-   "k": "SG",
-   "n": 2,
-   "kh": 2
+   "k": "GB",
+   "n": 3,
+   "kh": 3
   },
   {
    "k": "SE",
@@ -529,6 +529,11 @@
    "kh": 1
   },
   {
+   "k": "DE",
+   "n": 1,
+   "kh": 1
+  },
+  {
    "k": "CO",
    "n": 1,
    "kh": 1
@@ -547,18 +552,202 @@
  "thietBi": [
   {
    "k": "Điện thoại",
-   "n": 1344,
-   "kh": 1140
+   "n": 1400,
+   "kh": 1191
   },
   {
    "k": "Máy tính",
-   "n": 109,
-   "kh": 64
+   "n": 115,
+   "kh": 70
   },
   {
    "k": "Máy tính bảng",
-   "n": 76,
+   "n": 75,
    "kh": 38
+  }
+ ],
+ "trinhDuyet": [
+  {
+   "k": "Facebook/Instagram",
+   "n": 1251,
+   "kh": 1125
+  },
+  {
+   "k": "Chrome",
+   "n": 168,
+   "kh": 96
+  },
+  {
+   "k": "Safari",
+   "n": 154,
+   "kh": 64
+  },
+  {
+   "k": "Zalo",
+   "n": 6,
+   "kh": 5
+  },
+  {
+   "k": "Khác",
+   "n": 5,
+   "kh": 4
+  },
+  {
+   "k": "Edge",
+   "n": 5,
+   "kh": 2
+  },
+  {
+   "k": "Samsung",
+   "n": 1,
+   "kh": 1
+  }
+ ],
+ "docTheoNguon": [
+  {
+   "k": "Thẻ: fb",
+   "n": 49,
+   "sauTB": 5,
+   "giayTB": 13,
+   "nong": 49,
+   "vua": 0,
+   "sauThat": 0,
+   "duoi10giay": 31,
+   "tren30giay": 4
+  },
+  {
+   "k": "Thẻ: ig",
+   "n": 3,
+   "sauTB": 43,
+   "giayTB": 21,
+   "nong": 1,
+   "vua": 1,
+   "sauThat": 1,
+   "duoi10giay": 1,
+   "tren30giay": 0
+  },
+  {
+   "k": "Thẻ: chatgptcom",
+   "n": 3,
+   "sauTB": 73,
+   "giayTB": 11,
+   "nong": 0,
+   "vua": 1,
+   "sauThat": 2,
+   "duoi10giay": 2,
+   "tren30giay": 0
+  },
+  {
+   "k": "Instagram",
+   "n": 2,
+   "sauTB": 100,
+   "giayTB": 49,
+   "nong": 0,
+   "vua": 0,
+   "sauThat": 2,
+   "duoi10giay": 0,
+   "tren30giay": 2
+  },
+  {
+   "k": "Vào thẳng",
+   "n": 1,
+   "sauTB": 76,
+   "giayTB": 6,
+   "nong": 0,
+   "vua": 0,
+   "sauThat": 1,
+   "duoi10giay": 1,
+   "tren30giay": 0
+  },
+  {
+   "k": "Google Tìm kiếm",
+   "n": 1,
+   "sauTB": 6,
+   "giayTB": 15,
+   "nong": 1,
+   "vua": 0,
+   "sauThat": 0,
+   "duoi10giay": 0,
+   "tren30giay": 0
+  },
+  {
+   "k": "Facebook",
+   "n": 1,
+   "sauTB": 81,
+   "giayTB": 31,
+   "nong": 0,
+   "vua": 0,
+   "sauThat": 1,
+   "duoi10giay": 0,
+   "tren30giay": 1
+  }
+ ],
+ "docTheoTrang": [
+  {
+   "k": "/",
+   "n": 55,
+   "sauTB": 10,
+   "giayTB": 13,
+   "nong": 51,
+   "vua": 1,
+   "sauThat": 3,
+   "duoi10giay": 33,
+   "tren30giay": 4
+  },
+  {
+   "k": "/bang-gia/",
+   "n": 2,
+   "sauTB": 91,
+   "giayTB": 35,
+   "nong": 0,
+   "vua": 0,
+   "sauThat": 2,
+   "duoi10giay": 0,
+   "tren30giay": 2
+  },
+  {
+   "k": "/zh/goi-dau/",
+   "n": 1,
+   "sauTB": 100,
+   "giayTB": 14,
+   "nong": 0,
+   "vua": 0,
+   "sauThat": 1,
+   "duoi10giay": 0,
+   "tren30giay": 0
+  },
+  {
+   "k": "/ko/bang-gia/",
+   "n": 1,
+   "sauTB": 100,
+   "giayTB": 59,
+   "nong": 0,
+   "vua": 0,
+   "sauThat": 1,
+   "duoi10giay": 0,
+   "tren30giay": 1
+  },
+  {
+   "k": "/goi-dau/",
+   "n": 1,
+   "sauTB": 88,
+   "giayTB": 7,
+   "nong": 0,
+   "vua": 0,
+   "sauThat": 1,
+   "duoi10giay": 1,
+   "tren30giay": 0
+  },
+  {
+   "k": "/blog/nail-trang-guong/",
+   "n": 1,
+   "sauTB": 34,
+   "giayTB": 8,
+   "nong": 0,
+   "vua": 1,
+   "sauThat": 0,
+   "duoi10giay": 1,
+   "tren30giay": 0
   }
  ],
  "theoNgay": [
@@ -936,9 +1125,9 @@
   },
   {
    "ngay": "2026-12-28",
-   "xem": 17,
-   "khach": 16,
-   "bam": 2
+   "xem": 90,
+   "khach": 81,
+   "bam": 8
   }
  ]
 }

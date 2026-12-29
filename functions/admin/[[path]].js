@@ -78,13 +78,12 @@ async function theChi(env, kyChon, flash = {}) {
   const coTho = cacThang.some((t) => dt.m[t]?.tho != null);
   const laiLo = theLaiLo({
     nhan, ky, chiTho: coTho ? cong(dt.m, 'tho') : null, chiAds: (gTheo ? cong(gTheo, 'chi') : 0) + (mTheo.loi ? 0 : cong(mTheo.m, 'chi')),
-    chiKhac: khac.tong, dsKhac: khac.ds, thu: dtKy ? dtKy.tong : null, homNay: new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10), msg: flash.msg || '', loiMsg: flash.loiMsg || '',
+    chiKhac: khac.tong, dsKhac: khac.ds, thu: dtKy ? dtKy.tong : null, thangs: bangThang, dtThang: dt.m, adsThang: Object.fromEntries(bangThang.map((t) => [t, (gTheo?.[t]?.chi || 0) + (mTheo.loi ? 0 : (mTheo.m[t]?.chi || 0))])), homNay: new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10), msg: flash.msg || '', loiMsg: flash.loiMsg || '',
   });
   const tren = thanhChonKy({ ky, luaChon }) + laiLo + tongHopQuangCao({
-    nhan, ky, luaChon, thangs: bangThang,
+    nhan, ky, thangs: bangThang,
     g: { tong: gTheo ? tongKy(gTheo) : null, theoThang: gTheo || {}, loi: loiGoogle },
     m: { tong: mTheo.loi ? null : tongKy(mTheo.m), theoThang: mTheo.m, loi: mTheo.loi.slice(0, 120) },
-    doanhThu: dtKy, dtThang: dt.m, capNhatDT: dt.capNhat,
   });
   return { tren, metaPane: chiTietMeta({ thangs: bangThang, cacThang, m: mTheo.m, dong: mTheo.dong, loi: mTheo.loi.slice(0, 120) }), googlePane: bangThangNguon(gTheo || {}, bangThang) };
 }

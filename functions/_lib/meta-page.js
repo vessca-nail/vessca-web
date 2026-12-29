@@ -28,7 +28,7 @@ export function bangTheoThang({ thangs, google, meta, loiGoogle = '', loiMeta = 
 <p class="muted" style="margin-top:8px">Dòng nhỏ: lượt bấm · giá mỗi bấm · tỉ lệ bấm (bấm/hiện ra). Meta gồm cả khoản nhập tay (không có số bấm).${loiGoogle ? ` Google không đọc được: ${esc(loiGoogle)}.` : ''}${loiMeta ? ` Meta không đọc được: ${esc(loiMeta)}.` : ''}</p></div>`;
 }
 
-export function trangMeta({ coApi, api, loiApi, tay, msg, loiMsg, homNay, the = '' }) {
+export function trangMeta({ coApi, api, loiApi, nguon = [], tay, msg, loiMsg, homNay, the = '' }) {
   const tongApi = (api || []).reduce((a, r) => a + r.chi, 0);
   const tongTay = tay.reduce((a, r) => a + r.so_tien, 0);
   const bam = (api || []).reduce((a, r) => a + r.bam, 0);
@@ -50,6 +50,7 @@ export function trangMeta({ coApi, api, loiApi, tay, msg, loiMsg, homNay, the = 
     : loiApi
       ? `<div class="qc-box" style="border:1px solid #e3c4c4;background:#f6eaea;border-radius:10px;padding:14px 16px;margin:12px 0">Không đọc được từ Meta: ${esc(loiApi)}</div>`
       : `<div class="card"><h2>Từ Meta (90 ngày gần nhất)</h2>
+<p class="muted" style="margin-bottom:8px">Đã đọc ${nguon.length} tài khoản quảng cáo: ${nguon.map((n) => `${esc(n.tk.replace('act_', ''))} (${n.soDong} dòng)`).join(', ') || '—'}</p>
 ${bangCD.length ? `<table style="${tb}"><tr><th style="${td};text-align:left">Chiến dịch</th><th style="${tr}">Đã chi</th><th style="${tr}">Bấm</th><th style="${tr}">Hiện ra</th></tr>${bangCD.map((r) => `<tr><td style="${td}">${esc(r.ten)}</td><td style="${tr}">${d(r.chi)}</td><td style="${tr}">${so(r.bam)}</td><td style="${tr}">${so(r.hienRa)}</td></tr>`).join('')}</table>` : '<p class="muted">Meta chưa ghi nhận chi phí nào trong 90 ngày qua.</p>'}
 <details style="margin-top:10px"><summary style="cursor:pointer">Chi từng ngày</summary><table style="${tb};margin-top:8px">${[...api].sort((a, b) => b.ngay.localeCompare(a.ngay)).map((r) => `<tr><td style="${td}">${dmy(r.ngay)} · ${esc(r.chienDich)}</td><td style="${tr}">${d(r.chi)}</td></tr>`).join('')}</table></details></div>`;
 

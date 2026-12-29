@@ -7,6 +7,19 @@
  *  Không cần biết lập trình — chỉ sửa phần trong dấu nháy '...'
  */
 
+/**
+ * Kiểm soát chất lượng chỉ mục (SEO, 29/12/2026).
+ * Search Console: 123/222 URL "đã phát hiện, chưa lập chỉ mục", lượt hiển thị giảm 85%.
+ * - dungDangTu: bài có ngày đăng sau mốc này CHƯA lên web (đặt null để mở lại hẹn giờ).
+ * - toiThieuTu: bài tiếng Việt ngắn hơn số từ này tự gắn noindex và rời sitemap;
+ *   viết dày lên là tự được lập chỉ mục trở lại ở lần dựng sau.
+ * - Bản dịch en/ko/zh đi theo bản gốc: gốc đủ dày thì cả 4 ngôn ngữ cùng được lập chỉ mục.
+ */
+export const seoGuard = {
+  dungDangTu: '2026-12-29T09:00:00+07:00',
+  toiThieuTu: 400,
+};
+
 export const site = {
   // --- Thông tin cơ bản ---
   url: 'https://vessca.com',

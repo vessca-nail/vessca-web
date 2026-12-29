@@ -17,8 +17,8 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { site, categories, languages, langOrder, blogPath } from './site.config.mjs';
-import { renderBlogIndex, renderPost, render404, postView, postLangs } from './lib/render.mjs';
+import { seoGuard, site, categories, languages, langOrder, blogPath } from './site.config.mjs';
+import { renderBlogIndex, renderPost, render404, postView, postLangs, choIndex } from './lib/render.mjs';
 import { escXml, truncate, sanitizeHtml } from './lib/utils.mjs';
 import { trangBangGia, BANG_GIA_HREFLANG } from './lib/bang-gia.mjs';
 import { trangGoiDau } from './lib/goi-dau.mjs';
@@ -79,7 +79,11 @@ async function loadPosts() {
 
       // Bài hẹn ngày: publishedAt nằm ở tương lai thì chưa hiện lên web.
       // Mỗi ngày website được dựng lại một lần, tới ngày là bài tự xuất hiện.
-      if (post.publishedAt && new Date(post.publishedAt) > new Date()) {
+      if (
+        post.publishedAt &&
+        (new Date(post.publishedAt) > new Date() ||
+          (seoGuard.dungDangTu && new Date(post.publishedAt) > new Date(seoGuard.dungDangTu)))
+      ) {
         scheduled.push({ slug: post.slug, at: post.publishedAt, title: post.title });
         continue;
       }
@@ -198,7 +202,7 @@ function pickRelated(post, pool, limit = 3, dem = null) {
 
 /** Các bản ngôn ngữ của một bài, để sinh thẻ hreflang */
 const postAlternates = (post) =>
-  postLangs(post).map((l) => ({ lang: l, url: `${site.url}${blogPath(l)}/${post.slug}/` }));
+  postLangs(post).map((l) => ({ lang: l, url: `${site.url}${blogPath(l)}/${post.slug}/`, index: choIndex(post, l) }));
 
 /**
  * Nút đổi ngôn ngữ trên trang bài viết: ngôn ngữ nào có bản dịch thì
@@ -280,12 +284,13 @@ function buildSitemap(posts) {
     const alts = postAlternates(p);
     for (const { lang, url } of alts) {
       const v = postView(p, lang);
+      if (!choIndex(p, lang)) continue; // bài mỏng / bản dịch chưa đủ chất: không đưa vào sitemap
       entries.push({
         loc: url,
         lastmod: (p.updatedAt || p.publishedAt).slice(0, 10),
         changefreq: 'monthly',
         priority: '0.8',
-        alts,
+        alts: alts.filter((a) => a.index),
         image: p.coverImage
           ? p.coverImage.startsWith('http')
             ? p.coverImage

@@ -18,8 +18,8 @@ import { layThongKe } from '../_lib/thong-ke.js';
 import { loginPage, listPage, editorPage, designPage, mediaPage, statusPage, bookingsPage, thongKePage } from '../_lib/pages.js';
 import * as ads from '../_lib/ads.js';
 import * as meta from '../_lib/meta-ads.js';
-import { tongHopQuangCao } from '../_lib/meta-page.js';
-import { docDoanhThuThang } from '../_lib/doanh-thu.js';
+import { tongHopQuangCao, theLaiLo } from '../_lib/meta-page.js';
+import { docDoanhThuThang, docChiKhac, themChiKhac, xoaChiKhac } from '../_lib/doanh-thu.js';
 import { trangQuangCao, trangXacNhan } from '../_lib/quang-cao-page.js';
 import goiYTuKhoa from '../../data/ads/tu-khoa-nghien-cuu.json' with { type: 'json' };
 import * as xh from '../_lib/xep-hang.js';
@@ -41,7 +41,7 @@ const text = (msg, status = 400) =>
   new Response(msg, { status, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 
 const thangVN = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 7);
-async function theChi(env, kyChon) {
+async function theChi(env, kyChon, flash = {}) {
   const homNay = thangVN();
   const nam = homNay.slice(0, 4);
   const lui = (n) => new Date(Date.UTC(Number(nam), Number(homNay.slice(5)) - 1 - n, 1)).toISOString().slice(0, 7);
@@ -73,7 +73,14 @@ async function theChi(env, kyChon) {
     { v: '3t', nhan: '3 tháng gần nhất' }, { v: 'nam', nhan: `Năm ${nam}` },
   ];
   const tongKy = (m) => ({ chi: cong(m, 'chi'), bam: cong(m, 'bam'), hienRa: cong(m, 'hienRa') });
-  return tongHopQuangCao({
+  let khac = { ds: [], tong: 0 };
+  try { khac = await docChiKhac(env, cacThang); } catch { /* chưa có phụ phí */ }
+  const coTho = cacThang.some((t) => dt.m[t]?.tho != null);
+  const laiLo = theLaiLo({
+    nhan, ky, chiTho: coTho ? cong(dt.m, 'tho') : null, chiAds: (gTheo ? cong(gTheo, 'chi') : 0) + (mTheo.loi ? 0 : cong(mTheo.m, 'chi')),
+    chiKhac: khac.tong, dsKhac: khac.ds, thu: dtKy ? dtKy.tong : null, homNay: new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10), msg: flash.msg || '', loiMsg: flash.loiMsg || '',
+  });
+  return laiLo + tongHopQuangCao({
     nhan, ky, luaChon, thangs: bangThang,
     g: { tong: gTheo ? tongKy(gTheo) : null, theoThang: gTheo || {}, loi: loiGoogle },
     m: { tong: mTheo.loi ? null : tongKy(mTheo.m), theoThang: mTheo.m, loi: mTheo.loi.slice(0, 120) },
@@ -226,11 +233,24 @@ export async function onRequest(context) {
         const tkHoi = (url.searchParams.get('tk') || '').split(/\r?\n/).map((x) => x.trim()).filter(Boolean).slice(0, 10);
         try {
           const data = await ads.docSoLieu(env, tkHoi.length ? tkHoi : undefined);
-          return html(trangQuangCao({ tinhTrang: 'ok', data, tuKhoaHoi: tkHoi, che: url.searchParams.get('che'), the: await theChi(env, url.searchParams.get('ky')), ...flash }));
+          return html(trangQuangCao({ tinhTrang: 'ok', data, tuKhoaHoi: tkHoi, che: url.searchParams.get('che'), the: await theChi(env, url.searchParams.get('ky'), flash), msg: undefined, loiMsg: undefined }));
         } catch (e) {
           if (e.chuaKetNoi) return html(trangQuangCao({ tinhTrang: 'chuaKetNoi', ...flash }));
           return html(trangQuangCao({ tinhTrang: 'loi', loiMsg: String(e.message) }));
         }
+      }
+
+      case path === 'quang-cao/chi-khac' && method === 'POST': {
+        const f = Object.fromEntries([...(await request.formData()).entries()].map(([k, v]) => [k, String(v)]));
+        const kq = await themChiKhac(env, f);
+        const ky = encodeURIComponent(f.ky || '');
+        return redirect(`/admin/quang-cao?ky=${ky}&${kq.loi ? 'loi=' + encodeURIComponent(kq.loi) : 'msg=' + encodeURIComponent('Đã lưu phụ phí.')}`);
+      }
+
+      case path === 'quang-cao/chi-khac/xoa' && method === 'POST': {
+        const f = await request.formData();
+        await xoaChiKhac(env, f.get('id'));
+        return redirect(`/admin/quang-cao?ky=${encodeURIComponent(String(f.get('ky') || ''))}&msg=${encodeURIComponent('Đã xoá khoản này.')}`);
       }
 
       case path === 'quang-cao/ket-noi': {

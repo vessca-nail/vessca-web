@@ -40,3 +40,26 @@ export function tongHopQuangCao({ nhan, ky, luaChon = [], thangs, g, m, doanhThu
 <div><div class="muted">Quảng cáo chiếm</div>${big(doanhThu && doanhThu.tong ? pt(chi, doanhThu.tong) : '—', 'trên doanh thu')}</div></div>${hangDt}</div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start">${cot('Google Ads', '#4285f4', g.tong, g.theoThang, thangs, g.loi)}${cot('Meta (Facebook / Instagram)', '#1877f2', m.tong, m.theoThang, thangs, m.loi)}</div>`;
 }
+
+/** Thẻ lãi/lỗ ở trên cùng: tiền thợ, quảng cáo, phụ phí khác → tổng chi → thu nhập → lợi nhuận, mỗi số kèm % trên thu nhập */
+export function theLaiLo({ nhan, ky, chiTho, chiAds, chiKhac, dsKhac = [], thu, homNay, loiMsg = '', msg = '' }) {
+  const coThu = thu != null && thu > 0;
+  const p = (v) => (coThu && v != null ? `<span class="muted" style="font-size:14px;margin-left:6px">${pt(v, thu)}</span>` : '');
+  const o = (ten, v, ghiChu = '') => `<div><div class="muted">${ten}</div><div style="font-size:24px;font-weight:700;margin:4px 0">${v == null ? '—' : d(v)}${p(v)}</div>${ghiChu ? `<div class="muted" style="font-size:12.5px">${ghiChu}</div>` : ''}</div>`;
+  const tong = (chiTho || 0) + (chiAds || 0) + (chiKhac || 0);
+  const loi = thu == null ? null : thu - tong;
+  const thieuTho = chiTho == null;
+  const ds = dsKhac.map((r) => `<tr><td style="padding:5px 4px;border-bottom:1px solid var(--line)">${r.ngay.split('-').reverse().join('/')}</td><td style="padding:5px 4px;border-bottom:1px solid var(--line)">${esc(r.ghi_chu || '')}</td><td style="padding:5px 4px;border-bottom:1px solid var(--line);text-align:right">${d(r.so_tien)}</td><td style="padding:5px 4px;border-bottom:1px solid var(--line);text-align:right"><form method="post" action="/admin/quang-cao/chi-khac/xoa" style="margin:0"><input type="hidden" name="id" value="${r.id}"><input type="hidden" name="ky" value="${esc(ky)}"><button class="btn small" style="padding:2px 8px">Xoá</button></form></td></tr>`).join('');
+  return `<div class="card" style="border-top:4px solid #0a7d4b"><h2 style="margin:0 0 6px">Lãi / lỗ · ${esc(nhan)}</h2>
+${msg ? `<p style="color:#0a7d4b">${esc(msg)}</p>` : ''}${loiMsg ? `<p style="color:#a33">${esc(loiMsg)}</p>` : ''}
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px">
+${o('Thu nhập (doanh thu)', thu, coThu ? '' : 'Chưa có số liệu từ app tiệm')}
+${o('Tiền thợ', chiTho, thieuTho ? 'App tiệm chưa gửi tiền thợ' : '')}
+${o('Tiền quảng cáo', chiAds)}
+${o('Phụ phí khác', chiKhac, 'nhập tay ở dưới')}
+${o('Tổng chi', tong, thieuTho ? 'Chưa gồm tiền thợ' : '')}
+<div><div class="muted">Lợi nhuận</div><div style="font-size:24px;font-weight:700;margin:4px 0;color:${loi != null && loi < 0 ? '#a33' : '#0a7d4b'}">${loi == null ? '—' : d(loi)}${loi == null ? '' : p(loi)}</div></div></div>
+<details style="margin-top:12px"><summary style="cursor:pointer">Phụ phí khác (mặt bằng, điện nước, vật liệu…)</summary>
+<form method="post" action="/admin/quang-cao/chi-khac" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><input type="hidden" name="ky" value="${esc(ky)}"><input type="date" name="ngay" value="${homNay}" max="${homNay}" required><input name="soTien" inputmode="numeric" placeholder="Số tiền (đ)" required style="width:140px"><input name="ghiChu" placeholder="Ghi chú (vd: tiền điện)" style="flex:1;min-width:160px"><button class="btn">Thêm</button></form>
+${ds ? `<table style="width:100%;border-collapse:collapse">${ds}</table>` : '<p class="muted">Chưa có khoản nào trong kỳ này.</p>'}</details></div>`;
+}

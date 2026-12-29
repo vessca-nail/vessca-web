@@ -13,6 +13,7 @@
  */
 
 import { checkKey } from './auth.js';
+import { ghiDoanhThu } from './doanh-thu.js';
 
 const JSON_HEADERS = { 'Content-Type': 'application/json; charset=utf-8' };
 
@@ -321,6 +322,15 @@ export async function onRequest({ request, env, ctx }) {
       }
       return await ghiChuongTrinh(request, env);
     }
+  }
+
+  if (path === '/api/booking/revenue' && method === 'POST') {
+    if (!env.BOOKINGS) return json({ ok: false, error: 'Chưa gắn kho dữ liệu.' }, 503);
+    const k = request.headers.get('X-Vessca-Key') ||
+      (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
+    if (!(await checkKey(k, 'instore-poll', env))) return json({ ok: false, error: 'Sai chìa khoá.' }, 401);
+    const kq = await ghiDoanhThu(request, env);
+    return kq.loi ? json({ ok: false, error: kq.loi }, kq.status) : json(kq);
   }
 
   // Hai đường dưới đây dành cho máy ở tiệm — phải có chìa khoá mới vào được.

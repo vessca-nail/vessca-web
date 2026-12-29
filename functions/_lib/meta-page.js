@@ -6,7 +6,16 @@ const so = (n) => Number(n || 0).toLocaleString('vi-VN');
 const d = (n) => `${so(n)}đ`;
 const dmy = (s) => String(s).split('-').reverse().join('/');
 
-export function trangMeta({ coApi, api, loiApi, tay, msg, loiMsg, homNay }) {
+/** Thẻ so sánh chi tháng này: Google Ads | Meta | Tổng. g, m = số đồng hoặc null nếu không đọc được */
+export function theChiThang({ thang, google, meta, loiGoogle = '', loiMeta = '' }) {
+  const [y, mo] = thang.split('-');
+  const cot = (ten, v, loi, link) => `<div><div class="muted">${ten}</div><div style="font-size:26px;font-weight:700;margin:4px 0">${v == null ? '—' : d(v)}</div>${loi ? `<div class="muted" style="color:#a33">${esc(loi)}</div>` : `<a class="muted" href="${link}">Xem chi tiết</a>`}</div>`;
+  const tong = (google || 0) + (meta || 0);
+  return `<div class="card"><h2>Chi quảng cáo tháng ${Number(mo)}/${y}</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px">${cot('Google Ads', google, loiGoogle, '/admin/quang-cao')}${cot('Meta', meta, loiMeta, '/admin/meta')}<div><div class="muted">Tổng cộng</div><div style="font-size:26px;font-weight:700;margin:4px 0">${d(tong)}</div>${google == null || meta == null ? '<div class="muted">Chưa gồm phần không đọc được</div>' : ''}</div></div></div>`;
+}
+
+export function trangMeta({ coApi, api, loiApi, tay, msg, loiMsg, homNay, the = '' }) {
   const tongApi = (api || []).reduce((a, r) => a + r.chi, 0);
   const tongTay = tay.reduce((a, r) => a + r.so_tien, 0);
   const bam = (api || []).reduce((a, r) => a + r.bam, 0);
@@ -36,6 +45,7 @@ ${bangCD.length ? `<table style="${tb}"><tr><th style="${td};text-align:left">Ch
     body: `<h1 style="margin-bottom:6px">Quảng cáo Meta (Facebook / Instagram)</h1>
 <p class="muted" style="margin-bottom:12px"><a href="/admin/quang-cao">← Quảng cáo Google</a></p>
 ${msg ? `<div class="card" style="background:#e7f5ec">${esc(msg)}</div>` : ''}${loiMsg ? `<div class="card" style="background:#f6eaea">${esc(loiMsg)}</div>` : ''}
+${the}
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px">
 ${o('Tổng đã chi', d(tongApi + tongTay), 'tự động + nhập tay')}${coApi && !loiApi ? o('Từ Meta (90 ngày)', d(tongApi), bam ? `${so(bam)} bấm · ${so(hien)} hiện ra` : '') : ''}${o('Nhập tay', d(tongTay), `${tay.length} khoản`)}</div>
 ${khoiApi}

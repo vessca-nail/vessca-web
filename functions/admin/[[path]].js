@@ -18,7 +18,7 @@ import { layThongKe } from '../_lib/thong-ke.js';
 import { loginPage, listPage, editorPage, designPage, mediaPage, statusPage, bookingsPage, thongKePage } from '../_lib/pages.js';
 import * as ads from '../_lib/ads.js';
 import * as meta from '../_lib/meta-ads.js';
-import { trangMeta } from '../_lib/meta-page.js';
+import { trangMeta, theChiThang } from '../_lib/meta-page.js';
 import { trangQuangCao, trangXacNhan } from '../_lib/quang-cao-page.js';
 import goiYTuKhoa from '../../data/ads/tu-khoa-nghien-cuu.json' with { type: 'json' };
 import * as xh from '../_lib/xep-hang.js';
@@ -38,6 +38,16 @@ const json = (data, status = 200) =>
 
 const text = (msg, status = 400) =>
   new Response(msg, { status, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+
+const thangVN = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 7);
+async function theChi(env, bietGoogle) {
+  const thang = thangVN();
+  let google = null, loiGoogle = '';
+  if (ads.thieuBien(env).length) loiGoogle = 'Chưa cấu hình';
+  else { try { google = bietGoogle ?? (await ads.docChiThangNay(env)); } catch (e) { loiGoogle = e.chuaKetNoi ? 'Chưa kết nối' : String(e.message).slice(0, 120); } }
+  const m = await meta.docChiThangNay(env, thang);
+  return theChiThang({ thang, google, meta: m.loi ? null : m.tong, loiGoogle, loiMeta: m.loi.slice(0, 120) });
+}
 
 const redirect = (to, headers = {}) =>
   new Response(null, { status: 302, headers: { Location: to, ...headers } });
@@ -184,7 +194,7 @@ export async function onRequest(context) {
         const tkHoi = (url.searchParams.get('tk') || '').split(/\r?\n/).map((x) => x.trim()).filter(Boolean).slice(0, 10);
         try {
           const data = await ads.docSoLieu(env, tkHoi.length ? tkHoi : undefined);
-          return html(trangQuangCao({ tinhTrang: 'ok', data, tuKhoaHoi: tkHoi, che: url.searchParams.get('che'), ...flash }));
+          return html(trangQuangCao({ tinhTrang: 'ok', data, tuKhoaHoi: tkHoi, che: url.searchParams.get('che'), the: await theChi(env), ...flash }));
         } catch (e) {
           if (e.chuaKetNoi) return html(trangQuangCao({ tinhTrang: 'chuaKetNoi', ...flash }));
           return html(trangQuangCao({ tinhTrang: 'loi', loiMsg: String(e.message) }));
@@ -216,7 +226,7 @@ export async function onRequest(context) {
         let api = null, loiApi = '';
         if (meta.coApi(env)) { try { api = await meta.docTuMeta(env); } catch (e) { loiApi = String(e.message); } }
         const homNay = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
-        return html(trangMeta({ coApi: meta.coApi(env), api, loiApi, tay, homNay, ...flash }));
+        return html(trangMeta({ coApi: meta.coApi(env), api, loiApi, tay, homNay, the: await theChi(env), ...flash }));
       }
 
       case path === 'meta/them' && method === 'POST': {

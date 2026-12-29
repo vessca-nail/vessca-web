@@ -70,3 +70,14 @@ export async function docTuMeta(env) {
   }
   return dong;
 }
+
+/** Chi tháng này (giờ VN): Meta tự động + nhập tay. Trả { api, tay, tong, loi } */
+export async function docChiThangNay(env, thang) {
+  const tay = (await docGhiTay(env)).filter((r) => r.ngay.startsWith(thang)).reduce((a, r) => a + r.so_tien, 0);
+  let api = 0, loi = '';
+  if (coApi(env)) {
+    try { api = (await docTuMeta(env)).filter((r) => r.ngay.startsWith(thang)).reduce((a, r) => a + r.chi, 0); }
+    catch (e) { loi = String(e.message); }
+  }
+  return { api, tay, tong: api + tay, loi };
+}

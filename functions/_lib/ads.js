@@ -138,6 +138,25 @@ export async function docTuKhoaDangMua(env) {
   return [...m.values()].slice(0, 20).map((a) => ({ ...a, cpc: a.bam ? Math.round(a.chi / a.bam) : 0 }));
 }
 
+/* ---------- Chi tháng này (cho thẻ tổng hợp Google + Meta) ---------- */
+export async function docChiThangNay(env) {
+  const rows = await gaql(env, `SELECT metrics.cost_micros FROM customer WHERE segments.date DURING THIS_MONTH`);
+  return rows.reduce((a, r) => a + vnd(r.metrics.costMicros), 0);
+}
+
+/** Chi + bấm + hiện ra theo tháng, từ ngày `tu` (YYYY-MM-DD) tới hôm nay. Trả { 'YYYY-MM': {chi,bam,hienRa} } */
+export async function docTheoThang(env, tu) {
+  const rows = await gaql(env, `SELECT segments.month, metrics.cost_micros, metrics.clicks, metrics.impressions
+      FROM customer WHERE segments.date >= '${tu}' AND segments.date <= '${new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10)}'`);
+  const m = {};
+  for (const r of rows) {
+    const k = String(r.segments.month).slice(0, 7);
+    const a = m[k] || (m[k] = { chi: 0, bam: 0, hienRa: 0 });
+    a.chi += vnd(r.metrics.costMicros); a.bam += Number(r.metrics.clicks || 0); a.hienRa += Number(r.metrics.impressions || 0);
+  }
+  return m;
+}
+
 /* ---------- Đọc số liệu (30 ngày) ---------- */
 const TU_KHOA_GOI_Y = ['tiệm nail gần đây', 'tiệm nail bình thạnh', 'làm nail bình thạnh', 'nail hàn quốc', 'gội đầu dưỡng sinh bình thạnh'];
 

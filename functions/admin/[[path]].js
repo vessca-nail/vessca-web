@@ -18,7 +18,7 @@ import { layThongKe } from '../_lib/thong-ke.js';
 import { loginPage, listPage, editorPage, designPage, mediaPage, statusPage, bookingsPage, thongKePage } from '../_lib/pages.js';
 import * as ads from '../_lib/ads.js';
 import * as meta from '../_lib/meta-ads.js';
-import { theChiThang, bangTheoThang } from '../_lib/meta-page.js';
+import { tongHopQuangCao } from '../_lib/meta-page.js';
 import { docDoanhThuThang } from '../_lib/doanh-thu.js';
 import { trangQuangCao, trangXacNhan } from '../_lib/quang-cao-page.js';
 import goiYTuKhoa from '../../data/ads/tu-khoa-nghien-cuu.json' with { type: 'json' };
@@ -72,8 +72,13 @@ async function theChi(env, kyChon) {
     ...Array.from({ length: Math.min(12, Number(homNay.slice(5)) + 11) }, (_, i) => { const t = lui(i); return { v: t, nhan: `Tháng ${Number(t.slice(5))}/${t.slice(0, 4)}` }; }),
     { v: '3t', nhan: '3 tháng gần nhất' }, { v: 'nam', nhan: `Năm ${nam}` },
   ];
-  return theChiThang({ nhan, ky, luaChon, google: gTheo ? cong(gTheo, 'chi') : null, meta: mTheo.loi ? null : cong(mTheo.m, 'chi'), loiGoogle, loiMeta: mTheo.loi.slice(0, 120), doanhThu: dtKy, capNhatDT: dt.capNhat })
-    + bangTheoThang({ thangs: bangThang, google: gTheo, meta: mTheo.m, doanhThu: dt.m, loiGoogle, loiMeta: mTheo.loi.slice(0, 120) });
+  const tongKy = (m) => ({ chi: cong(m, 'chi'), bam: cong(m, 'bam'), hienRa: cong(m, 'hienRa') });
+  return tongHopQuangCao({
+    nhan, ky, luaChon, thangs: bangThang,
+    g: { tong: gTheo ? tongKy(gTheo) : null, theoThang: gTheo || {}, loi: loiGoogle },
+    m: { tong: mTheo.loi ? null : tongKy(mTheo.m), theoThang: mTheo.m, loi: mTheo.loi.slice(0, 120) },
+    doanhThu: dtKy, dtThang: dt.m, capNhatDT: dt.capNhat,
+  });
 }
 
 const redirect = (to, headers = {}) =>

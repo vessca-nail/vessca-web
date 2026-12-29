@@ -29,7 +29,7 @@ const CSS = `<style>
 .qc-ok{background:#e7f5ec;border-color:#bfe0cb}.qc-bad{background:#f6eaea;border-color:#e3c4c4}
 </style>`;
 
-export function trangQuangCao({ tinhTrang, thieu = [], data, tuKhoaHoi, msg, loiMsg, che, the = '' }) {
+export function trangQuangCao({ tinhTrang, thieu = [], data, tuKhoaHoi, msg, loiMsg, che, tren = '', googlePane = '', metaPane = '' }) {
   const dau = `${CSS}<h1 style="margin-bottom:6px">Quảng cáo Google</h1>
 ${msg ? `<div class="qc-box qc-ok">${esc(msg)}</div>` : ''}${loiMsg ? `<div class="qc-box qc-bad">${esc(loiMsg)}</div>` : ''}`;
 
@@ -136,7 +136,8 @@ ${che === 'goiy' ? '<div class="qc-box qc-ok">Đây là bản nháp gợi ý t�
     title: 'Quảng cáo', active: 'quangcao', wide: true,
     body: `${dau}
 <p class="muted" style="margin-bottom:14px">Cập nhật ${esc(new Date(data.capNhat).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }))} (số liệu 30 ngày gần nhất, Google có thể trễ vài giờ). <a href="/admin/quang-cao/ket-noi">Kết nối lại</a></p>
-${the}
+${tren}
+<div id="pane-google">${googlePane}
 <div class="tk-grid">${o('Đã chi (30 ngày)', d(tongChi))}${o('Lượt bấm', so(tongBam), tongBam ? `${d(Math.round(tongChi / tongBam))} mỗi lượt` : '')}${o('Hiện ra', so(tongHien))}</div>
 <div style="margin-top:18px"></div><div class="card"><h2>Mua từ khoá này cần bao nhiêu tiền</h2>${bangGia}${formHoi}</div>
 ${cardGoiY}
@@ -144,7 +145,8 @@ ${cardGoiY}
 <details class="card"><summary style="cursor:pointer;font-weight:600;font-size:17px">Chi từng ngày (bấm để mở)</summary><div style="margin-top:10px">${bangNgay}</div></details>
 <p class="muted" style="margin:6px 0 14px">Danh sách đầy đủ từ khoá đang mua, tốn bao nhiêu và đứng hạng mấy trong khu vực: xem ở <a href="/admin/thong-ke">Thống kê</a>.</p>
 <details class="card"><summary style="cursor:pointer;font-weight:600;font-size:17px">Chỉnh giá thầu từng từ khoá (bấm để mở)</summary><div style="margin-top:10px">${bangTK}</div></details>
-${formTao}`,
+${formTao}</div>
+<div id="pane-meta" hidden>${metaPane}</div>`,
   });
 }
 

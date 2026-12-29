@@ -95,3 +95,10 @@ export async function docTheoThang(env, tu) {
   }
   return { m, loi };
 }
+
+/** Chi tháng này (YYYY-MM) = Meta + ghi tay. Trả { tong, loi } — không bao giờ ném lỗi. */
+export async function docChiThangNay(env, thang) {
+  const tu = `${thang}-01`;
+  const { m, loi } = await docTheoThang(env, tu);
+  return { tong: (m[thang] || { chi: 0 }).chi, loi };
+}

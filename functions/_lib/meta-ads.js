@@ -89,11 +89,12 @@ export async function docTheoThang(env, tu) {
   };
   for (const r of await docGhiTay(env)) if (r.ngay >= tu) them(r.ngay, r.so_tien);
   let loi = '';
+  const dong = [];
   if (coApi(env)) {
-    try { for (const r of await docTuMeta(env, tu)) them(r.ngay, r.chi, r.bam, r.hienRa); }
+    try { for (const r of await docTuMeta(env, tu)) { them(r.ngay, r.chi, r.bam, r.hienRa); dong.push(r); } }
     catch (e) { loi = String(e.message); }
   }
-  return { m, loi };
+  return { m, loi, dong };
 }
 
 /** Chi tháng này (YYYY-MM) = Meta + ghi tay. Trả { tong, loi } — không bao giờ ném lỗi. */

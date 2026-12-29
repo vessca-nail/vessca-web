@@ -6,25 +6,40 @@ const pt = (a, b) => (b ? `${(a / b * 100).toFixed(1).replace('.', ',')}%` : '�
 const big = (v, sub = '') => `<div style="font-size:28px;font-weight:700;margin:4px 0">${v}</div>${sub ? `<div class="muted" style="font-size:12.5px">${sub}</div>` : ''}`;
 const hieuSuat = (a) => (a ? `${so(a.bam)} bấm · ${a.bam ? d(Math.round(a.chi / a.bam)) : '—'}/bấm${a.hienRa ? ` · ${pt(a.bam, a.hienRa)} tỉ lệ bấm` : ''}` : '');
 
-/** Một cột cho một nguồn: tổng kỳ + từng tháng. tong = {chi,bam,hienRa} hoặc null nếu không đọc được */
-function cot(ten, mau, tong, theoThang, thangs, loi) {
-  const hang = thangs.map((t) => {
-    const a = theoThang?.[t];
-    return `<tr><td style="padding:7px 4px;border-bottom:1px solid var(--line)">${Number(t.slice(5))}/${t.slice(0, 4)}</td><td style="padding:7px 4px;border-bottom:1px solid var(--line);text-align:right"><b>${a ? d(a.chi) : '—'}</b>${a && (a.bam || a.hienRa) ? `<div class="muted" style="font-size:12px">${hieuSuat(a)}</div>` : ''}</td></tr>`;
-  }).join('');
-  return `<div class="card" style="border-top:4px solid ${mau}"><h2 style="margin:0 0 4px">${ten}</h2>
-${tong ? big(d(tong.chi), hieuSuat(tong)) : big('—')}${loi ? `<div class="muted" style="color:#a33">${esc(loi)}</div>` : ''}
-${thangs.length > 1 ? `<table style="width:100%;border-collapse:collapse;margin-top:10px"><tr><th style="text-align:left;padding:4px">Tháng</th><th style="text-align:right;padding:4px">Chi</th></tr>${hang}</table>` : ''}</div>`;
+/** Thẻ bấm chọn nguồn (tab): cùng cấu trúc, cùng chiều cao cho Google và Meta */
+function the(ten, nut, mau, tong, loi, on) {
+  return `<button type="button" class="qc-tab${on ? ' on' : ''}" data-tab="${nut}" style="--c:${mau}"><div class="muted">${ten}</div>
+<div style="font-size:28px;font-weight:700;margin:4px 0">${tong ? d(tong.chi) : '—'}</div>
+<div class="muted" style="font-size:12.5px;min-height:34px">${loi ? `<span style="color:#a33">${esc(loi)}</span>` : (tong ? hieuSuat(tong) : '')}</div>
+<div class="muted" style="font-size:12.5px;margin-top:6px">Bấm để xem chi tiết ${nut === 'google' ? 'Google Ads' : 'Meta'} ↓</div></button>`;
 }
 
-/**
- * Trang tổng hợp: ở trên cùng là tổng chi + doanh thu, bên dưới chia hai cột Google | Meta.
- * g, m = { tong:{chi,bam,hienRa}|null, theoThang, loi }
- */
+/** Bảng chi từng tháng của một nguồn */
+export function bangThangNguon(theoThang, thangs) {
+  if (thangs.length < 2) return '';
+  const hang = thangs.map((t) => { const a = theoThang?.[t]; return `<tr><td style="padding:7px 4px;border-bottom:1px solid var(--line)">${Number(t.slice(5))}/${t.slice(0, 4)}</td><td style="padding:7px 4px;border-bottom:1px solid var(--line);text-align:right"><b>${a ? d(a.chi) : '—'}</b></td><td style="padding:7px 4px;border-bottom:1px solid var(--line);text-align:right" class="muted">${a && (a.bam || a.hienRa) ? hieuSuat(a) : ''}</td></tr>`; }).join('');
+  return `<div class="card"><h2>Chi từng tháng</h2><table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left;padding:4px">Tháng</th><th style="text-align:right;padding:4px">Chi</th><th style="text-align:right;padding:4px">Hiệu suất</th></tr>${hang}</table></div>`;
+}
+
+/** Chi tiết Meta (hiện khi bấm thẻ Meta): từng tháng + từng chiến dịch trong kỳ */
+export function chiTietMeta({ thangs, cacThang, m, dong = [], loi = '' }) {
+  const trong = new Set(cacThang);
+  const cd = {};
+  for (const r of dong) {
+    if (!trong.has(String(r.ngay).slice(0, 7))) continue;
+    const a = cd[r.chienDich] || (cd[r.chienDich] = { chi: 0, bam: 0, hienRa: 0, tu: r.ngay, den: r.ngay });
+    a.chi += r.chi; a.bam += r.bam; a.hienRa += r.hienRa; if (r.ngay < a.tu) a.tu = r.ngay; if (r.ngay > a.den) a.den = r.ngay;
+  }
+  const ds = Object.entries(cd).sort((x, y) => y[1].chi - x[1].chi);
+  const hang = ds.map(([ten, a]) => `<tr><td class="tk-k">${esc(ten || '(không tên)')}<div class="muted" style="font-size:12px">${a.tu.split('-').reverse().join('/')} – ${a.den.split('-').reverse().join('/')}</div></td><td style="padding:7px 4px;border-bottom:1px solid var(--line);text-align:right"><b>${d(a.chi)}</b></td><td style="padding:7px 4px;border-bottom:1px solid var(--line);text-align:right">${so(a.bam)}</td><td style="padding:7px 4px;border-bottom:1px solid var(--line);text-align:right">${so(a.hienRa)}</td></tr>`).join('');
+  return `${loi ? `<div class="card"><p style="color:#a33">Meta không đọc được: ${esc(loi)}</p></div>` : ''}${bangThangNguon(m, thangs)}
+<div class="card"><h2>Chiến dịch Meta (Facebook / Instagram)</h2>${hang ? `<table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left;padding:4px">Chiến dịch</th><th style="text-align:right;padding:4px">Đã chi</th><th style="text-align:right;padding:4px">Lượt bấm</th><th style="text-align:right;padding:4px">Hiện ra</th></tr>${hang}</table><p class="muted" style="margin-top:8px">Tài khoản tính bằng US$ đã quy ra đồng theo tỉ giá ước tính.</p>` : '<p class="muted">Chưa có chiến dịch Meta nào trong kỳ này.</p>'}</div>`;
+}
+
+/** Trang tổng hợp: tổng chi + doanh thu, rồi hai thẻ bấm chọn nguồn Google | Meta */
 export function tongHopQuangCao({ nhan, ky, luaChon = [], thangs, g, m, doanhThu = null, dtThang = {}, capNhatDT = '' }) {
   const chi = (g.tong?.chi || 0) + (m.tong?.chi || 0);
   const thieu = !g.tong || !m.tong;
-  const chon = luaChon.length ? `<form method="get" action="/admin/quang-cao" style="margin:0"><label class="muted" for="ky">Xem </label><select id="ky" name="ky" onchange="this.form.submit()" style="width:auto;display:inline-block">${luaChon.map((o) => `<option value="${o.v}"${o.v === ky ? ' selected' : ''}>${esc(o.nhan)}</option>`).join('')}</select></form>` : '';
   const bam = (g.tong?.bam || 0) + (m.tong?.bam || 0);
   const dt = doanhThu
     ? big(d(doanhThu.tong), `${so(doanhThu.don)} đơn${doanhThu.tip ? ` · tip ${d(doanhThu.tip)}` : ''}`)
@@ -33,19 +48,23 @@ export function tongHopQuangCao({ nhan, ky, luaChon = [], thangs, g, m, doanhThu
     const c = (g.theoThang?.[t]?.chi || 0) + (m.theoThang?.[t]?.chi || 0), r = dtThang[t];
     return `<tr><td style="padding:7px 4px;border-bottom:1px solid var(--line)">${Number(t.slice(5))}/${t.slice(0, 4)}</td><td style="padding:7px 4px;border-bottom:1px solid var(--line);text-align:right">${d(c)}</td><td style="padding:7px 4px;border-bottom:1px solid var(--line);text-align:right">${r ? d(r.tong) : '—'}</td><td style="padding:7px 4px;border-bottom:1px solid var(--line);text-align:right">${r && r.tong ? pt(c, r.tong) : '—'}</td></tr>`;
   }).join('')}</table>` : '';
-  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">Tổng quan · ${esc(nhan)}</h2>${chon}</div>
+  return `<style>.qc-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:16px 0;align-items:stretch}
+.qc-tab{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:#fff;border:2px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:16px 18px}
+.qc-tab:hover{border-color:var(--c)}.qc-tab.on{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent)}</style>
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">Tổng quan · ${esc(nhan)}</h2></div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:10px">
 <div><div class="muted">Tổng chi quảng cáo</div>${big(d(chi), `${thieu ? 'Chưa gồm phần không đọc được · ' : ''}${bam ? `${so(bam)} lượt bấm · ${d(Math.round(chi / bam))}/bấm` : ''}`)}</div>
 <div><div class="muted">Doanh thu (từ app tiệm)</div>${dt}</div>
 <div><div class="muted">Quảng cáo chiếm</div>${big(doanhThu && doanhThu.tong ? pt(chi, doanhThu.tong) : '—', 'trên doanh thu')}</div></div>${hangDt}</div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start">${cot('Google Ads', '#4285f4', g.tong, g.theoThang, thangs, g.loi)}${cot('Meta (Facebook / Instagram)', '#1877f2', m.tong, m.theoThang, thangs, m.loi)}</div>`;
+<div class="qc-tabs">${the('Google Ads', 'google', '#4285f4', g.tong, g.loi, true)}${the('Meta (Facebook / Instagram)', 'meta', '#1877f2', m.tong, m.loi, false)}</div>
+<script>(function(){var t=document.querySelectorAll('.qc-tab'),k='qcTab';function go(n){t.forEach(function(b){b.classList.toggle('on',b.dataset.tab===n)});var g=document.getElementById('pane-google'),m=document.getElementById('pane-meta');if(g)g.hidden=n!=='google';if(m)m.hidden=n!=='meta';try{localStorage.setItem(k,n)}catch(e){}}t.forEach(function(b){b.addEventListener('click',function(){go(b.dataset.tab)})});var s='google';try{s=localStorage.getItem(k)||'google'}catch(e){}go(s==='meta'?'meta':'google')})();</script>`;
 }
 
 /** Thẻ lãi/lỗ ở trên cùng: tiền thợ, quảng cáo, phụ phí khác → tổng chi → thu nhập → lợi nhuận, mỗi số kèm % trên thu nhập */
 export function theLaiLo({ nhan, ky, chiTho, chiAds, chiKhac, dsKhac = [], thu, homNay, loiMsg = '', msg = '' }) {
   const coThu = thu != null && thu > 0;
-  const p = (v) => (coThu && v != null ? `<span class="muted" style="font-size:14px;margin-left:6px">${pt(v, thu)}</span>` : '');
-  const o = (ten, v, ghiChu = '') => `<div><div class="muted">${ten}</div><div style="font-size:24px;font-weight:700;margin:4px 0">${v == null ? '—' : d(v)}${p(v)}</div>${ghiChu ? `<div class="muted" style="font-size:12.5px">${ghiChu}</div>` : ''}</div>`;
+  const p = (v) => (coThu && v != null ? `<div class="muted" style="font-size:14px;font-weight:500">${pt(v, thu)} thu nhập</div>` : '');
+  const o = (ten, v, ghiChu = '') => `<div><div class="muted">${ten}</div><div style="font-size:24px;font-weight:700;margin:4px 0;white-space:nowrap">${v == null ? '—' : d(v)}</div>${p(v)}${ghiChu ? `<div class="muted" style="font-size:12.5px">${ghiChu}</div>` : ''}</div>`;
   const tong = (chiTho || 0) + (chiAds || 0) + (chiKhac || 0);
   const loi = thu == null ? null : thu - tong;
   const thieuTho = chiTho == null;
@@ -58,8 +77,22 @@ ${o('Tiền thợ', chiTho, thieuTho ? 'App tiệm chưa gửi tiền thợ' : '
 ${o('Tiền quảng cáo', chiAds)}
 ${o('Phụ phí khác', chiKhac, 'nhập tay ở dưới')}
 ${o('Tổng chi', tong, thieuTho ? 'Chưa gồm tiền thợ' : '')}
-<div><div class="muted">Lợi nhuận</div><div style="font-size:24px;font-weight:700;margin:4px 0;color:${loi != null && loi < 0 ? '#a33' : '#0a7d4b'}">${loi == null ? '—' : d(loi)}${loi == null ? '' : p(loi)}</div></div></div>
+<div><div class="muted">Lợi nhuận</div><div style="font-size:24px;font-weight:700;margin:4px 0;color:${loi != null && loi < 0 ? '#a33' : '#0a7d4b'}">${loi == null ? '—' : d(loi)}</div>${loi == null ? '' : p(loi)}</div></div>
 <details style="margin-top:12px"><summary style="cursor:pointer">Phụ phí khác (mặt bằng, điện nước, vật liệu…)</summary>
 <form method="post" action="/admin/quang-cao/chi-khac" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><input type="hidden" name="ky" value="${esc(ky)}"><input type="date" name="ngay" value="${homNay}" max="${homNay}" required><input name="soTien" inputmode="numeric" placeholder="Số tiền (đ)" required style="width:140px"><input name="ghiChu" placeholder="Ghi chú (vd: tiền điện)" style="flex:1;min-width:160px"><button class="btn">Thêm</button></form>
 ${ds ? `<table style="width:100%;border-collapse:collapse">${ds}</table>` : '<p class="muted">Chưa có khoản nào trong kỳ này.</p>'}</details></div>`;
+}
+
+/** Thanh chọn kỳ ở trên cùng: các nút tháng gần đây, 3 tháng, cả năm + ô chọn tháng cũ hơn. Chọn là cả trang đổi theo. */
+export function thanhChonKy({ ky, luaChon = [] }) {
+  const thang = luaChon.filter((o) => /^\d{4}-\d{2}$/.test(o.v));
+  const gan = thang.slice(0, 3), cu = thang.slice(3);
+  const nut = (o) => `<a href="/admin/quang-cao?ky=${o.v}" class="kyn${o.v === ky ? ' on' : ''}">${esc(o.nhan)}</a>`;
+  const khac = luaChon.filter((o) => o.v === '3t' || o.v === 'nam');
+  const cuOn = cu.some((o) => o.v === ky);
+  return `<style>.ky{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.kyn{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.kyn.on{background:#111;color:#fff;border-color:#111}.ky select{width:auto;padding:7px 10px;border-radius:999px}</style>
+<div class="ky"><b style="margin-right:4px">Xem theo:</b>${gan.map(nut).join('')}${khac.map(nut).join('')}
+${cu.length ? `<form method="get" action="/admin/quang-cao" style="margin:0"><select name="ky" onchange="this.form.submit()" class="${cuOn ? 'on' : ''}"><option value="">Tháng khác…</option>${cu.map((o) => `<option value="${o.v}"${o.v === ky ? ' selected' : ''}>${esc(o.nhan)}</option>`).join('')}</select></form>` : ''}</div>`;
 }

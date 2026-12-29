@@ -18,7 +18,8 @@ import { layThongKe } from '../_lib/thong-ke.js';
 import { loginPage, listPage, editorPage, designPage, mediaPage, statusPage, bookingsPage, thongKePage } from '../_lib/pages.js';
 import * as ads from '../_lib/ads.js';
 import * as meta from '../_lib/meta-ads.js';
-import { trangMeta, theChiThang, bangTheoThang } from '../_lib/meta-page.js';
+import { tongHopQuangCao, theLaiLo } from '../_lib/meta-page.js';
+import { docDoanhThuThang, docChiKhac, themChiKhac, xoaChiKhac } from '../_lib/doanh-thu.js';
 import { trangQuangCao, trangXacNhan } from '../_lib/quang-cao-page.js';
 import goiYTuKhoa from '../../data/ads/tu-khoa-nghien-cuu.json' with { type: 'json' };
 import * as xh from '../_lib/xep-hang.js';
@@ -40,21 +41,51 @@ const text = (msg, status = 400) =>
   new Response(msg, { status, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 
 const thangVN = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 7);
-async function theChi(env, bietGoogle) {
-  const thang = thangVN();
-  let google = null, loiGoogle = '';
+async function theChi(env, kyChon, flash = {}) {
+  const homNay = thangVN();
+  const nam = homNay.slice(0, 4);
+  const lui = (n) => new Date(Date.UTC(Number(nam), Number(homNay.slice(5)) - 1 - n, 1)).toISOString().slice(0, 7);
+  // Kỳ xem: 1 tháng cụ thể, "3t" = 3 tháng gần nhất, "nam" = cả năm nay
+  let ky = String(kyChon || '');
+  if (!(ky === '3t' || ky === 'nam' || (/^\d{4}-(0[1-9]|1[0-2])$/.test(ky) && ky <= homNay))) ky = homNay;
+  let cacThang, bangThang, nhan;
+  if (ky === '3t') { cacThang = [lui(0), lui(1), lui(2)]; bangThang = cacThang; nhan = '3 tháng gần nhất'; }
+  else if (ky === 'nam') {
+    cacThang = Array.from({ length: Number(homNay.slice(5)) }, (_, i) => `${nam}-${String(i + 1).padStart(2, '0')}`).reverse();
+    bangThang = cacThang; nhan = `Năm ${nam}`;
+  } else {
+    const [y, mo] = ky.split('-').map(Number);
+    cacThang = [ky];
+    bangThang = [0, 1, 2].map((i) => new Date(Date.UTC(y, mo - 1 - i, 1)).toISOString().slice(0, 7));
+    nhan = `Tháng ${mo}/${y}`;
+  }
+  const tu = `${bangThang[bangThang.length - 1]}-01`;
+  let gTheo = null, loiGoogle = '';
   if (ads.thieuBien(env).length) loiGoogle = 'Chưa cấu hình';
-  else { try { google = bietGoogle ?? (await ads.docChiThangNay(env)); } catch (e) { loiGoogle = e.chuaKetNoi ? 'Chưa kết nối' : String(e.message).slice(0, 120); } }
-  const m = await meta.docChiThangNay(env, thang);
-  // 3 tháng gần nhất (tháng này + 2 tháng trước)
-  const [y, mo] = thang.split('-').map(Number);
-  const thangs = [0, 1, 2].map((i) => { const t = new Date(Date.UTC(y, mo - 1 - i, 1)); return t.toISOString().slice(0, 7); });
-  const tu = `${thangs[2]}-01`;
-  let gTheo = null, loiG2 = '';
-  if (!loiGoogle) { try { gTheo = await ads.docTheoThang(env, tu); } catch (e) { loiG2 = String(e.message).slice(0, 120); } }
+  else { try { gTheo = await ads.docTheoThang(env, tu); } catch (e) { loiGoogle = e.chuaKetNoi ? 'Chưa kết nối' : String(e.message).slice(0, 120); } }
   const mTheo = await meta.docTheoThang(env, tu);
-  return theChiThang({ thang, google, meta: m.loi ? null : m.tong, loiGoogle, loiMeta: m.loi.slice(0, 120) })
-    + bangTheoThang({ thangs, google: gTheo, meta: mTheo.m, loiGoogle: loiGoogle || loiG2, loiMeta: mTheo.loi.slice(0, 120) });
+  let dt = { m: {}, capNhat: '' };
+  try { dt = await docDoanhThuThang(env, tu); } catch { /* chưa có doanh thu */ }
+  const cong = (m, k) => cacThang.reduce((a, t) => a + (m?.[t]?.[k] || 0), 0);
+  const dtKy = cacThang.some((t) => dt.m[t]) ? { tong: cong(dt.m, 'tong'), don: cong(dt.m, 'don'), tip: cong(dt.m, 'tip') } : null;
+  const luaChon = [
+    ...Array.from({ length: Math.min(12, Number(homNay.slice(5)) + 11) }, (_, i) => { const t = lui(i); return { v: t, nhan: `Tháng ${Number(t.slice(5))}/${t.slice(0, 4)}` }; }),
+    { v: '3t', nhan: '3 tháng gần nhất' }, { v: 'nam', nhan: `Năm ${nam}` },
+  ];
+  const tongKy = (m) => ({ chi: cong(m, 'chi'), bam: cong(m, 'bam'), hienRa: cong(m, 'hienRa') });
+  let khac = { ds: [], tong: 0 };
+  try { khac = await docChiKhac(env, cacThang); } catch { /* chưa có phụ phí */ }
+  const coTho = cacThang.some((t) => dt.m[t]?.tho != null);
+  const laiLo = theLaiLo({
+    nhan, ky, chiTho: coTho ? cong(dt.m, 'tho') : null, chiAds: (gTheo ? cong(gTheo, 'chi') : 0) + (mTheo.loi ? 0 : cong(mTheo.m, 'chi')),
+    chiKhac: khac.tong, dsKhac: khac.ds, thu: dtKy ? dtKy.tong : null, homNay: new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10), msg: flash.msg || '', loiMsg: flash.loiMsg || '',
+  });
+  return laiLo + tongHopQuangCao({
+    nhan, ky, luaChon, thangs: bangThang,
+    g: { tong: gTheo ? tongKy(gTheo) : null, theoThang: gTheo || {}, loi: loiGoogle },
+    m: { tong: mTheo.loi ? null : tongKy(mTheo.m), theoThang: mTheo.m, loi: mTheo.loi.slice(0, 120) },
+    doanhThu: dtKy, dtThang: dt.m, capNhatDT: dt.capNhat,
+  });
 }
 
 const redirect = (to, headers = {}) =>
@@ -202,11 +233,24 @@ export async function onRequest(context) {
         const tkHoi = (url.searchParams.get('tk') || '').split(/\r?\n/).map((x) => x.trim()).filter(Boolean).slice(0, 10);
         try {
           const data = await ads.docSoLieu(env, tkHoi.length ? tkHoi : undefined);
-          return html(trangQuangCao({ tinhTrang: 'ok', data, tuKhoaHoi: tkHoi, che: url.searchParams.get('che'), the: await theChi(env), ...flash }));
+          return html(trangQuangCao({ tinhTrang: 'ok', data, tuKhoaHoi: tkHoi, che: url.searchParams.get('che'), the: await theChi(env, url.searchParams.get('ky'), flash), msg: undefined, loiMsg: undefined }));
         } catch (e) {
           if (e.chuaKetNoi) return html(trangQuangCao({ tinhTrang: 'chuaKetNoi', ...flash }));
           return html(trangQuangCao({ tinhTrang: 'loi', loiMsg: String(e.message) }));
         }
+      }
+
+      case path === 'quang-cao/chi-khac' && method === 'POST': {
+        const f = Object.fromEntries([...(await request.formData()).entries()].map(([k, v]) => [k, String(v)]));
+        const kq = await themChiKhac(env, f);
+        const ky = encodeURIComponent(f.ky || '');
+        return redirect(`/admin/quang-cao?ky=${ky}&${kq.loi ? 'loi=' + encodeURIComponent(kq.loi) : 'msg=' + encodeURIComponent('Đã lưu phụ phí.')}`);
+      }
+
+      case path === 'quang-cao/chi-khac/xoa' && method === 'POST': {
+        const f = await request.formData();
+        await xoaChiKhac(env, f.get('id'));
+        return redirect(`/admin/quang-cao?ky=${encodeURIComponent(String(f.get('ky') || ''))}&msg=${encodeURIComponent('Đã xoá khoản này.')}`);
       }
 
       case path === 'quang-cao/ket-noi': {
@@ -227,26 +271,9 @@ export async function onRequest(context) {
         }
       }
 
-      // ---------- Quảng cáo Meta (chi phí đã chạy) ----------
-      case path === 'meta': {
-        const flash = { msg: url.searchParams.get('msg'), loiMsg: url.searchParams.get('loi') };
-        const tay = await meta.docGhiTay(env);
-        let api = null, loiApi = '';
-        if (meta.coApi(env)) { try { api = await meta.docTuMeta(env); } catch (e) { loiApi = String(e.message); } }
-        const homNay = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
-        return html(trangMeta({ coApi: meta.coApi(env), api, loiApi, tay, homNay, the: await theChi(env), ...flash }));
-      }
-
-      case path === 'meta/them' && method === 'POST': {
-        const f = Object.fromEntries([...(await request.formData()).entries()].map(([k, v]) => [k, String(v)]));
-        const kq = await meta.themGhiTay(env, f);
-        return redirect(kq.loi ? `/admin/meta?loi=${encodeURIComponent(kq.loi)}` : `/admin/meta?msg=${encodeURIComponent('Đã lưu chi phí Meta.')}`);
-      }
-
-      case path === 'meta/xoa' && method === 'POST': {
-        await meta.xoaGhiTay(env, (await request.formData()).get('id'));
-        return redirect('/admin/meta?msg=' + encodeURIComponent('Đã xoá khoản này.'));
-      }
+      // Trang Meta đã gộp vào trang Quảng cáo
+      case path === 'meta' || path.startsWith('meta/'):
+        return redirect('/admin/quang-cao');
 
       // ---------- Đơn đặt lịch từ website ----------
       case path === 'bookings': {

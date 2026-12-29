@@ -231,10 +231,10 @@ export async function onRequest(context) {
       case path === 'meta': {
         const flash = { msg: url.searchParams.get('msg'), loiMsg: url.searchParams.get('loi') };
         const tay = await meta.docGhiTay(env);
-        let api = null, loiApi = '';
-        if (meta.coApi(env)) { try { api = await meta.docTuMeta(env); } catch (e) { loiApi = String(e.message); } }
+        let api = null, loiApi = '', nguon = [];
+        if (meta.coApi(env)) { try { api = await meta.docTuMeta(env); nguon = api.nguon || []; } catch (e) { loiApi = String(e.message); } }
         const homNay = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
-        return html(trangMeta({ coApi: meta.coApi(env), api, loiApi, tay, homNay, the: await theChi(env), ...flash }));
+        return html(trangMeta({ coApi: meta.coApi(env), api, loiApi, nguon, tay, homNay, the: await theChi(env), ...flash }));
       }
 
       case path === 'meta/them' && method === 'POST': {

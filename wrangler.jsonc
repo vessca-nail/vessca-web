@@ -45,7 +45,9 @@
   "vars": {
     "GITHUB_REPO": "vessca-nail/vessca-web",
     "GITHUB_BRANCH": "main",
-    "NOTIFY_TO": "lamiesnail@gmail.com"
+    "NOTIFY_TO": "lamiesnail@gmail.com",
+    // Tài khoản quảng cáo Meta cần đọc chi phí (cách nhau dấu phẩy): tài khoản VND + tài khoản USD (quảng bá Instagram)
+    "META_AD_ACCOUNT_ID": "985957736377120,883292189418469"
   },
 
   // QUAN TRỌNG: giữ lại các biến đã đặt trong Cloudflare.

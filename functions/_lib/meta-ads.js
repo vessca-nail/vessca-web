@@ -58,7 +58,9 @@ export async function xoaGhiTay(env, id) {
 export async function docTuMeta(env, tu = '') {
   const ver = env.META_API_VERSION || 'v21.0';
   const dong = [];
+  dong.nguon = [];
   for (const tk of dsTaiKhoan(env)) {
+    const truoc = dong.length;
     const q = new URLSearchParams({
       level: 'campaign', time_increment: '1',
       ...(tu ? { time_range: JSON.stringify({ since: tu, until: new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10) }) } : { date_preset: 'last_90d' }),
@@ -76,6 +78,7 @@ export async function docTuMeta(env, tu = '') {
       }
       u = d.paging?.next || null;
     }
+    dong.nguon.push({ tk, soDong: dong.length - truoc });
   }
   return dong;
 }

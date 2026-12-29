@@ -15,6 +15,19 @@ export function theChiThang({ thang, google, meta, loiGoogle = '', loiMeta = '' 
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px">${cot('Google Ads', google, loiGoogle, '/admin/quang-cao')}${cot('Meta', meta, loiMeta, '/admin/meta')}<div><div class="muted">Tổng cộng</div><div style="font-size:26px;font-weight:700;margin:4px 0">${d(tong)}</div>${google == null || meta == null ? '<div class="muted">Chưa gồm phần không đọc được</div>' : ''}</div></div></div>`;
 }
 
+/** Bảng từng tháng: tổng chi + hiệu suất (bấm, giá/bấm, tỉ lệ bấm) theo nguồn */
+export function bangTheoThang({ thangs, google, meta, loiGoogle = '', loiMeta = '' }) {
+  const ct = (a) => (a ? `${d(a.chi)}<div class="muted" style="font-size:12.5px">${so(a.bam)} bấm · ${a.bam ? d(Math.round(a.chi / a.bam)) : '—'}/bấm${a.hienRa ? ` · ${(a.bam / a.hienRa * 100).toFixed(1).replace('.', ',')}%` : ''}</div>` : '—');
+  const hang = thangs.map((t) => {
+    const g = google?.[t], m = meta?.[t];
+    const tong = (g?.chi || 0) + (m?.chi || 0), bam = (g?.bam || 0) + (m?.bam || 0);
+    return `<tr><td style="padding:8px 4px;border-bottom:1px solid var(--line)">${Number(t.slice(5))}/${t.slice(0, 4)}</td><td style="padding:8px 4px;border-bottom:1px solid var(--line);text-align:right">${ct(g)}</td><td style="padding:8px 4px;border-bottom:1px solid var(--line);text-align:right">${ct(m)}</td><td style="padding:8px 4px;border-bottom:1px solid var(--line);text-align:right"><b>${d(tong)}</b>${bam ? `<div class="muted" style="font-size:12.5px">${d(Math.round(tong / bam))}/bấm</div>` : ''}</td></tr>`;
+  }).join('');
+  return `<div class="card"><h2>Chi phí và hiệu suất theo tháng</h2>
+<table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left;padding:4px">Tháng</th><th style="text-align:right;padding:4px">Google Ads</th><th style="text-align:right;padding:4px">Meta</th><th style="text-align:right;padding:4px">Tổng</th></tr>${hang}</table>
+<p class="muted" style="margin-top:8px">Dòng nhỏ: lượt bấm · giá mỗi bấm · tỉ lệ bấm (bấm/hiện ra). Meta gồm cả khoản nhập tay (không có số bấm).${loiGoogle ? ` Google không đọc được: ${esc(loiGoogle)}.` : ''}${loiMeta ? ` Meta không đọc được: ${esc(loiMeta)}.` : ''}</p></div>`;
+}
+
 export function trangMeta({ coApi, api, loiApi, tay, msg, loiMsg, homNay, the = '' }) {
   const tongApi = (api || []).reduce((a, r) => a + r.chi, 0);
   const tongTay = tay.reduce((a, r) => a + r.so_tien, 0);

@@ -51,10 +51,11 @@ export async function xoaGhiTay(env, id) {
 }
 
 /** Đọc chi phí 90 ngày gần nhất từ Meta, theo ngày × chiến dịch. Chỉ đọc. */
-export async function docTuMeta(env) {
+export async function docTuMeta(env, tu = '') {
   const ver = env.META_API_VERSION || 'v21.0';
   const q = new URLSearchParams({
-    level: 'campaign', time_increment: '1', date_preset: 'last_90d',
+    level: 'campaign', time_increment: '1',
+    ...(tu ? { time_range: JSON.stringify({ since: tu, until: new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10) }) } : { date_preset: 'last_90d' }),
     fields: 'campaign_name,spend,clicks,impressions,date_start', limit: '500', access_token: env.META_ACCESS_TOKEN,
   });
   let u = `https://graph.facebook.com/${ver}/${taiKhoan(env)}/insights?${q}`;
@@ -80,4 +81,20 @@ export async function docChiThangNay(env, thang) {
     catch (e) { loi = String(e.message); }
   }
   return { api, tay, tong: api + tay, loi };
+}
+
+/** Meta + nhập tay gom theo tháng từ ngày `tu`. Trả { 'YYYY-MM': {chi,bam,hienRa} } và loi */
+export async function docTheoThang(env, tu) {
+  const m = {};
+  const them = (ngay, chi, bam = 0, hien = 0) => {
+    const a = m[ngay.slice(0, 7)] || (m[ngay.slice(0, 7)] = { chi: 0, bam: 0, hienRa: 0 });
+    a.chi += chi; a.bam += bam; a.hienRa += hien;
+  };
+  for (const r of await docGhiTay(env)) if (r.ngay >= tu) them(r.ngay, r.so_tien);
+  let loi = '';
+  if (coApi(env)) {
+    try { for (const r of await docTuMeta(env, tu)) them(r.ngay, r.chi, r.bam, r.hienRa); }
+    catch (e) { loi = String(e.message); }
+  }
+  return { m, loi };
 }

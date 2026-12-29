@@ -18,7 +18,7 @@ import { layThongKe } from '../_lib/thong-ke.js';
 import { loginPage, listPage, editorPage, designPage, mediaPage, statusPage, bookingsPage, thongKePage } from '../_lib/pages.js';
 import * as ads from '../_lib/ads.js';
 import * as meta from '../_lib/meta-ads.js';
-import { trangMeta, theChiThang } from '../_lib/meta-page.js';
+import { trangMeta, theChiThang, bangTheoThang } from '../_lib/meta-page.js';
 import { trangQuangCao, trangXacNhan } from '../_lib/quang-cao-page.js';
 import goiYTuKhoa from '../../data/ads/tu-khoa-nghien-cuu.json' with { type: 'json' };
 import * as xh from '../_lib/xep-hang.js';
@@ -46,7 +46,15 @@ async function theChi(env, bietGoogle) {
   if (ads.thieuBien(env).length) loiGoogle = 'Chưa cấu hình';
   else { try { google = bietGoogle ?? (await ads.docChiThangNay(env)); } catch (e) { loiGoogle = e.chuaKetNoi ? 'Chưa kết nối' : String(e.message).slice(0, 120); } }
   const m = await meta.docChiThangNay(env, thang);
-  return theChiThang({ thang, google, meta: m.loi ? null : m.tong, loiGoogle, loiMeta: m.loi.slice(0, 120) });
+  // 3 tháng gần nhất (tháng này + 2 tháng trước)
+  const [y, mo] = thang.split('-').map(Number);
+  const thangs = [0, 1, 2].map((i) => { const t = new Date(Date.UTC(y, mo - 1 - i, 1)); return t.toISOString().slice(0, 7); });
+  const tu = `${thangs[2]}-01`;
+  let gTheo = null, loiG2 = '';
+  if (!loiGoogle) { try { gTheo = await ads.docTheoThang(env, tu); } catch (e) { loiG2 = String(e.message).slice(0, 120); } }
+  const mTheo = await meta.docTheoThang(env, tu);
+  return theChiThang({ thang, google, meta: m.loi ? null : m.tong, loiGoogle, loiMeta: m.loi.slice(0, 120) })
+    + bangTheoThang({ thangs, google: gTheo, meta: mTheo.m, loiGoogle: loiGoogle || loiG2, loiMeta: mTheo.loi.slice(0, 120) });
 }
 
 const redirect = (to, headers = {}) =>

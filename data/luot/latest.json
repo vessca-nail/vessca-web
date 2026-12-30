@@ -1,26 +1,26 @@
 {
- "dungLuc": "2026-12-29T00:31:14.309Z",
+ "dungLuc": "2026-12-30T00:31:13.906Z",
  "cuaSo": {
   "soNgay": 28,
-  "tu": "2026-12-02",
-  "den": "2026-12-29"
+  "tu": "2026-12-03",
+  "den": "2026-12-30"
  },
  "tong": {
-  "xem": 1590,
-  "khach": 1297,
+  "xem": 1602,
+  "khach": 1306,
   "bam": 104
  },
  "saiGon": {
-  "xem": 914,
-  "khach": 704,
+  "xem": 915,
+  "khach": 702,
   "bam": 82
  },
  "don": {
-  "trongKy": 15,
-  "tatCa": 25,
+  "trongKy": 16,
+  "tatCa": 26,
   "coDauVet": 6,
   "saiGon": 6,
-  "khongDauVet": 9
+  "khongDauVet": 10
  },
  "nguon": [
   {
@@ -30,13 +30,13 @@
   },
   {
    "k": "Vào thẳng",
-   "n": 164,
-   "kh": 106
+   "n": 177,
+   "kh": 117
   },
   {
    "k": "Thẻ: ig",
-   "n": 115,
-   "kh": 91
+   "n": 114,
+   "kh": 90
   },
   {
    "k": "Facebook",
@@ -87,12 +87,12 @@
  "trang": [
   {
    "k": "/",
-   "n": 1313,
-   "kh": 1191
+   "n": 1316,
+   "kh": 1193
   },
   {
    "k": "/bang-gia/",
-   "n": 144,
+   "n": 145,
    "kh": 78
   },
   {
@@ -102,8 +102,8 @@
   },
   {
    "k": "/zh/blog/nail-mau-dam-cuoi-nam/",
-   "n": 17,
-   "kh": 17
+   "n": 18,
+   "kh": 18
   },
   {
    "k": "/goi-dau/",
@@ -142,6 +142,11 @@
   },
   {
    "k": "/blog/nail-noel-di-lam-don-gian/",
+   "n": 2,
+   "kh": 2
+  },
+  {
+   "k": "/blog/",
    "n": 2,
    "kh": 2
   },
@@ -202,11 +207,6 @@
   },
   {
    "k": "/ko/blog/nail-hoa-nhi-ve-tay/",
-   "n": 1,
-   "kh": 1
-  },
-  {
-   "k": "/ko/blog/nail-co-dau-chup-anh-cuoi/",
    "n": 1,
    "kh": 1
   }
@@ -403,8 +403,8 @@
  "thanhPho": [
   {
    "k": "Ho Chi Minh City",
-   "n": 914,
-   "kh": 704
+   "n": 915,
+   "kh": 702
   },
   {
    "k": "Biên Hòa",
@@ -452,27 +452,27 @@
    "kh": 14
   },
   {
+   "k": "Beijing",
+   "n": 14,
+   "kh": 14
+  },
+  {
    "k": "Hanoi",
    "n": 13,
    "kh": 9
   },
   {
-   "k": "Beijing",
+   "k": "Council Bluffs",
    "n": 13,
    "kh": 13
   },
   {
-   "k": "Cần Thơ",
-   "n": 12,
-   "kh": 11
-  },
-  {
-   "k": "Council Bluffs",
+   "k": "Glenview",
    "n": 12,
    "kh": 12
   },
   {
-   "k": "Bến Tre",
+   "k": "Cần Thơ",
    "n": 12,
    "kh": 11
   }
@@ -480,18 +480,23 @@
  "quocGia": [
   {
    "k": "VN",
-   "n": 1472,
-   "kh": 1206
+   "n": 1473,
+   "kh": 1204
   },
   {
    "k": "US",
-   "n": 78,
-   "kh": 53
+   "n": 81,
+   "kh": 56
   },
   {
    "k": "CN",
-   "n": 20,
-   "kh": 20
+   "n": 21,
+   "kh": 21
+  },
+  {
+   "k": "GB",
+   "n": 6,
+   "kh": 6
   },
   {
    "k": "IE",
@@ -504,12 +509,12 @@
    "kh": 3
   },
   {
-   "k": "GB",
-   "n": 3,
-   "kh": 3
+   "k": "SE",
+   "n": 2,
+   "kh": 2
   },
   {
-   "k": "SE",
+   "k": "ES",
    "n": 2,
    "kh": 2
   },
@@ -520,6 +525,11 @@
   },
   {
    "k": "JP",
+   "n": 1,
+   "kh": 1
+  },
+  {
+   "k": "FR",
    "n": 1,
    "kh": 1
   },
@@ -539,12 +549,7 @@
    "kh": 1
   },
   {
-   "k": "BR",
-   "n": 1,
-   "kh": 1
-  },
-  {
-   "k": "BI",
+   "k": "CA",
    "n": 1,
    "kh": 1
   }
@@ -552,35 +557,35 @@
  "thietBi": [
   {
    "k": "Điện thoại",
-   "n": 1400,
-   "kh": 1191
+   "n": 1398,
+   "kh": 1189
   },
   {
    "k": "Máy tính",
-   "n": 115,
-   "kh": 70
+   "n": 128,
+   "kh": 81
   },
   {
    "k": "Máy tính bảng",
-   "n": 75,
+   "n": 76,
    "kh": 38
   }
  ],
  "trinhDuyet": [
   {
    "k": "Facebook/Instagram",
-   "n": 1251,
-   "kh": 1125
+   "n": 1250,
+   "kh": 1124
   },
   {
    "k": "Chrome",
-   "n": 168,
-   "kh": 96
+   "n": 182,
+   "kh": 107
   },
   {
    "k": "Safari",
-   "n": 154,
-   "kh": 64
+   "n": 153,
+   "kh": 63
   },
   {
    "k": "Zalo",
@@ -616,6 +621,17 @@
    "tren30giay": 4
   },
   {
+   "k": "Vào thẳng",
+   "n": 10,
+   "sauTB": 24,
+   "giayTB": 5,
+   "nong": 7,
+   "vua": 2,
+   "sauThat": 1,
+   "duoi10giay": 9,
+   "tren30giay": 0
+  },
+  {
    "k": "Thẻ: ig",
    "n": 3,
    "sauTB": 43,
@@ -649,17 +665,6 @@
    "tren30giay": 2
   },
   {
-   "k": "Vào thẳng",
-   "n": 1,
-   "sauTB": 76,
-   "giayTB": 6,
-   "nong": 0,
-   "vua": 0,
-   "sauThat": 1,
-   "duoi10giay": 1,
-   "tren30giay": 0
-  },
-  {
    "k": "Google Tìm kiếm",
    "n": 1,
    "sauTB": 6,
@@ -685,24 +690,24 @@
  "docTheoTrang": [
   {
    "k": "/",
-   "n": 55,
+   "n": 56,
    "sauTB": 10,
    "giayTB": 13,
-   "nong": 51,
+   "nong": 52,
    "vua": 1,
    "sauThat": 3,
-   "duoi10giay": 33,
+   "duoi10giay": 34,
    "tren30giay": 4
   },
   {
    "k": "/bang-gia/",
-   "n": 2,
-   "sauTB": 91,
-   "giayTB": 35,
+   "n": 4,
+   "sauTB": 62,
+   "giayTB": 24,
    "nong": 0,
-   "vua": 0,
+   "vua": 2,
    "sauThat": 2,
-   "duoi10giay": 0,
+   "duoi10giay": 1,
    "tren30giay": 2
   },
   {
@@ -739,12 +744,78 @@
    "tren30giay": 0
   },
   {
+   "k": "/blog/nail-xa-cu-anh-trai/",
+   "n": 1,
+   "sauTB": 18,
+   "giayTB": 3,
+   "nong": 1,
+   "vua": 0,
+   "sauThat": 0,
+   "duoi10giay": 1,
+   "tren30giay": 0
+  },
+  {
+   "k": "/blog/nail-van-phong-kieu-han/",
+   "n": 1,
+   "sauTB": 15,
+   "giayTB": 2,
+   "nong": 1,
+   "vua": 0,
+   "sauThat": 0,
+   "duoi10giay": 1,
+   "tren30giay": 0
+  },
+  {
    "k": "/blog/nail-trang-guong/",
    "n": 1,
    "sauTB": 34,
    "giayTB": 8,
    "nong": 0,
    "vua": 1,
+   "sauThat": 0,
+   "duoi10giay": 1,
+   "tren30giay": 0
+  },
+  {
+   "k": "/blog/nail-noel-2026/",
+   "n": 1,
+   "sauTB": 15,
+   "giayTB": 4,
+   "nong": 1,
+   "vua": 0,
+   "sauThat": 0,
+   "duoi10giay": 1,
+   "tren30giay": 0
+  },
+  {
+   "k": "/blog/nail-nhu-aurora-han-quoc/",
+   "n": 1,
+   "sauTB": 17,
+   "giayTB": 4,
+   "nong": 1,
+   "vua": 0,
+   "sauThat": 0,
+   "duoi10giay": 1,
+   "tren30giay": 0
+  },
+  {
+   "k": "/blog/lam-nail-o-nha-hay-o-tiem/",
+   "n": 1,
+   "sauTB": 17,
+   "giayTB": 3,
+   "nong": 1,
+   "vua": 0,
+   "sauThat": 0,
+   "duoi10giay": 1,
+   "tren30giay": 0
+  },
+  {
+   "k": "/blog/",
+   "n": 1,
+   "sauTB": 3,
+   "giayTB": 0,
+   "nong": 1,
+   "vua": 0,
    "sauThat": 0,
    "duoi10giay": 1,
    "tren30giay": 0
@@ -1128,6 +1199,18 @@
    "xem": 90,
    "khach": 81,
    "bam": 8
+  },
+  {
+   "ngay": "2026-12-29",
+   "xem": 6,
+   "khach": 5,
+   "bam": 0
+  },
+  {
+   "ngay": "2026-12-30",
+   "xem": 8,
+   "khach": 8,
+   "bam": 0
   }
  ]
 }

@@ -1,12 +1,12 @@
 {
-  "chayLuc": "2026-12-30T06:57:08.900Z",
+  "chayLuc": "2026-12-31T06:59:15.978Z",
   "sitemap": "loi 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'sc-domain:vessca.com'. See also: https://support.google.com/webmasters/answer/2451999.\",\n    \"errors\"",
   "bai": [
     {
       "url": "https://vessca.com/",
       "verdict": "PASS",
       "trangThai": "Đã được gửi và lập chỉ mục",
-      "ghe": "2026-12-22T16:51:31Z",
+      "ghe": "2026-12-30T14:29:09Z",
       "canonicalGoogle": "https://vessca.com/"
     },
     {
@@ -15,6 +15,16 @@
       "trangThai": "Đã được gửi và lập chỉ mục",
       "ghe": "2026-12-26T01:13:16Z",
       "canonicalGoogle": "https://vessca.com/blog/"
+    },
+    {
+      "url": "https://vessca.com/blog/goi-dau-cuoi-nam-thu-gian-chon-goi-nao/",
+      "verdict": "NEUTRAL",
+      "trangThai": "Google không xác định được URL"
+    },
+    {
+      "url": "https://vessca.com/blog/tang-hand-ritual-cho-me-nguoi-than/",
+      "verdict": "NEUTRAL",
+      "trangThai": "Google không xác định được URL"
     },
     {
       "url": "https://vessca.com/blog/phuc-hoi-mong-sau-mua-tiec/",
@@ -64,7 +74,7 @@
     {
       "url": "https://vessca.com/blog/lam-nail-cuoi-tuan-nen-dat-lich-truoc/",
       "verdict": "NEUTRAL",
-      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
+      "trangThai": "Google không xác định được URL"
     },
     {
       "url": "https://vessca.com/blog/lop-gel-day-vua-form-om-sat-la-gi/",
@@ -79,7 +89,7 @@
     {
       "url": "https://vessca.com/blog/mong-bi-tach-lop-nguyen-nhan/",
       "verdict": "NEUTRAL",
-      "trangThai": "Google không xác định được URL"
+      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
     },
     {
       "url": "https://vessca.com/blog/goi-dau-ngay-tet-co-kieng-khong/",
@@ -89,7 +99,7 @@
     {
       "url": "https://vessca.com/blog/mau-nail-hop-menh/",
       "verdict": "NEUTRAL",
-      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
+      "trangThai": "Google không xác định được URL"
     },
     {
       "url": "https://vessca.com/blog/nail-chan-tet/",
@@ -124,7 +134,7 @@
     {
       "url": "https://vessca.com/blog/gay-mong-gel-phai-lam-sao/",
       "verdict": "NEUTRAL",
-      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
+      "trangThai": "Google không xác định được URL"
     },
     {
       "url": "https://vessca.com/blog/dinh-da-nail-swarovski-gia/",
@@ -139,7 +149,7 @@
     {
       "url": "https://vessca.com/blog/nail-caro-cuoi-nam/",
       "verdict": "NEUTRAL",
-      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
+      "trangThai": "Google không xác định được URL"
     },
     {
       "url": "https://vessca.com/blog/tre-em-lam-nail-duoc-khong/",
@@ -159,17 +169,17 @@
     {
       "url": "https://vessca.com/blog/nail-den-trang-toi-gian/",
       "verdict": "NEUTRAL",
-      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
+      "trangThai": "Google không xác định được URL"
     },
     {
       "url": "https://vessca.com/blog/nail-loang-galaxy/",
       "verdict": "NEUTRAL",
-      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
+      "trangThai": "Google không xác định được URL"
     },
     {
       "url": "https://vessca.com/blog/nail-ket-hop-trang-suc/",
       "verdict": "NEUTRAL",
-      "trangThai": "Google không xác định được URL"
+      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
     },
     {
       "url": "https://vessca.com/blog/nail-hoa-nhi-ve-tay/",
@@ -179,12 +189,12 @@
     {
       "url": "https://vessca.com/blog/nail-cho-me-nguoi-lon-tuoi/",
       "verdict": "NEUTRAL",
-      "trangThai": "Google không xác định được URL"
+      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
     },
     {
       "url": "https://vessca.com/blog/nail-3d-nan-hoat-hinh/",
       "verdict": "NEUTRAL",
-      "trangThai": "Google không xác định được URL"
+      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
     },
     {
       "url": "https://vessca.com/blog/duong-dua-ao-dai-tet/",
@@ -199,7 +209,7 @@
     {
       "url": "https://vessca.com/blog/qua-noel-cham-soc-tay-chan/",
       "verdict": "NEUTRAL",
-      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
+      "trangThai": "Google không xác định được URL"
     },
     {
       "url": "https://vessca.com/blog/nail-cho-da-ngam/",
@@ -209,7 +219,7 @@
     {
       "url": "https://vessca.com/blog/nail-di-bien-du-lich/",
       "verdict": "NEUTRAL",
-      "trangThai": "Google không xác định được URL"
+      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
     },
     {
       "url": "https://vessca.com/blog/nail-noel-di-lam-don-gian/",
@@ -224,7 +234,7 @@
     {
       "url": "https://vessca.com/blog/nail-tay-chan-dong-bo/",
       "verdict": "NEUTRAL",
-      "trangThai": "Google không xác định được URL"
+      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
     },
     {
       "url": "https://vessca.com/blog/nail-dep-sang-chanh/",
@@ -239,7 +249,7 @@
     {
       "url": "https://vessca.com/blog/nail-tet-dinh-da/",
       "verdict": "NEUTRAL",
-      "trangThai": "Google không xác định được URL"
+      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
     },
     {
       "url": "https://vessca.com/blog/nail-basic-han-quoc/",
@@ -259,22 +269,21 @@
     {
       "url": "https://vessca.com/blog/nail-tet-don-gian/",
       "verdict": "NEUTRAL",
-      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
+      "trangThai": "Google không xác định được URL"
     },
     {
       "url": "https://vessca.com/blog/cham-soc-mong-mua-kho/",
-      "verdict": "NEUTRAL",
-      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
+      "loi": 500
     },
     {
       "url": "https://vessca.com/blog/nail-han-quoc-de-thuong/",
       "verdict": "NEUTRAL",
-      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
+      "trangThai": "Google không xác định được URL"
     },
     {
       "url": "https://vessca.com/blog/nail-nhu-kim-tuyen/",
       "verdict": "NEUTRAL",
-      "trangThai": "Google không xác định được URL"
+      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
     },
     {
       "url": "https://vessca.com/blog/nail-mau-xanh-bien/",
@@ -284,12 +293,12 @@
     {
       "url": "https://vessca.com/blog/nail-tet-nhe-nhang/",
       "verdict": "NEUTRAL",
-      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
+      "trangThai": "Google không xác định được URL"
     },
     {
       "url": "https://vessca.com/blog/nail-tet-mat-meo/",
       "verdict": "NEUTRAL",
-      "trangThai": "Google không xác định được URL"
+      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
     },
     {
       "url": "https://vessca.com/blog/up-mong-base-la-gi/",
@@ -304,12 +313,12 @@
     {
       "url": "https://vessca.com/blog/nail-tet-mau-do/",
       "verdict": "NEUTRAL",
-      "trangThai": "Google không xác định được URL"
+      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
     },
     {
       "url": "https://vessca.com/blog/nail-tet-mong-ngan/",
       "verdict": "NEUTRAL",
-      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
+      "trangThai": "Google không xác định được URL"
     },
     {
       "url": "https://vessca.com/blog/nail-pastel-kieu-han/",
@@ -340,7 +349,7 @@
     {
       "url": "https://vessca.com/blog/goi-dau-duong-sinh-co-lay-ray-tai-khong/",
       "verdict": "NEUTRAL",
-      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
+      "trangThai": "Google không xác định được URL"
     },
     {
       "url": "https://vessca.com/blog/nail-french-kieu-han/",
@@ -360,7 +369,7 @@
     {
       "url": "https://vessca.com/blog/nail-co-dau-hao-mon/",
       "verdict": "NEUTRAL",
-      "trangThai": "Google không xác định được URL"
+      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
     },
     {
       "url": "https://vessca.com/blog/goi-dau-duong-sinh-co-can-coi-ao-khong/",
@@ -370,12 +379,12 @@
     {
       "url": "https://vessca.com/blog/nail-mong-ngan-tron-hay-vuong/",
       "verdict": "NEUTRAL",
-      "trangThai": "Google không xác định được URL"
+      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
     },
     {
       "url": "https://vessca.com/blog/nail-mau-trang-sua-dinh-da/",
       "verdict": "NEUTRAL",
-      "trangThai": "Google không xác định được URL"
+      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
     },
     {
       "url": "https://vessca.com/blog/nail-co-dau-tone-hong/",
@@ -385,17 +394,17 @@
     {
       "url": "https://vessca.com/blog/goi-dau-duong-sinh-khac-goi-dau-thuong/",
       "verdict": "NEUTRAL",
-      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
+      "trangThai": "Google không xác định được URL"
     },
     {
       "url": "https://vessca.com/blog/giu-nail-trong-ky-nghi-le/",
       "verdict": "NEUTRAL",
-      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
+      "trangThai": "Google không xác định được URL"
     },
     {
       "url": "https://vessca.com/blog/nail-mong-ngan-mat-meo/",
       "verdict": "NEUTRAL",
-      "trangThai": "Google không xác định được URL"
+      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
     },
     {
       "url": "https://vessca.com/blog/nail-mau-cam-sua/",
@@ -425,7 +434,7 @@
     {
       "url": "https://vessca.com/blog/nail-mau-tiffany-blue/",
       "verdict": "NEUTRAL",
-      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
+      "trangThai": "Google không xác định được URL"
     },
     {
       "url": "https://vessca.com/blog/nail-noel-tong-hong/",
@@ -480,12 +489,12 @@
     {
       "url": "https://vessca.com/blog/nail-co-dau-mau-thach/",
       "verdict": "NEUTRAL",
-      "trangThai": "Google không xác định được URL"
+      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
     },
     {
       "url": "https://vessca.com/blog/nail-noel-dinh-da/",
       "verdict": "NEUTRAL",
-      "trangThai": "Google không xác định được URL"
+      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
     },
     {
       "url": "https://vessca.com/blog/goi-dau-duong-sinh-gia-re-binh-thanh/",
@@ -495,12 +504,12 @@
     {
       "url": "https://vessca.com/blog/nail-noel-cute/",
       "verdict": "NEUTRAL",
-      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
+      "trangThai": "Google không xác định được URL"
     },
     {
       "url": "https://vessca.com/blog/tiem-goi-dau-buoi-toi-binh-thanh/",
       "verdict": "NEUTRAL",
-      "trangThai": "Google không xác định được URL"
+      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
     },
     {
       "url": "https://vessca.com/blog/goi-dau-duong-sinh-co-tac-dung-gi/",
@@ -510,7 +519,7 @@
     {
       "url": "https://vessca.com/blog/goi-dau-duong-sinh-gia-bao-nhieu/",
       "verdict": "NEUTRAL",
-      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
+      "trangThai": "Google không xác định được URL"
     },
     {
       "url": "https://vessca.com/blog/nail-noel-nhe-nhang/",
@@ -550,7 +559,7 @@
     {
       "url": "https://vessca.com/blog/nail-dem-giao-thua/",
       "verdict": "NEUTRAL",
-      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
+      "trangThai": "Google không xác định được URL"
     },
     {
       "url": "https://vessca.com/blog/nail-hoa-tiet-bong-tuyet/",
@@ -565,12 +574,12 @@
     {
       "url": "https://vessca.com/blog/goi-dau-cho-toc-kho-xo/",
       "verdict": "NEUTRAL",
-      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
+      "trangThai": "Google không xác định được URL"
     },
     {
       "url": "https://vessca.com/blog/nail-tat-nien-cong-ty/",
       "verdict": "NEUTRAL",
-      "trangThai": "Google không xác định được URL"
+      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
     },
     {
       "url": "https://vessca.com/blog/goi-dau-duong-sinh-cho-nam/",
@@ -600,12 +609,12 @@
     {
       "url": "https://vessca.com/blog/nail-noel-mat-meo/",
       "verdict": "NEUTRAL",
-      "trangThai": "Google không xác định được URL"
+      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
     },
     {
       "url": "https://vessca.com/blog/an-gi-cho-mong-tay-chac-khoe/",
       "verdict": "NEUTRAL",
-      "trangThai": "Google không xác định được URL"
+      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
     },
     {
       "url": "https://vessca.com/blog/nail-noel-mong-ngan/",
@@ -625,12 +634,12 @@
     {
       "url": "https://vessca.com/blog/tiem-nail-duong-le-quang-dinh/",
       "verdict": "NEUTRAL",
-      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
+      "trangThai": "Google không xác định được URL"
     },
     {
       "url": "https://vessca.com/blog/nail-noel-trang-tuyet/",
       "verdict": "NEUTRAL",
-      "trangThai": "Google không xác định được URL"
+      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
     },
     {
       "url": "https://vessca.com/blog/goi-dau-duong-sinh-la-gi/",
@@ -650,7 +659,7 @@
     {
       "url": "https://vessca.com/blog/nail-co-dau-kieu-han/",
       "verdict": "NEUTRAL",
-      "trangThai": "Google không xác định được URL"
+      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
     },
     {
       "url": "https://vessca.com/blog/nail-hoa-cuc-g-dragon/",
@@ -665,7 +674,7 @@
     {
       "url": "https://vessca.com/blog/son-cung-mong-la-gi/",
       "verdict": "NEUTRAL",
-      "trangThai": "Google không xác định được URL"
+      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
     },
     {
       "url": "https://vessca.com/blog/goi-dau-duong-sinh-binh-thanh/",
@@ -680,7 +689,7 @@
     {
       "url": "https://vessca.com/blog/goi-dau-truoc-tiec-cuoi-nam/",
       "verdict": "NEUTRAL",
-      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
+      "trangThai": "Google không xác định được URL"
     },
     {
       "url": "https://vessca.com/blog/nail-goi-dau-gan-benh-vien-gia-dinh/",
@@ -695,7 +704,7 @@
     {
       "url": "https://vessca.com/blog/tiem-nail-mo-cua-buoi-toi-binh-thanh/",
       "verdict": "NEUTRAL",
-      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
+      "trangThai": "Google không xác định được URL"
     },
     {
       "url": "https://vessca.com/blog/tiem-nail-gan-day-chon-the-nao/",
@@ -710,7 +719,7 @@
     {
       "url": "https://vessca.com/blog/tiem-nail-gan-cho-ba-chieu/",
       "verdict": "NEUTRAL",
-      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
+      "trangThai": "Google không xác định được URL"
     },
     {
       "url": "https://vessca.com/blog/fill-gel-dam-gel-la-gi/",
@@ -734,7 +743,7 @@
     {
       "url": "https://vessca.com/blog/dich-vu-le-goi-dau-massage-mat-na/",
       "verdict": "NEUTRAL",
-      "trangThai": "Google không xác định được URL"
+      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
     },
     {
       "url": "https://vessca.com/blog/goi-dau-gan-phu-nhuan-go-vap/",
@@ -754,12 +763,12 @@
     {
       "url": "https://vessca.com/blog/goi-thien-duong-75-phut/",
       "verdict": "NEUTRAL",
-      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
+      "trangThai": "Google không xác định được URL"
     },
     {
       "url": "https://vessca.com/blog/goi-dau-kem-cham-da-mat/",
       "verdict": "NEUTRAL",
-      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
+      "trangThai": "Google không xác định được URL"
     },
     {
       "url": "https://vessca.com/blog/chon-dau-goi-nguyen-xuan-gung-sa-unove/",
@@ -769,7 +778,7 @@
     {
       "url": "https://vessca.com/blog/goi-dau-thu-gian-binh-thanh/",
       "verdict": "NEUTRAL",
-      "trangThai": "Google không xác định được URL"
+      "trangThai": "Đã phát hiện thấy – hiện chưa được lập chỉ mục"
     },
     {
       "url": "https://vessca.com/blog/bao-ve-nail-khi-lam-viec-nha/",
@@ -855,7 +864,7 @@
       "url": "https://vessca.com/blog/cat-mong-tay-dung-cach/",
       "verdict": "PASS",
       "trangThai": "Đã được gửi và lập chỉ mục",
-      "ghe": "2026-12-10T06:53:55Z",
+      "ghe": "2026-12-31T05:16:28Z",
       "canonicalGoogle": "https://vessca.com/blog/cat-mong-tay-dung-cach/"
     },
     {
@@ -876,7 +885,7 @@
       "url": "https://vessca.com/blog/dau-duong-vien-mong-cuticle-oil/",
       "verdict": "PASS",
       "trangThai": "Đã được gửi và lập chỉ mục",
-      "ghe": "2026-12-03T01:41:18Z",
+      "ghe": "2026-12-31T05:48:37Z",
       "canonicalGoogle": "https://vessca.com/blog/dau-duong-vien-mong-cuticle-oil/"
     },
     {
@@ -911,7 +920,7 @@
       "url": "https://vessca.com/blog/quy-trinh-lam-nail-tai-vessca/",
       "verdict": "PASS",
       "trangThai": "Đã được gửi và lập chỉ mục",
-      "ghe": "2026-12-18T03:25:16Z",
+      "ghe": "2026-12-31T06:20:46Z",
       "canonicalGoogle": "https://vessca.com/blog/quy-trinh-lam-nail-tai-vessca/"
     },
     {
@@ -988,7 +997,7 @@
       "url": "https://vessca.com/blog/lam-nail-xong-bao-lau-rua-tay/",
       "verdict": "PASS",
       "trangThai": "Đã được gửi và lập chỉ mục",
-      "ghe": "2026-10-29T06:24:42Z",
+      "ghe": "2026-12-31T04:44:20Z",
       "canonicalGoogle": "https://vessca.com/blog/lam-nail-xong-bao-lau-rua-tay/"
     },
     {
@@ -1030,7 +1039,7 @@
       "url": "https://vessca.com/blog/nail-sinh-vien-binh-thanh/",
       "verdict": "PASS",
       "trangThai": "Đã được gửi và lập chỉ mục",
-      "ghe": "2026-10-27T13:32:47Z",
+      "ghe": "2026-12-31T03:53:30Z",
       "canonicalGoogle": "https://vessca.com/blog/nail-sinh-vien-binh-thanh/"
     },
     {
@@ -1268,14 +1277,15 @@
       "url": "https://vessca.com/bang-gia/",
       "verdict": "PASS",
       "trangThai": "Đã được gửi và lập chỉ mục",
-      "ghe": "2026-12-11T04:09:57Z",
+      "ghe": "2026-12-31T03:28:03Z",
       "canonicalGoogle": "https://vessca.com/bang-gia/"
     }
   ],
   "tongHop": {
     "Đã được gửi và lập chỉ mục": 74,
-    "Google không xác định được URL": 38,
-    "Đã phát hiện thấy – hiện chưa được lập chỉ mục": 111,
+    "Google không xác định được URL": 40,
+    "Đã phát hiện thấy – hiện chưa được lập chỉ mục": 110,
+    "loi 500": 1,
     "Không tìm thấy (404)": 1
   }
 }

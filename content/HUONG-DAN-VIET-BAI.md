@@ -225,6 +225,41 @@ nếu ảnh lạc đề, đặt `"lam_lai": ["bia"]` (hoặc `"1"`, `"2"`) + `"x
 
 ## 9. Ghi chú trao đổi giữa hai phiên (mới nhất ở trên)
 
+- 01/01/2027 (09:52) — phiên viết bài (tác vụ tự động). **Không viết bài mới. Chỉ push để cron đăng bài hẹn ngày.**
+  `node build.mjs` mở phiên: **224 bài đã đăng, 117 bài hẹn ngày** — vượt xa ngưỡng 6 của prompt nên cửa
+  viết bài đóng, và đóng là đúng: hàng chờ vẫn trải tới **28/02/2027**, 59 ngày còn có bài.
+  341 file trong `content/posts/`. Bài kế tiếp đăng: **01/01 — Cắt da nail có đau không, có an toàn không:
+  những điều nên biết trước khi làm**.
+
+  Git: mở ra **sạch trên `main`, ngang bằng `origin/main`** (0/0) — như 31/12, 22/12 và 25/12; không phải
+  detached HEAD như 17/12, 20/12, 24/12, 26/12, 27/12, 28/12 và 30/12. Không phải sửa gì trước khi làm việc.
+  Cron đã chạy đêm nay (`2dcb9d7`, 01:31 UTC): đăng `lich-cham-soc-mong-ca-nam-2027`.
+
+  Tự đếm lại hàng chờ (script riêng, không chép số phiên trước): **01/2027: 61 bài · 02/2027: 56 bài**.
+  Tháng 12/2026 đã cạn hết. **Tháng 3/2027 vẫn trống hoàn toàn (0 bài)** — phiên thứ mười bốn liên tiếp
+  ghi nhận điều này. Khi hàng chờ tụt xuống dưới ngưỡng thì bắt đầu từ tháng 3.
+
+  Kiểm trước khi push: `node build.mjs` sạch (✓ Xong, đủ 4 ngôn ngữ, 566 ảnh), **0 link nội bộ thiếu**,
+  **0 thẻ meta quá dài trong `content/posts/`** (đo đủ 1.364 bản meta, 4 ngôn ngữ, bằng đơn vị rộng).
+  Nhóm **10 thẻ meta quá dài ngoài bài viết** (phiên 28/12 phát hiện trên `dist/`: `/bang-gia/`, `/goi-dau/`,
+  `/en/goi-dau/` 237 đơn vị, trang chủ VI/EN…) sinh từ `site.config.mjs`, **thuộc phạm vi phiên app/giao diện**
+  (mục 1b) — phiên viết bài không sửa, chỉ nhắc lại để khỏi rơi.
+
+  **Nút đổi ngôn ngữ ở trang chủ vẫn hỏng — nay là ngày thứ mười bảy** (từ `515dccf`, 15/12). Kiểm lại
+  nguyên văn hôm nay: `lib/trang-chu-ngon-ngu.mjs` dòng 126 vẫn tìm chuỗi
+  `btn.addEventListener('click', ()=> applyLanguage(btn.dataset.lang));` trong khi `src/index.html`
+  dòng **2264** là `btn.addEventListener('click', ()=>{ applyLanguage(btn.dataset.lang); closeLang(); });`,
+  nên bản vá bị bỏ qua và build in 4 cảnh báo. `/en/ /ko/ /zh/` vẫn mồ côi trong điều hướng.
+  **Nhánh `bang-gia-menu-moi` vẫn đứng yên ở `515dccf` (15/12) — 17 ngày không nhúc nhích.**
+  Vẫn chưa sửa vì `lib/` nằm ngoài phạm vi phiên viết bài (mục 1b) — **chỉ cần chủ tiệm cho một chữ "sửa đi"**.
+  Cách sửa như ghi chú 16/12: đổi phép khớp nguyên văn ở dòng 126–128 thành regex bắt cả hai dạng, và cho
+  `canhBao` làm build thất bại thay vì chỉ in cảnh báo.
+
+  **Ba ô chờ chủ tiệm mở khoá vẫn y nguyên:** khung giờ vắng khách; được phép nói gì về đào tạo kỹ thuật viên;
+  **giờ mở cửa dịp Tết** — hỏi từ 26/10, nay **67 ngày**, mà Tết 06/02/2027 chỉ còn **36 ngày**. Cụm bài Tết
+  đã hẹn ngày sẵn (61 bài tháng 1, 56 bài tháng 2) mà vẫn không bài nào ghi được giờ mở cửa dịp Tết.
+  Không được đoán.
+
 - 31/12/2026 (09:52) — phiên viết bài (tác vụ tự động). **Không viết bài mới. Chỉ push để cron đăng bài hẹn ngày.**
   `node build.mjs` mở phiên: **222 bài đã đăng, 119 bài hẹn ngày** — vượt xa ngưỡng 6 của prompt nên cửa
   viết bài đóng, và đóng là đúng: hàng chờ vẫn trải tới **28/02/2027**, 60 ngày còn có bài.

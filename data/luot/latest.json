@@ -1,26 +1,26 @@
 {
- "dungLuc": "2026-12-31T00:31:14.884Z",
+ "dungLuc": "2027-01-01T00:31:14.066Z",
  "cuaSo": {
   "soNgay": 28,
-  "tu": "2026-12-04",
-  "den": "2026-12-31"
+  "tu": "2026-12-05",
+  "den": "2027-01-01"
  },
  "tong": {
-  "xem": 1613,
-  "khach": 1311,
-  "bam": 108
+  "xem": 1624,
+  "khach": 1318,
+  "bam": 113
  },
  "saiGon": {
-  "xem": 912,
-  "khach": 700,
-  "bam": 80
+  "xem": 918,
+  "khach": 704,
+  "bam": 84
  },
  "don": {
-  "trongKy": 14,
-  "tatCa": 26,
-  "coDauVet": 5,
-  "saiGon": 5,
-  "khongDauVet": 9
+  "trongKy": 17,
+  "tatCa": 29,
+  "coDauVet": 7,
+  "saiGon": 7,
+  "khongDauVet": 10
  },
  "nguon": [
   {
@@ -30,13 +30,13 @@
   },
   {
    "k": "Vào thẳng",
-   "n": 177,
-   "kh": 117
+   "n": 183,
+   "kh": 123
   },
   {
    "k": "Thẻ: ig",
-   "n": 115,
-   "kh": 91
+   "n": 117,
+   "kh": 93
   },
   {
    "k": "Facebook",
@@ -45,8 +45,8 @@
   },
   {
    "k": "Instagram",
-   "n": 37,
-   "kh": 23
+   "n": 38,
+   "kh": 25
   },
   {
    "k": "Thẻ: chatgptcom",
@@ -55,8 +55,8 @@
   },
   {
    "k": "Google Tìm kiếm",
-   "n": 15,
-   "kh": 11
+   "n": 14,
+   "kh": 10
   },
   {
    "k": "Thẻ: zalo",
@@ -87,18 +87,18 @@
  "trang": [
   {
    "k": "/",
-   "n": 1318,
-   "kh": 1194
+   "n": 1326,
+   "kh": 1200
   },
   {
    "k": "/bang-gia/",
-   "n": 149,
-   "kh": 80
+   "n": 150,
+   "kh": 82
   },
   {
    "k": "/en/bang-gia/",
-   "n": 42,
-   "kh": 33
+   "n": 43,
+   "kh": 34
   },
   {
    "k": "/zh/blog/nail-mau-dam-cuoi-nam/",
@@ -107,8 +107,8 @@
   },
   {
    "k": "/goi-dau/",
-   "n": 15,
-   "kh": 12
+   "n": 17,
+   "kh": 13
   },
   {
    "k": "/en/",
@@ -214,13 +214,13 @@
  "nut": [
   {
    "k": "Menu: Bảng giá",
-   "n": 25,
-   "kh": 22
+   "n": 23,
+   "kh": 20
   },
   {
    "k": "Nút đặt lịch",
-   "n": 18,
-   "kh": 11
+   "n": 21,
+   "kh": 12
   },
   {
    "k": "Bảng giá: Đặt lịch",
@@ -228,8 +228,18 @@
    "kh": 9
   },
   {
-   "k": "Mở trang bảng giá",
+   "k": "Thanh dính: bảng giá",
    "n": 8,
+   "kh": 8
+  },
+  {
+   "k": "Mở trang bảng giá",
+   "n": 7,
+   "kh": 7
+  },
+  {
+   "k": "Gửi đặt lịch",
+   "n": 7,
    "kh": 7
   },
   {
@@ -243,12 +253,7 @@
    "kh": 5
   },
   {
-   "k": "Thanh dính: bảng giá",
-   "n": 6,
-   "kh": 6
-  },
-  {
-   "k": "Gửi đặt lịch",
+   "k": "Ảnh đầu: xem bảng giá",
    "n": 5,
    "kh": 5
   },
@@ -258,14 +263,14 @@
    "kh": 4
   },
   {
-   "k": "Ảnh đầu: xem bảng giá",
+   "k": "Đầu trang: Instagram",
    "n": 4,
    "kh": 4
   },
   {
-   "k": "Đầu trang: Instagram",
-   "n": 4,
-   "kh": 4
+   "k": "Gội đầu: Đặt lịch",
+   "n": 2,
+   "kh": 2
   },
   {
    "k": "Gọi điện",
@@ -288,17 +293,7 @@
    "kh": 1
   },
   {
-   "k": "Menu: Gội đầu",
-   "n": 1,
-   "kh": 1
-  },
-  {
    "k": "Instagram",
-   "n": 1,
-   "kh": 1
-  },
-  {
-   "k": "Gội đầu: Đặt lịch",
    "n": 1,
    "kh": 1
   },
@@ -311,18 +306,23 @@
    "k": "Gội đầu: gói 3",
    "n": 1,
    "kh": 1
+  },
+  {
+   "k": "Facebook",
+   "n": 1,
+   "kh": 1
   }
  ],
  "nutSaiGon": [
   {
-   "k": "Menu: Bảng giá",
-   "n": 19,
-   "kh": 18
+   "k": "Nút đặt lịch",
+   "n": 18,
+   "kh": 10
   },
   {
-   "k": "Nút đặt lịch",
-   "n": 15,
-   "kh": 9
+   "k": "Menu: Bảng giá",
+   "n": 17,
+   "kh": 16
   },
   {
    "k": "Bảng giá: Đặt lịch",
@@ -331,7 +331,12 @@
   },
   {
    "k": "Mở trang bảng giá",
-   "n": 7,
+   "n": 6,
+   "kh": 6
+  },
+  {
+   "k": "Gửi đặt lịch",
+   "n": 6,
    "kh": 6
   },
   {
@@ -340,9 +345,9 @@
    "kh": 3
   },
   {
-   "k": "Gửi đặt lịch",
-   "n": 4,
-   "kh": 4
+   "k": "Thanh dính: bảng giá",
+   "n": 5,
+   "kh": 5
   },
   {
    "k": "Chuẩn mực: mở bảng giá",
@@ -365,22 +370,12 @@
    "kh": 3
   },
   {
-   "k": "Thanh dính: bảng giá",
-   "n": 3,
-   "kh": 3
-  },
-  {
-   "k": "Menu: Gội đầu",
-   "n": 1,
-   "kh": 1
+   "k": "Gội đầu: Đặt lịch",
+   "n": 2,
+   "kh": 2
   },
   {
    "k": "Instagram",
-   "n": 1,
-   "kh": 1
-  },
-  {
-   "k": "Gội đầu: Đặt lịch",
    "n": 1,
    "kh": 1
   },
@@ -403,8 +398,8 @@
  "thanhPho": [
   {
    "k": "Ho Chi Minh City",
-   "n": 912,
-   "kh": 700
+   "n": 918,
+   "kh": 704
   },
   {
    "k": "Biên Hòa",
@@ -413,8 +408,8 @@
   },
   {
    "k": "Thuận An",
-   "n": 26,
-   "kh": 13
+   "n": 27,
+   "kh": 14
   },
   {
    "k": "Miami",
@@ -433,8 +428,8 @@
   },
   {
    "k": "Gò Vấp",
-   "n": 17,
-   "kh": 12
+   "n": 19,
+   "kh": 13
   },
   {
    "k": "Vũng Tàu",
@@ -457,12 +452,17 @@
    "kh": 12
   },
   {
+   "k": "Council Bluffs",
+   "n": 15,
+   "kh": 15
+  },
+  {
    "k": "Beijing",
    "n": 15,
    "kh": 15
   },
   {
-   "k": "Council Bluffs",
+   "k": "Glenview",
    "n": 14,
    "kh": 14
   },
@@ -470,23 +470,18 @@
    "k": "Hanoi",
    "n": 13,
    "kh": 9
-  },
-  {
-   "k": "Glenview",
-   "n": 12,
-   "kh": 12
   }
  ],
  "quocGia": [
   {
    "k": "VN",
-   "n": 1477,
-   "kh": 1206
+   "n": 1486,
+   "kh": 1212
   },
   {
    "k": "US",
-   "n": 82,
-   "kh": 57
+   "n": 84,
+   "kh": 59
   },
   {
    "k": "CN",
@@ -557,35 +552,35 @@
  "thietBi": [
   {
    "k": "Điện thoại",
-   "n": 1411,
-   "kh": 1195
+   "n": 1415,
+   "kh": 1196
   },
   {
    "k": "Máy tính",
-   "n": 126,
-   "kh": 80
+   "n": 134,
+   "kh": 85
   },
   {
    "k": "Máy tính bảng",
-   "n": 76,
-   "kh": 38
+   "n": 75,
+   "kh": 39
   }
  ],
  "trinhDuyet": [
   {
    "k": "Facebook/Instagram",
-   "n": 1252,
-   "kh": 1126
+   "n": 1255,
+   "kh": 1128
   },
   {
    "k": "Chrome",
-   "n": 179,
-   "kh": 105
+   "n": 188,
+   "kh": 111
   },
   {
    "k": "Safari",
-   "n": 165,
-   "kh": 68
+   "n": 164,
+   "kh": 67
   },
   {
    "k": "Zalo",
@@ -622,14 +617,36 @@
   },
   {
    "k": "Vào thẳng",
-   "n": 11,
-   "sauTB": 23,
-   "giayTB": 5,
-   "nong": 8,
+   "n": 15,
+   "sauTB": 37,
+   "giayTB": 8,
+   "nong": 9,
    "vua": 2,
-   "sauThat": 1,
-   "duoi10giay": 10,
-   "tren30giay": 0
+   "sauThat": 4,
+   "duoi10giay": 11,
+   "tren30giay": 1
+  },
+  {
+   "k": "Thẻ: ig",
+   "n": 9,
+   "sauTB": 55,
+   "giayTB": 62,
+   "nong": 3,
+   "vua": 2,
+   "sauThat": 4,
+   "duoi10giay": 2,
+   "tren30giay": 4
+  },
+  {
+   "k": "Instagram",
+   "n": 6,
+   "sauTB": 79,
+   "giayTB": 55,
+   "nong": 1,
+   "vua": 0,
+   "sauThat": 5,
+   "duoi10giay": 1,
+   "tren30giay": 5
   },
   {
    "k": "Thẻ: chatgptcom",
@@ -641,28 +658,6 @@
    "sauThat": 4,
    "duoi10giay": 2,
    "tren30giay": 1
-  },
-  {
-   "k": "Thẻ: ig",
-   "n": 4,
-   "sauTB": 36,
-   "giayTB": 19,
-   "nong": 2,
-   "vua": 1,
-   "sauThat": 1,
-   "duoi10giay": 1,
-   "tren30giay": 0
-  },
-  {
-   "k": "Instagram",
-   "n": 4,
-   "sauTB": 78,
-   "giayTB": 39,
-   "nong": 1,
-   "vua": 0,
-   "sauThat": 3,
-   "duoi10giay": 1,
-   "tren30giay": 3
   },
   {
    "k": "Google Tìm kiếm",
@@ -690,33 +685,44 @@
  "docTheoTrang": [
   {
    "k": "/",
-   "n": 61,
-   "sauTB": 12,
-   "giayTB": 13,
-   "nong": 55,
-   "vua": 2,
-   "sauThat": 4,
-   "duoi10giay": 37,
-   "tren30giay": 4
+   "n": 69,
+   "sauTB": 19,
+   "giayTB": 19,
+   "nong": 57,
+   "vua": 3,
+   "sauThat": 9,
+   "duoi10giay": 39,
+   "tren30giay": 9
   },
   {
    "k": "/bang-gia/",
-   "n": 9,
-   "sauTB": 71,
-   "giayTB": 19,
+   "n": 11,
+   "sauTB": 73,
+   "giayTB": 32,
    "nong": 0,
    "vua": 2,
-   "sauThat": 7,
+   "sauThat": 9,
    "duoi10giay": 3,
-   "tren30giay": 3
+   "tren30giay": 5
+  },
+  {
+   "k": "/goi-dau/",
+   "n": 4,
+   "sauTB": 97,
+   "giayTB": 11,
+   "nong": 0,
+   "vua": 0,
+   "sauThat": 4,
+   "duoi10giay": 2,
+   "tren30giay": 0
   },
   {
    "k": "/en/bang-gia/",
-   "n": 2,
-   "sauTB": 89,
-   "giayTB": 44,
+   "n": 3,
+   "sauTB": 73,
+   "giayTB": 34,
    "nong": 0,
-   "vua": 0,
+   "vua": 1,
    "sauThat": 2,
    "duoi10giay": 0,
    "tren30giay": 2
@@ -742,17 +748,6 @@
    "sauThat": 1,
    "duoi10giay": 0,
    "tren30giay": 1
-  },
-  {
-   "k": "/goi-dau/",
-   "n": 1,
-   "sauTB": 88,
-   "giayTB": 7,
-   "nong": 0,
-   "vua": 0,
-   "sauThat": 1,
-   "duoi10giay": 1,
-   "tren30giay": 0
   },
   {
    "k": "/en/goi-dau/",
@@ -1247,9 +1242,9 @@
   },
   {
    "ngay": "2026-12-31",
-   "xem": 3,
-   "khach": 1,
-   "bam": 0
+   "xem": 23,
+   "khach": 12,
+   "bam": 9
   }
  ]
 }

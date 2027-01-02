@@ -1,13 +1,13 @@
 {
   "site": "sc-domain:vessca.com",
-  "fetchedAt": "2027-01-01T05:17:53.831Z",
+  "fetchedAt": "2027-01-02T04:47:45.547Z",
   "range": {
-    "startDate": "2026-12-03",
-    "endDate": "2026-12-30"
+    "startDate": "2026-12-04",
+    "endDate": "2026-12-31"
   },
   "totals": {
-    "clicks": 10,
-    "impressions": 266
+    "clicks": 9,
+    "impressions": 271
   },
   "queries": [
     {
@@ -44,6 +44,20 @@
       "impressions": 7,
       "ctr": 0,
       "position": 39.4
+    },
+    {
+      "query": "builder gel la gì",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 53
+    },
+    {
+      "query": "builder gel là gì",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 34
     },
     {
       "query": "chà gót chân gần đây",
@@ -144,6 +158,13 @@
       "position": 1
     },
     {
+      "query": "nail quận 8",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 7
+    },
+    {
       "query": "nail salon in korean",
       "clicks": 0,
       "impressions": 1,
@@ -207,11 +228,25 @@
       "position": 4
     },
     {
+      "query": "tiệm nail",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
       "query": "tiệm nail gần đây",
       "clicks": 0,
       "impressions": 3,
       "ctr": 0,
       "position": 6.3
+    },
+    {
+      "query": "vacuous nail",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
     },
     {
       "query": "vague manicure",
@@ -399,10 +434,10 @@
   "pages": [
     {
       "page": "https://vessca.com/",
-      "clicks": 8,
-      "impressions": 142,
-      "ctr": 5.63,
-      "position": 4.1
+      "clicks": 7,
+      "impressions": 145,
+      "ctr": 4.83,
+      "position": 4.2
     },
     {
       "page": "https://vessca.com/en/",
@@ -421,7 +456,7 @@
     {
       "page": "https://vessca.com/bang-gia/",
       "clicks": 0,
-      "impressions": 20,
+      "impressions": 19,
       "ctr": 0,
       "position": 4.6
     },
@@ -456,9 +491,9 @@
     {
       "page": "https://vessca.com/blog/gel-builder-lam-cung-mong/",
       "clicks": 0,
-      "impressions": 7,
+      "impressions": 9,
       "ctr": 0,
-      "position": 39.4
+      "position": 40.3
     },
     {
       "page": "https://vessca.com/blog/gel-x-dual-form-dap-bot/",
@@ -571,6 +606,13 @@
       "impressions": 1,
       "ctr": 0,
       "position": 1
+    },
+    {
+      "page": "https://vessca.com/ko/blog/cat-mong-tay-dung-cach/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
     },
     {
       "page": "https://vessca.com/ko/blog/di-ung-son-gel/",
@@ -784,6 +826,14 @@
     },
     {
       "page": "https://vessca.com/",
+      "query": "nail quận 8",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "page": "https://vessca.com/",
       "query": "nail salon in korean",
       "clicks": 0,
       "impressions": 1,
@@ -856,11 +906,27 @@
     },
     {
       "page": "https://vessca.com/",
+      "query": "tiệm nail",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "page": "https://vessca.com/",
       "query": "tiệm nail gần đây",
       "clicks": 0,
       "impressions": 3,
       "ctr": 0,
       "position": 6.3
+    },
+    {
+      "page": "https://vessca.com/",
+      "query": "vacuous nail",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
     },
     {
       "page": "https://vessca.com/",
@@ -941,6 +1007,22 @@
       "impressions": 7,
       "ctr": 0,
       "position": 39.4
+    },
+    {
+      "page": "https://vessca.com/blog/gel-builder-lam-cung-mong/",
+      "query": "builder gel la gì",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 53
+    },
+    {
+      "page": "https://vessca.com/blog/gel-builder-lam-cung-mong/",
+      "query": "builder gel là gì",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 34
     },
     {
       "page": "https://vessca.com/blog/up-mong-va-dap-gel-khac-nhau/",
@@ -1176,6 +1258,14 @@
     },
     {
       "page": "https://vessca.com/",
+      "query": "nail quận 8",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "page": "https://vessca.com/",
       "query": "virginia nails",
       "clicks": 0,
       "impressions": 2,
@@ -1293,10 +1383,10 @@
       "title": "Cắt móng tay đúng cách ở nhà: cắt, dũa và những lỗi nên tránh",
       "banDich": {
         "en": 0,
-        "ko": 0,
+        "ko": 1,
         "zh": 8
       },
-      "banDichHien": 8
+      "banDichHien": 9
     },
     {
       "url": "https://vessca.com/blog/cau-hoi-thuong-gap-vessca/",
